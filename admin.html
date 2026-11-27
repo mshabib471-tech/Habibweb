@@ -1503,29 +1503,57 @@
 
         // Centralized Authorized Admin Fetch with Firebase ID Token or Session Token Injection
         async function adminFetch(url, options = {}) {
-            options = Object.assign({}, options);
-            const headers = new Headers(options.headers || {});
-            let token = '';
+            async function doFetch(forceRefreshToken = false) {
+                const reqOpts = Object.assign({}, options);
+                const headers = new Headers(reqOpts.headers || {});
+                let token = '';
 
-            try {
-                if (window.HabibAuth && window.HabibAuth.auth && window.HabibAuth.auth.currentUser) {
-                    token = await window.HabibAuth.auth.currentUser.getIdToken();
+                try {
+                    if (window.HabibAuth && window.HabibAuth.auth && window.HabibAuth.auth.currentUser) {
+                        token = await window.HabibAuth.auth.currentUser.getIdToken(forceRefreshToken);
+                    }
+                } catch (idTokenErr) {
+                    console.warn('[Admin Firebase ID Token Notice]:', idTokenErr);
                 }
-            } catch (idTokenErr) {
-                console.warn('[Admin Firebase ID Token Notice]:', idTokenErr);
+
+                if (!token && window.HabibAuth && window.HabibAuth.getSessionToken) {
+                    token = window.HabibAuth.getSessionToken() || '';
+                }
+                if (token) {
+                    headers.set('Authorization', 'Bearer ' + token);
+                }
+                headers.set('X-Requested-With', 'XMLHttpRequest');
+
+                reqOpts.headers = headers;
+                reqOpts.credentials = 'same-origin';
+                return fetch(url, reqOpts);
             }
 
-            if (!token && window.HabibAuth && window.HabibAuth.getSessionToken) {
-                token = window.HabibAuth.getSessionToken() || '';
+            const firstRes = await doFetch(false);
+            if ((firstRes.status === 401 || firstRes.status === 403) && window.HabibAuth && window.HabibAuth.auth && window.HabibAuth.auth.currentUser) {
+                try {
+                    return await doFetch(true);
+                } catch (retryErr) {
+                    return firstRes;
+                }
             }
-            if (token) {
-                headers.set('Authorization', 'Bearer ' + token);
-            }
-            headers.set('X-Requested-With', 'XMLHttpRequest');
+            return firstRes;
+        }
 
-            options.headers = headers;
-            options.credentials = 'same-origin';
-            return fetch(url, options);
+        async function parseAdminCheckResponse(res) {
+            const rawText = await res.text().catch(() => '');
+            let parsed = null;
+            try {
+                parsed = rawText ? JSON.parse(rawText) : null;
+            } catch (e) {
+                parsed = null;
+            }
+            return {
+                status: res.status,
+                ok: res.ok,
+                parsedOk: !!(parsed && typeof parsed === 'object'),
+                data: parsed || { isAdmin: false }
+            };
         }
 
         function setAdminGateAlert(message, tone = 'info') {
@@ -1647,11 +1675,10 @@
                     return;
                 }
 
-                let res = await adminFetch('/api/check-admin');
-                let data = await res.json().catch(() => ({ isAdmin: false }));
+                let checkResult = await parseAdminCheckResponse(await adminFetch('/api/check-admin'));
 
                 // If session/cookie wasn't yet synced (e.g. iframe cookie partition or fresh restart), force token refresh & sync then re-verify
-                if (data.isAdmin !== true && habibAuth && habibAuth.auth && habibAuth.auth.currentUser && habibAuth.safeSyncSession) {
+                if (checkResult.data.isAdmin !== true && habibAuth && habibAuth.auth && habibAuth.auth.currentUser && habibAuth.safeSyncSession) {
                     try {
                         const freshToken = await habibAuth.auth.currentUser.getIdToken(true);
                         await habibAuth.safeSyncSession(freshToken, {
@@ -1662,13 +1689,13 @@
                             authProvider: 'google',
                             emailVerified: true
                         });
-                        res = await adminFetch('/api/check-admin');
-                        data = await res.json().catch(() => ({ isAdmin: false }));
+                        checkResult = await parseAdminCheckResponse(await adminFetch('/api/check-admin'));
                     } catch (syncRetryErr) {
                         console.warn('Admin session sync retry failed:', syncRetryErr);
                     }
                 }
 
+                const data = checkResult.data;
                 if (data.isAdmin === true) {
                     adminAuthUnlocked = true;
                     setAdminGateAlert('');
@@ -1707,7 +1734,14 @@
                     }
                 } else {
                     showAdminGateView('login');
-                    setAdminGateAlert(data.error || 'অ্যাডমিন সেশন যাচাই করা যায়নি। অনুগ্রহ করে আবার Google দিয়ে সাইন-ইন করুন।', 'error');
+                    if (checkResult.status >= 500 || !checkResult.parsedOk) {
+                        setAdminGateAlert(
+                            `আপনার Google (${userEmail}) লগইন আছে, কিন্তু সার্ভার API (/api/check-admin) HTTP ${checkResult.status} ত্রুটি দিচ্ছে। সার্ভার ডিপ্লয়মেন্ট আপডেট হওয়ার পর আবার চেষ্টা করুন।`,
+                            'error'
+                        );
+                    } else {
+                        setAdminGateAlert(data.error || 'অ্যাডমিন সেশন যাচাই করা যায়নি। অনুগ্রহ করে আবার Google দিয়ে সাইন-ইন করুন।', 'error');
+                    }
                 }
             } catch (err) {
                 console.error("Admin auth check error:", err);

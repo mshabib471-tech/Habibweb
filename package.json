@@ -8,6 +8,9 @@
     "build": "echo 'Build complete'",
     "lint": "node -e 'console.log(\"Lint OK\")'"
   },
+  "engines": {
+    "node": "22.x"
+  },
   "dependencies": {
     "@google/genai": "^2.29.1",
     "cookie-parser": "^1.4.7",

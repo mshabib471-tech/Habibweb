@@ -1,17 +1,34 @@
 const crypto = require('crypto');
 const express = require('express');
 const path = require('path');
+const os = require('os');
 const cookieParser = require('cookie-parser');
 const fs = require('fs');
-const { GoogleGenAI } = require('@google/genai');
-const { initializeApp: initializeAdminApp, getApps: getAdminApps } = require('firebase-admin/app');
-const { getAuth: getAdminAuth } = require('firebase-admin/auth');
 const jwt = require('jsonwebtoken');
+
+let GoogleGenAI = null;
+try {
+  ({ GoogleGenAI } = require('@google/genai'));
+} catch (genaiLoadErr) {
+  console.warn('[GenAI Load Notice]:', genaiLoadErr.message);
+}
+
+let initializeAdminApp = null;
+let getAdminApps = null;
+let getAdminAuth = null;
+try {
+  ({ initializeApp: initializeAdminApp, getApps: getAdminApps } = require('firebase-admin/app'));
+  ({ getAuth: getAdminAuth } = require('firebase-admin/auth'));
+} catch (fbAdminLoadErr) {
+  console.warn('[Firebase Admin Load Notice]:', fbAdminLoadErr.message);
+}
 
 const app = express();
 app.set('trust proxy', 1);
 const PORT = 3000;
-const DB_FILE = path.join(__dirname, 'database.json');
+const DB_FILE = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'habibifix-database.json')
+  : path.join(__dirname, 'database.json');
 const JWT_SECRET = (process.env.JWT_SECRET && process.env.JWT_SECRET.trim().length >= 16)
   ? process.env.JWT_SECRET.trim()
   : crypto.randomBytes(32).toString('hex');
@@ -85,11 +102,29 @@ function clearAllAuthCookies(req, res) {
   clearLegacyAdminCookies(req, res);
 }
 
-const firebaseConfig = JSON.parse(fs.readFileSync(path.join(__dirname, 'firebase-applet-config.json'), 'utf8'));
-
-// Initialize Firebase Admin SDK
+let firebaseConfig = null;
 try {
-  if (!getAdminApps().length) {
+  firebaseConfig = require('./firebase-applet-config.json');
+} catch (reqCfgErr) {
+  try {
+    firebaseConfig = JSON.parse(fs.readFileSync(path.join(__dirname, 'firebase-applet-config.json'), 'utf8'));
+  } catch (fsCfgErr) {
+    console.warn('[Firebase Config Fallback Notice]:', fsCfgErr.message);
+    firebaseConfig = {
+      projectId: 'composite-entropy-26pck',
+      appId: '1:799648339661:web:cf5ef3e467363f64d33b84',
+      apiKey: process.env.FIREBASE_WEB_API_KEY || 'AIzaSyCyv5mWrOTxhdjVzEH_Go9cZ8kwAeWxzGU',
+      authDomain: 'composite-entropy-26pck.firebaseapp.com',
+      firestoreDatabaseId: 'ai-studio-habibweb-c47ad6be-1c6a-4e92-9a01-4d4f3334d43e',
+      storageBucket: 'composite-entropy-26pck.firebasestorage.app',
+      messagingSenderId: '799648339661'
+    };
+  }
+}
+
+// Initialize Firebase Admin SDK when available
+try {
+  if (initializeAdminApp && getAdminApps && !getAdminApps().length) {
     initializeAdminApp({
       projectId: firebaseConfig.projectId
     });
@@ -100,7 +135,13 @@ try {
 
 // API Endpoint for Firebase Config
 app.get('/api/firebase-config', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
   res.json(firebaseConfig);
+});
+
+app.get('/api/health', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.json({ ok: true, timestamp: new Date().toISOString() });
 });
 
 const EXAMPLE_DB_FILE = path.join(__dirname, 'database.example.json');
@@ -204,20 +245,22 @@ async function verifyFirebaseToken(idToken) {
   const token = idToken.trim().replace(/^Bearer\s+/i, '');
   if (!token) return null;
 
-  // 1. Try Firebase Admin SDK verification
-  try {
-    const decoded = await getAdminAuth().verifyIdToken(token, false);
-    if (decoded && decoded.email) {
-      return {
-        uid: decoded.uid,
-        email: decoded.email.toLowerCase(),
-        emailVerified: !!decoded.email_verified,
-        name: decoded.name || decoded.email.split('@')[0],
-        provider: decoded.firebase?.sign_in_provider || 'firebase'
-      };
+  // 1. Try Firebase Admin SDK verification (when loaded)
+  if (getAdminAuth) {
+    try {
+      const decoded = await getAdminAuth().verifyIdToken(token, false);
+      if (decoded && decoded.email) {
+        return {
+          uid: decoded.uid,
+          email: decoded.email.toLowerCase(),
+          emailVerified: !!decoded.email_verified,
+          name: decoded.name || decoded.email.split('@')[0],
+          provider: decoded.firebase?.sign_in_provider || 'firebase'
+        };
+      }
+    } catch (err) {
+      // Expected in environments without service account credentials, continue to X509 verification
     }
-  } catch (err) {
-    // Expected in environments without service account credentials, continue to X509 verification
   }
 
   // 2. Cryptographic RS256 Verification against Google's Official Firebase X509 Public Certificates
@@ -385,7 +428,7 @@ app.use(express.static(__dirname, {
 // Initialize Gemini SDK with process.env.GEMINI_API_KEY
 const geminiApiKey = process.env.GEMINI_API_KEY;
 let aiClient = null;
-if (geminiApiKey) {
+if (geminiApiKey && GoogleGenAI) {
   try {
     aiClient = new GoogleGenAI({
       apiKey: geminiApiKey,

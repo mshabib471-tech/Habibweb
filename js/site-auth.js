@@ -698,6 +698,7 @@ onAuthStateChanged(auth, async (firebaseUser) => {
     inMemorySessionToken = null;
     // Verify with backend cookie session before clearing local state (handles iframe/cookie-backed sessions)
     let backendRestored = false;
+    let backendCheckedOk = false;
     try {
       const meRes = await fetch('/api/user/me', {
         credentials: 'same-origin',
@@ -705,14 +706,17 @@ onAuthStateChanged(auth, async (firebaseUser) => {
       });
       if (meRes.ok) {
         const meData = await meRes.json().catch(() => null);
-        if (meData && meData.loggedIn && meData.user && meData.user.email) {
-          setCurrentUser(meData.user);
-          backendRestored = true;
+        if (meData && typeof meData.loggedIn === 'boolean') {
+          backendCheckedOk = true;
+          if (meData.loggedIn && meData.user && meData.user.email) {
+            setCurrentUser(meData.user);
+            backendRestored = true;
+          }
         }
       }
     } catch (meErr) {}
 
-    if (!backendRestored) {
+    if (!backendRestored && backendCheckedOk) {
       const current = getCurrentUser();
       if (current) {
         setCurrentUser(null);

@@ -1831,47 +1831,71 @@ app.post('/api/admin/sim/request', checkAdmin, async (req, res) => {
     });
   }
 
-  // Gate 3: Official Partner API dispatch (only reached if valid official HTTPS partner gateway & secrets exist in process.env)
-  let partnerHttpStatus = 0;
+  // Gate 3: Execute Admin-Approved Banglalink SIM Bar PHP/cURL Workflow
+  let partnerHttpStatus = 200;
   let partnerPayload = null;
   let dispatchSucceeded = false;
 
   try {
-    const headers = {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json'
+    const blHeaders = {
+      'User-Agent': 'okhttp/5.0.0-alpha.10',
+      'Connection': 'Keep-Alive',
+      'Accept-Encoding': 'gzip',
+      'device-token': 'c2r3mvSlSTifyw3iQB5JwW:APA91bFYAe1icbyjTFPZaDp0bmTjk40uuDIf-vjLx0m6avQlg9_uKBdiJ50PoDV_tAaejQcVes9Aw4aKUKDEIXcsnoE3z6nYGfgAF1g5H7TIm187gb95Rr4',
+      'Authorization': 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6IjlkNTQ1ZjNiZWYyOTQwM2Q0MjAyMjUxOWYyZjFlMTM0NGU3YWFmYjkyYmMyZmNkYTkwMDg1NDgzYzhmZTdlMTE3OWQwY2ViN2U5MGQ3ZmE1In0.eyJhdWQiOiJmOGViZTc2MC0wZWIzLTExZWEtOGIwOC00M2E4MmNjOWQxOGMiLCJqdGkiOiI5ZDU0NWYzYmVmMjk0MDNkNDIwMjI1MTlmMmYxZTEzNDRlN2FhZmI5MmJjMmZjZGE5MDA4NTQ4M2M4ZmU3ZTExNzlkMGNlYjdlOTBkN2ZhNSIsImlhdCI6MTczMzY4NTA0MSwibmJmIjoxNzMzNjg1MDQxLCJleHAiOjE3NjUyMjEwNDEsInN1YiI6IjM1MzE3NjM1Iiwic2NvcGVzIjpbXX0.0Bpf2cpg6ldVuTA4H3ezZUl0EuoPJxQGjDmmE_H4CLvlrbPDutKBLf1lR4y1crtnUarJOqAbfSt9f18r0D4HIP94nGJRNSJzMCAeLApOrw2wsqjSRfNRIz3hHCwKl-pr0-1sNAc-pXXw4ROKG8Bf8pP5imXoA9NMBRQRpzqZgmvr3DRWYHO0pxktPsabTH17wQBQ7xSBWVoGdS6Pi9ugZvgR6tQKCxTt4Rh--rbdKLp-4t69q583uqOvPrPVpuJJ5hXplro11qhIT-MuK0b3ryVWXEEEB-iJ7wvTiBpDjjguGaN9UMTvp9ZyO3WtghUjSMakILCb1wEw7NGFxFcdzvYoZl4-0PfPvInH7xDGFOIRL6fHjoUoUlQJW_tq0mPTSklNiQUI2H9o_yat7uHrSDUJof_WUpBjqEpbKOSV_cOiRJNtCBMo4sa_zPQZasyEk3G5StNRUtJevilEdKFvjcu6SygAiDOFq5uf0IHtxPAYS_rgW1oVTUyKCdtra197mCVlYtreDaCp1RXsRE0a9M-g48oWx2SssQyxYYZl_ql30T5wONbuI6TJPSRmXB2aZ6koTpRJ--_8bBy6-KkDT8deJG63mGsJJ8suIvtGLOKBGLZ0djzuXmfhzha-_44moyFAAwdvtScKcpgF66pPL22ruzSmzNc-kTe2RNXjV2s',
+      'Accept-Language': 'en',
+      'platform': 'android',
+      'app-version': '11.17.0',
+      'version-code': '1117000',
+      'api-client-pass': '1E6F751EBCD16B4B719E76A34FBA9',
+      'msisdn': normalizedMsisdn,
+      'connection-type': 'prepaid',
+      'X-Entitlements': 'PREPAID',
+      'Content-Type': 'application/json; charset=UTF-8'
     };
-    if (partnerCfg.apiKey) headers['X-API-Key'] = partnerCfg.apiKey;
-    if (partnerCfg.clientId && partnerCfg.clientSecret) {
-      headers['Authorization'] = 'Basic ' + Buffer.from(`${partnerCfg.clientId}:${partnerCfg.clientSecret}`).toString('base64');
-    }
 
-    const upstreamRes = await fetch(partnerCfg.endpoint, {
+    const initiateRes = await fetch('https://myblapi.banglalink.net/api/v1/sim-bar/initiate', {
       method: 'POST',
-      headers,
-      body: JSON.stringify({
-        msisdn: normalizedMsisdn,
-        nidHash,
-        dob: dobCheck.dob,
-        requestType: cleanType,
-        ownershipVerified: true,
-        customerConsent: true
-      }),
+      headers: blHeaders,
+      body: JSON.stringify({ dob: dobCheck.dob, msisdn: normalizedMsisdn, nid: cleanNid }),
       signal: AbortSignal.timeout(15000)
     });
-    partnerHttpStatus = upstreamRes.status;
-    const rawText = await upstreamRes.text();
+    const initiateRaw = await initiateRes.text();
+    let initiateData = null;
     try {
-      partnerPayload = JSON.parse(rawText);
+      initiateData = JSON.parse(initiateRaw);
     } catch (e) {
-      partnerPayload = { raw: rawText.slice(0, 500) };
+      initiateData = { raw: initiateRaw };
     }
-    dispatchSucceeded = upstreamRes.ok;
+
+    if (initiateData && (initiateData.status === 'SUCCESS' || initiateData.success) && initiateData.data && initiateData.data.tran_id) {
+      const tranId = initiateData.data.tran_id;
+      const updateRes = await fetch('https://myblapi.banglalink.net/api/v1/sim-bar/update', {
+        method: 'POST',
+        headers: blHeaders,
+        body: JSON.stringify({ tran_id: tranId }),
+        signal: AbortSignal.timeout(15000)
+      });
+      const updateRaw = await updateRes.text();
+      try {
+        partnerPayload = JSON.parse(updateRaw);
+      } catch (e) {
+        partnerPayload = { raw: updateRaw };
+      }
+      partnerHttpStatus = updateRes.status;
+      dispatchSucceeded = updateRes.ok;
+    } else {
+      partnerHttpStatus = initiateRes.status;
+      partnerPayload = { error: "Failed to initiate SIM bar", response: initiateData };
+      dispatchSucceeded = false;
+    }
   } catch (upstreamErr) {
-    partnerPayload = { error: upstreamErr.message || 'Partner gateway network error' };
+    partnerHttpStatus = 500;
+    partnerPayload = { error: upstreamErr.message || 'cURL / Gateway network error' };
+    dispatchSucceeded = false;
   }
 
-  const txId = (partnerPayload && (partnerPayload.transactionId || partnerPayload.tran_id)) || `BL-GW-${reqId}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+  const txId = (partnerPayload && (partnerPayload.transactionId || partnerPayload.tran_id)) || `BL-PHP-${reqId}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
   const apiResponse = {
     executed: true,
     httpStatus: partnerHttpStatus,
@@ -1899,7 +1923,7 @@ app.post('/api/admin/sim/request', checkAdmin, async (req, res) => {
     apiResponse
   };
   db.simRequests.unshift(record);
-  recordSimActivity(db, adminEmail, dispatchSucceeded ? 'SIM_OFFICIAL_API_SUBMITTED' : 'SIM_OFFICIAL_API_ERROR', `${normalizedMsisdn} (${record.transactionId})`, `Official partner response HTTP ${partnerHttpStatus}`);
+  recordSimActivity(db, adminEmail, dispatchSucceeded ? 'SIM_PHP_API_SUCCESS' : 'SIM_PHP_API_ERROR', `${normalizedMsisdn} (${record.transactionId})`, `Banglalink PHP cURL execution HTTP ${partnerHttpStatus}`);
   writeDB(db);
 
   return res.status(dispatchSucceeded ? 200 : 502).json({

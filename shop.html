@@ -196,7 +196,7 @@
             <!-- Category Filter Tabs -->
             <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-4 sm:mb-6 scrollbar-none" id="categoryTabs">
                 <button type="button" onclick="setCategory('all', this)" class="cat-btn active px-3.5 sm:px-4 py-2 rounded-xl text-xs font-black transition-all bg-emerald-700 text-white shadow-sm shrink-0 cursor-pointer min-h-[40px]">
-                    All Products (<span id="allCountLabel">0</span>)
+                    All Products (<span id="allCountLabel">...</span>)
                 </button>
                 <button type="button" onclick="setCategory('displays', this)" class="cat-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white text-slate-800 border border-slate-300 hover:border-emerald-600 hover:text-emerald-700 shadow-xs shrink-0 cursor-pointer min-h-[40px]">
                     Original Displays
@@ -217,7 +217,10 @@
 
             <!-- Products Grid: 3 columns on mobile (1 line e 3 ta kore), 3-4 on tablet/desktop -->
             <div class="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-5" id="productsGrid">
-                <!-- Populated by JavaScript -->
+                <div class="bg-white rounded-xl sm:rounded-2xl border border-slate-200 p-2 sm:p-3 animate-pulse"><div class="aspect-square rounded-lg bg-slate-200/80 mb-2"></div><div class="h-3 bg-slate-200 rounded w-5/6 mb-1.5"></div><div class="h-3 bg-slate-200 rounded w-1/2 mb-2"></div><div class="h-8 bg-slate-200 rounded-lg"></div></div>
+                <div class="bg-white rounded-xl sm:rounded-2xl border border-slate-200 p-2 sm:p-3 animate-pulse"><div class="aspect-square rounded-lg bg-slate-200/80 mb-2"></div><div class="h-3 bg-slate-200 rounded w-5/6 mb-1.5"></div><div class="h-3 bg-slate-200 rounded w-1/2 mb-2"></div><div class="h-8 bg-slate-200 rounded-lg"></div></div>
+                <div class="bg-white rounded-xl sm:rounded-2xl border border-slate-200 p-2 sm:p-3 animate-pulse"><div class="aspect-square rounded-lg bg-slate-200/80 mb-2"></div><div class="h-3 bg-slate-200 rounded w-5/6 mb-1.5"></div><div class="h-3 bg-slate-200 rounded w-1/2 mb-2"></div><div class="h-8 bg-slate-200 rounded-lg"></div></div>
+                <div class="bg-white rounded-xl sm:rounded-2xl border border-slate-200 p-2 sm:p-3 animate-pulse hidden sm:block"><div class="aspect-square rounded-lg bg-slate-200/80 mb-2"></div><div class="h-3 bg-slate-200 rounded w-5/6 mb-1.5"></div><div class="h-3 bg-slate-200 rounded w-1/2 mb-2"></div><div class="h-8 bg-slate-200 rounded-lg"></div></div>
             </div>
 
         </main>
@@ -794,59 +797,162 @@
           if (badge) badge.textContent = String(count);
         }
 
-        async function loadShopProducts() {
-          const grid = document.getElementById('productsGrid');
-          if (grid) {
-            grid.innerHTML = `
-              <div class="col-span-full py-16 text-center text-slate-500">
-                <i class="fa-solid fa-spinner animate-spin text-2xl text-emerald-700 mb-2"></i>
-                <p class="text-xs font-bold">শপ প্রোডাক্ট লোড হচ্ছে...</p>
-              </div>
-            `;
-          }
+        const SHOP_PRODUCTS_CACHE_KEY = 'habib_shop_products_v1';
 
+        function readShopProductsCache() {
           try {
-            const apiRes = await fetch('/api/products', { cache: 'no-store' });
-            const apiData = await apiRes.json().catch(() => ({}));
-            let list = Array.isArray(apiData.products) ? apiData.products : [];
+            const raw = localStorage.getItem(SHOP_PRODUCTS_CACHE_KEY);
+            if (!raw) return [];
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+            if (parsed && Array.isArray(parsed.products)) return parsed.products;
+          } catch (e) {}
+          return [];
+        }
 
-            // Also cross-check Firestore public products collection for instant global persistence
-            if (window.HabibAuth && window.HabibAuth.db) {
-              try {
-                const snap = await getDocs(collection(window.HabibAuth.db, 'products'));
-                if (!snap.empty) {
-                  const byId = new Map();
-                  snap.forEach(d => {
-                    const data = d.data();
-                    if (data && data.name) {
-                      const nid = Number(data.id) || parseInt(d.id, 10);
-                      if (Number.isFinite(nid) && nid > 0) {
-                        byId.set(nid, { ...data, id: nid });
-                      }
-                    }
-                  });
-                  if (byId.size > 0) {
-                    list = Array.from(byId.values()).sort((a, b) => Number(a.id) - Number(b.id));
-                  }
-                }
-              } catch (fsErr) {
-                handleFirestoreError(fsErr, 'list', 'products');
-              }
+        function writeShopProductsCache(list) {
+          try {
+            if (Array.isArray(list)) {
+              localStorage.setItem(SHOP_PRODUCTS_CACHE_KEY, JSON.stringify({
+                updatedAt: Date.now(),
+                products: list
+              }));
             }
+          } catch (e) {}
+        }
 
-            products = list;
+        function renderProductsSkeleton() {
+          const grid = document.getElementById('productsGrid');
+          if (!grid) return;
+          const card = `
+            <div class="bg-white rounded-xl sm:rounded-2xl border border-slate-200 p-2 sm:p-3 animate-pulse">
+              <div class="aspect-square rounded-lg bg-slate-200/80 mb-2"></div>
+              <div class="h-3 bg-slate-200 rounded w-5/6 mb-1.5"></div>
+              <div class="h-3 bg-slate-200 rounded w-1/2 mb-2"></div>
+              <div class="h-8 bg-slate-200 rounded-lg"></div>
+            </div>
+          `;
+          grid.innerHTML = card.repeat(6);
+        }
+
+        async function fetchFirestoreProductsDirect() {
+          const dbRef = window.HabibAuth && window.HabibAuth.db ? window.HabibAuth.db : null;
+          if (!dbRef) return { ok: false, list: [] };
+          try {
+            const snap = await Promise.race([
+              getDocs(collection(dbRef, 'products')),
+              new Promise((resolve) => setTimeout(() => resolve(null), 3500))
+            ]);
+            if (!snap || typeof snap.forEach !== 'function') return { ok: false, list: [] };
+            if (snap.empty) return { ok: true, list: [] };
+            const byId = new Map();
+            snap.forEach(d => {
+              const data = d.data();
+              if (data && data.name) {
+                const nid = Number(data.id) || parseInt(d.id, 10);
+                if (Number.isFinite(nid) && nid > 0) {
+                  byId.set(nid, { ...data, id: nid });
+                }
+              }
+            });
+            return { ok: true, list: Array.from(byId.values()).sort((a, b) => Number(a.id) - Number(b.id)) };
+          } catch (fsErr) {
+            handleFirestoreError(fsErr, 'list', 'products');
+            return { ok: false, list: [] };
+          }
+        }
+
+        async function fetchApiProductsDirect(forceRefresh = false) {
+          try {
+            const url = forceRefresh ? `/api/products?t=${Date.now()}` : '/api/products';
+            const apiRes = await fetch(url, {
+              cache: forceRefresh ? 'no-store' : 'default',
+              signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(5500) : undefined
+            });
+            if (!apiRes.ok) return { ok: false, list: [] };
+            const apiData = await apiRes.json().catch(() => null);
+            if (!apiData || !Array.isArray(apiData.products)) return { ok: false, list: [] };
+            return { ok: true, list: apiData.products };
+          } catch (err) {
+            return { ok: false, list: [] };
+          }
+        }
+
+        async function loadShopProducts(forceRefresh = false) {
+          const cached = readShopProductsCache();
+          if (products.length === 0 && cached.length > 0) {
+            products = cached;
             const allLbl = document.getElementById('allCountLabel');
             if (allLbl) allLbl.textContent = String(products.length);
             filterProducts();
-          } catch (err) {
+          } else if (products.length === 0) {
+            renderProductsSkeleton();
+          }
+
+          try {
+            const [apiOutcome, fsOutcome] = await Promise.all([
+              fetchApiProductsDirect(forceRefresh),
+              fetchFirestoreProductsDirect()
+            ]);
+
+            let finalList = null;
+            if (fsOutcome.ok && fsOutcome.list.length > 0 && apiOutcome.ok && apiOutcome.list.length > 0) {
+              const byId = new Map();
+              apiOutcome.list.forEach(p => byId.set(Number(p.id), p));
+              fsOutcome.list.forEach(fp => {
+                const fid = Number(fp.id);
+                const existing = byId.get(fid);
+                if (!existing || (fp.updatedAt && (!existing.updatedAt || fp.updatedAt >= existing.updatedAt))) {
+                  byId.set(fid, fp);
+                }
+              });
+              finalList = Array.from(byId.values()).sort((a, b) => Number(a.id) - Number(b.id));
+            } else if (fsOutcome.ok && fsOutcome.list.length > 0) {
+              finalList = fsOutcome.list;
+            } else if (apiOutcome.ok && apiOutcome.list.length > 0) {
+              finalList = apiOutcome.list;
+            } else if (apiOutcome.ok) {
+              finalList = [];
+            }
+
+            if (finalList !== null) {
+              products = finalList;
+              writeShopProductsCache(products);
+              const allLbl = document.getElementById('allCountLabel');
+              if (allLbl) allLbl.textContent = String(products.length);
+              filterProducts();
+              return;
+            }
+
+            // Both network sources failed: keep cached catalog visible if we have it
+            if (products.length > 0) {
+              const allLbl = document.getElementById('allCountLabel');
+              if (allLbl) allLbl.textContent = String(products.length);
+              return;
+            }
+
+            const grid = document.getElementById('productsGrid');
             if (grid) {
               grid.innerHTML = `
                 <div class="col-span-full py-16 text-center text-rose-600 space-y-2">
                   <i class="fa-solid fa-triangle-exclamation text-3xl"></i>
                   <p class="font-bold text-sm">প্রোডাক্ট লোড করতে সমস্যা হয়েছে।</p>
-                  <button type="button" onclick="loadShopProducts()" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold cursor-pointer">পুনরায় চেষ্টা করুন</button>
+                  <button type="button" onclick="loadShopProducts(true)" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold cursor-pointer">পুনরায় চেষ্টা করুন</button>
                 </div>
               `;
+            }
+          } catch (err) {
+            if (products.length === 0) {
+              const grid = document.getElementById('productsGrid');
+              if (grid) {
+                grid.innerHTML = `
+                  <div class="col-span-full py-16 text-center text-rose-600 space-y-2">
+                    <i class="fa-solid fa-triangle-exclamation text-3xl"></i>
+                    <p class="font-bold text-sm">প্রোডাক্ট লোড করতে সমস্যা হয়েছে।</p>
+                    <button type="button" onclick="loadShopProducts(true)" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold cursor-pointer">পুনরায় চেষ্টা করুন</button>
+                  </div>
+                `;
+              }
             }
           }
         }
@@ -1635,7 +1741,7 @@
             }
 
             closeShopAdminProductModal();
-            await loadShopProducts();
+            await loadShopProducts(true);
             showToast(editId ? 'প্রোডাক্ট আপডেট হয়েছে ও পাবলিক করা হয়েছে ✓' : 'নতুন প্রোডাক্ট পাবলিক শপে যোগ হয়েছে ✓');
           } catch (err) {
             errBox.textContent = err.message || 'Error saving product.';
@@ -1673,7 +1779,7 @@
               }
             }
 
-            await loadShopProducts();
+            await loadShopProducts(true);
             showToast('প্রোডাক্টটি ডিলিট করা হয়েছে');
           } catch (err) {
             showToast(err.message || 'Delete failed');
@@ -1717,13 +1823,17 @@
           filterProducts();
         });
 
-        document.addEventListener('DOMContentLoaded', async () => {
+        document.addEventListener('DOMContentLoaded', () => {
           saveCartState();
-          if (window.HabibAuth && window.HabibAuth.waitForAuthReady) {
-            await window.HabibAuth.waitForAuthReady();
-          }
           refreshAdminBarVisibility();
-          await loadShopProducts();
+          // Start loading products immediately without blocking on Firebase Auth readiness
+          loadShopProducts();
+          if (window.HabibAuth && window.HabibAuth.waitForAuthReady) {
+            window.HabibAuth.waitForAuthReady().then(() => {
+              refreshAdminBarVisibility();
+              if (products.length > 0) filterProducts();
+            }).catch(() => {});
+          }
         });
     </script>
     <script src="/js/ai-agent.js"></script>

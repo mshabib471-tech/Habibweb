@@ -338,6 +338,18 @@ function getDefaultProductsList() {
   return DEFAULT_SHOP_PRODUCTS.map(p => ({ ...p }));
 }
 
+function getDefaultOffersList() {
+  try {
+    if (fs.existsSync(EXAMPLE_DB_FILE)) {
+      const parsed = JSON.parse(fs.readFileSync(EXAMPLE_DB_FILE, 'utf8'));
+      if (Array.isArray(parsed.offers) && parsed.offers.length > 0) {
+        return parsed.offers.map(o => ({ ...o }));
+      }
+    }
+  } catch (e) {}
+  return [];
+}
+
 // DB Helper with Serverless Fallback & Automatic Example Seeding
 function readDB() {
   if (!fs.existsSync(DB_FILE)) {
@@ -352,6 +364,7 @@ function readDB() {
   }
   if (!fs.existsSync(DB_FILE)) {
     const seeded = getDefaultProductsList();
+    const seededOffers = getDefaultOffersList();
     return {
       posts: [],
       bookings: [],
@@ -362,7 +375,8 @@ function readDB() {
       products: seeded,
       deletedProductIds: [],
       productsInitialized: true,
-      offers: [],
+      offers: seededOffers,
+      deletedOfferIds: [],
       simRequests: [],
       simActivityLogs: [],
       nextPostId: 1,
@@ -373,7 +387,7 @@ function readDB() {
       nextOrderId: 1,
       nextOrderSeq: 100001,
       nextProductId: seeded.length + 1,
-      nextOfferId: 1,
+      nextOfferId: (seededOffers.reduce((m, o) => Math.max(m, Number(o.id) || 0), 0)) + 1,
       nextSimReqId: 1,
       auditLogs: []
     };
@@ -386,11 +400,12 @@ function readDB() {
     data.contacts = data.contacts || [];
     data.aiMessages = data.aiMessages || [];
     data.orders = data.orders || [];
-    data.offers = data.offers || [];
+    data.offers = Array.isArray(data.offers) ? data.offers : [];
     data.simRequests = data.simRequests || [];
     data.simActivityLogs = data.simActivityLogs || [];
     data.auditLogs = data.auditLogs || [];
     data.deletedProductIds = Array.isArray(data.deletedProductIds) ? data.deletedProductIds : [];
+    data.deletedOfferIds = Array.isArray(data.deletedOfferIds) ? data.deletedOfferIds : [];
     data.nextPostId = data.nextPostId || 1;
     data.nextBookingId = data.nextBookingId || 1;
     data.nextUserId = data.nextUserId || 1;
@@ -401,11 +416,20 @@ function readDB() {
     data.nextOfferId = data.nextOfferId || 1;
     data.nextSimReqId = data.nextSimReqId || 1;
 
-    if (!data.productsInitialized && (!Array.isArray(data.products) || data.products.length === 0)) {
+    if (data.offers.length === 0 && data.deletedOfferIds.length === 0) {
+      const seededOffers = getDefaultOffersList();
+      if (seededOffers.length > 0) {
+        data.offers = seededOffers;
+        const maxOfferId = seededOffers.reduce((m, o) => Math.max(m, Number(o.id) || 0), 0);
+        data.nextOfferId = Math.max(Number(data.nextOfferId) || 1, maxOfferId + 1);
+      }
+    }
+
+    if ((!data.productsInitialized || data.deletedProductIds.length === 0) && (!Array.isArray(data.products) || data.products.length === 0)) {
       const seeded = getDefaultProductsList();
       data.products = seeded;
       data.productsInitialized = true;
-      data.nextProductId = seeded.length + 1;
+      data.nextProductId = Math.max(Number(data.nextProductId) || 1, seeded.length + 1);
       try {
         fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
       } catch (e) {}
@@ -445,6 +469,7 @@ function readDB() {
 
     return data;
   } catch (e) {
+    const seededOffers = getDefaultOffersList();
     return {
       posts: [],
       bookings: [],
@@ -453,8 +478,10 @@ function readDB() {
       aiMessages: [],
       orders: [],
       products: DEFAULT_SHOP_PRODUCTS.map(p => ({ ...p })),
+      deletedProductIds: [],
       productsInitialized: true,
-      offers: [],
+      offers: seededOffers,
+      deletedOfferIds: [],
       simRequests: [],
       simActivityLogs: [],
       nextPostId: 1,
@@ -465,7 +492,7 @@ function readDB() {
       nextOrderId: 1,
       nextOrderSeq: 100001,
       nextProductId: DEFAULT_SHOP_PRODUCTS.length + 1,
-      nextOfferId: 1,
+      nextOfferId: seededOffers.length + 1,
       nextSimReqId: 1,
       auditLogs: []
     };
@@ -2524,24 +2551,110 @@ app.delete('/api/posts/:id', checkAdmin, (req, res) => {
 // ==========================================
 // FREE OFFERS & PERKS CRUD API (Admin & Public)
 // ==========================================
-app.get('/api/offers', (req, res) => {
-  const db = readDB();
-  const offers = (db.offers || []).sort((a, b) => {
+const FIRESTORE_PUBLIC_CACHE_TTL_MS = 45000;
+let firestoreOffersCache = { data: null, fetchedAt: 0, inFlight: null };
+function invalidateFirestoreOffersCache() {
+  firestoreOffersCache = { data: null, fetchedAt: 0, inFlight: null };
+}
+
+async function fetchFirestoreOffersList({ forceRefresh = false } = {}) {
+  if (!fbClientDb || !fbFsFns) return null;
+  if (!forceRefresh && firestoreOffersCache.data !== null && (Date.now() - firestoreOffersCache.fetchedAt < FIRESTORE_PUBLIC_CACHE_TTL_MS)) {
+    return firestoreOffersCache.data;
+  }
+  if (!forceRefresh && firestoreOffersCache.inFlight) {
+    return firestoreOffersCache.inFlight;
+  }
+
+  const promise = (async () => {
+    try {
+      const snap = await Promise.race([
+        fbFsFns.getDocs(fbFsFns.collection(fbClientDb, 'offers')),
+        new Promise((resolve) => setTimeout(() => resolve(null), 1200))
+      ]);
+      if (!snap || typeof snap.forEach !== 'function') return firestoreOffersCache.data || null;
+      const list = [];
+      snap.forEach((docSnap) => {
+        const data = docSnap.data();
+        if (data && data.title) {
+          const numericId = Number(data.id) || parseInt(docSnap.id, 10);
+          if (Number.isFinite(numericId) && numericId > 0) {
+            list.push({ ...data, id: numericId });
+          }
+        }
+      });
+      firestoreOffersCache = { data: list, fetchedAt: Date.now(), inFlight: null };
+      return list;
+    } catch (err) {
+      console.warn('[Firestore Offers Fetch Notice]:', err.message);
+      return firestoreOffersCache.data || null;
+    } finally {
+      if (firestoreOffersCache.inFlight === promise) {
+        firestoreOffersCache.inFlight = null;
+      }
+    }
+  })();
+
+  firestoreOffersCache.inFlight = promise;
+  return promise;
+}
+
+async function getMergedOffers(db) {
+  const localOffers = Array.isArray(db.offers) ? db.offers : [];
+  const deletedSet = new Set((db.deletedOfferIds || []).map(x => Number(x)));
+  const remoteOffers = await fetchFirestoreOffersList();
+
+  let list = [];
+  if (remoteOffers && remoteOffers.length > 0) {
+    const byId = new Map();
+    remoteOffers.forEach(o => {
+      if (!deletedSet.has(Number(o.id))) byId.set(Number(o.id), o);
+    });
+    localOffers.forEach(lo => {
+      const lid = Number(lo.id);
+      if (deletedSet.has(lid)) return;
+      const existing = byId.get(lid);
+      if (!existing) {
+        byId.set(lid, lo);
+      } else if (lo.updatedAt && existing.updatedAt && lo.updatedAt > existing.updatedAt) {
+        byId.set(lid, lo);
+      }
+    });
+    list = Array.from(byId.values());
+  } else {
+    list = localOffers.filter(o => !deletedSet.has(Number(o.id)));
+  }
+
+  if (list.length === 0 && deletedSet.size === 0) {
+    list = getDefaultOffersList();
+  }
+
+  return list.sort((a, b) => {
     if (a.featured && !b.featured) return -1;
     if (!a.featured && b.featured) return 1;
-    return b.id - a.id;
+    return Number(b.id) - Number(a.id);
   });
+}
+
+app.get('/api/offers', async (req, res) => {
+  res.setHeader('Cache-Control', 'public, max-age=15, stale-while-revalidate=45');
+  const db = readDB();
+  const offers = await getMergedOffers(db);
   res.json(offers);
 });
 
-app.get('/api/offers/:id', (req, res) => {
+app.get('/api/offers/:id', async (req, res) => {
   const db = readDB();
-  const offer = (db.offers || []).find(o => o.id === parseInt(req.params.id));
+  const offers = await getMergedOffers(db);
+  const offer = offers.find(o => Number(o.id) === parseInt(req.params.id, 10));
   if (!offer) return res.status(404).json({ error: 'Offer not found' });
   res.json(offer);
 });
 
 app.post('/api/offers', checkAdmin, (req, res) => {
+  if (!verifyAdminCsrf(req)) {
+    return res.status(403).json({ error: 'CSRF validation failed for admin offer action.' });
+  }
   const {
     title, subtitle, badge, category, image, description,
     whatYouGet, whoShouldApply, howToApply, officialProgramUrl,
@@ -2554,38 +2667,44 @@ app.post('/api/offers', checkAdmin, (req, res) => {
 
   const db = readDB();
   db.offers = db.offers || [];
-  db.nextOfferId = db.nextOfferId || (db.offers.length ? Math.max(...db.offers.map(o => o.id)) + 1 : 1);
+  db.nextOfferId = db.nextOfferId || (db.offers.length ? Math.max(...db.offers.map(o => Number(o.id) || 0)) + 1 : 1);
   const id = db.nextOfferId++;
 
   const newOffer = {
     id,
-    title: title.trim(),
-    subtitle: (subtitle || '').trim(),
-    badge: (badge || 'FREE OFFER').trim(),
-    category: (category || 'Special Offers').trim(),
-    image: (image || '/public/assets/aistudio/IMG_20261022_013415_287_0564f47b.jpg').trim(),
-    description: (description || '').trim(),
-    whatYouGet: Array.isArray(whatYouGet) ? whatYouGet : (whatYouGet ? whatYouGet.split('\n').map(s => s.trim()).filter(Boolean) : []),
-    whoShouldApply: (whoShouldApply || '').trim(),
-    howToApply: Array.isArray(howToApply) ? howToApply : (howToApply ? howToApply.split('\n').map(s => s.trim()).filter(Boolean) : []),
-    officialProgramUrl: (officialProgramUrl || '').trim(),
-    applicationFormUrl: (applicationFormUrl || '').trim(),
-    importantNote: (importantNote || '').trim(),
-    shareCallout: (shareCallout || 'Share this offer with friends!').trim(),
+    title: String(title).trim(),
+    subtitle: String(subtitle || '').trim(),
+    badge: String(badge || 'FREE OFFER').trim(),
+    category: String(category || 'Special Offers').trim(),
+    image: String(image || '/public/assets/aistudio/IMG_20261022_013415_287_0564f47b.jpg').trim(),
+    description: String(description || '').trim(),
+    whatYouGet: Array.isArray(whatYouGet) ? whatYouGet : (whatYouGet ? String(whatYouGet).split('\n').map(s => s.trim()).filter(Boolean) : []),
+    whoShouldApply: String(whoShouldApply || '').trim(),
+    howToApply: Array.isArray(howToApply) ? howToApply : (howToApply ? String(howToApply).split('\n').map(s => s.trim()).filter(Boolean) : []),
+    officialProgramUrl: String(officialProgramUrl || '').trim(),
+    applicationFormUrl: String(applicationFormUrl || '').trim(),
+    importantNote: String(importantNote || '').trim(),
+    shareCallout: String(shareCallout || 'Share this offer with friends!').trim(),
     reactions: { fire: 1, heart: 1, rocket: 1 },
     date: new Date().toLocaleDateString('en-GB'),
+    updatedAt: new Date().toISOString(),
     featured: !!featured,
     status: 'active'
   };
 
   db.offers.unshift(newOffer);
+  db.deletedOfferIds = (db.deletedOfferIds || []).filter(did => Number(did) !== id);
   writeDB(db);
+  invalidateFirestoreOffersCache();
   res.json({ success: true, offer: newOffer });
 });
 
 app.put('/api/offers/:id', checkAdmin, (req, res) => {
+  if (!verifyAdminCsrf(req)) {
+    return res.status(403).json({ error: 'CSRF validation failed for admin offer action.' });
+  }
   const db = readDB();
-  const offer = (db.offers || []).find(o => o.id === parseInt(req.params.id));
+  const offer = (db.offers || []).find(o => Number(o.id) === parseInt(req.params.id, 10));
   if (!offer) return res.status(404).json({ error: 'Offer not found' });
 
   const {
@@ -2594,35 +2713,42 @@ app.put('/api/offers/:id', checkAdmin, (req, res) => {
     applicationFormUrl, importantNote, shareCallout, featured, status
   } = req.body;
 
-  if (title) offer.title = title.trim();
-  if (subtitle !== undefined) offer.subtitle = subtitle.trim();
-  if (badge !== undefined) offer.badge = badge.trim();
-  if (category !== undefined) offer.category = category.trim();
-  if (image !== undefined) offer.image = image.trim();
-  if (description !== undefined) offer.description = description.trim();
+  if (title) offer.title = String(title).trim();
+  if (subtitle !== undefined) offer.subtitle = String(subtitle).trim();
+  if (badge !== undefined) offer.badge = String(badge).trim();
+  if (category !== undefined) offer.category = String(category).trim();
+  if (image !== undefined) offer.image = String(image).trim();
+  if (description !== undefined) offer.description = String(description).trim();
   if (whatYouGet !== undefined) {
-    offer.whatYouGet = Array.isArray(whatYouGet) ? whatYouGet : whatYouGet.split('\n').map(s => s.trim()).filter(Boolean);
+    offer.whatYouGet = Array.isArray(whatYouGet) ? whatYouGet : String(whatYouGet).split('\n').map(s => s.trim()).filter(Boolean);
   }
-  if (whoShouldApply !== undefined) offer.whoShouldApply = whoShouldApply.trim();
+  if (whoShouldApply !== undefined) offer.whoShouldApply = String(whoShouldApply).trim();
   if (howToApply !== undefined) {
-    offer.howToApply = Array.isArray(howToApply) ? howToApply : howToApply.split('\n').map(s => s.trim()).filter(Boolean);
+    offer.howToApply = Array.isArray(howToApply) ? howToApply : String(howToApply).split('\n').map(s => s.trim()).filter(Boolean);
   }
-  if (officialProgramUrl !== undefined) offer.officialProgramUrl = officialProgramUrl.trim();
-  if (applicationFormUrl !== undefined) offer.applicationFormUrl = applicationFormUrl.trim();
-  if (importantNote !== undefined) offer.importantNote = importantNote.trim();
-  if (shareCallout !== undefined) offer.shareCallout = shareCallout.trim();
+  if (officialProgramUrl !== undefined) offer.officialProgramUrl = String(officialProgramUrl).trim();
+  if (applicationFormUrl !== undefined) offer.applicationFormUrl = String(applicationFormUrl).trim();
+  if (importantNote !== undefined) offer.importantNote = String(importantNote).trim();
+  if (shareCallout !== undefined) offer.shareCallout = String(shareCallout).trim();
   if (featured !== undefined) offer.featured = !!featured;
   if (status !== undefined) offer.status = status;
+  offer.updatedAt = new Date().toISOString();
 
   writeDB(db);
+  invalidateFirestoreOffersCache();
   res.json({ success: true, offer });
 });
 
 app.delete('/api/offers/:id', checkAdmin, (req, res) => {
+  if (!verifyAdminCsrf(req)) {
+    return res.status(403).json({ error: 'CSRF validation failed for admin offer action.' });
+  }
   const db = readDB();
-  const id = parseInt(req.params.id);
-  db.offers = (db.offers || []).filter(o => o.id !== id);
+  const id = parseInt(req.params.id, 10);
+  db.offers = (db.offers || []).filter(o => Number(o.id) !== id);
+  db.deletedOfferIds = Array.from(new Set([...(db.deletedOfferIds || []), id]));
   writeDB(db);
+  invalidateFirestoreOffersCache();
   res.json({ success: true, message: 'Offer deleted successfully' });
 });
 
@@ -2632,11 +2758,12 @@ app.post('/api/offers/:id/react', (req, res) => {
     return res.status(400).json({ error: 'Invalid reaction type' });
   }
   const db = readDB();
-  const offer = (db.offers || []).find(o => o.id === parseInt(req.params.id));
+  const offer = (db.offers || []).find(o => Number(o.id) === parseInt(req.params.id, 10));
   if (!offer) return res.status(404).json({ error: 'Offer not found' });
   offer.reactions = offer.reactions || { fire: 0, heart: 0, rocket: 0 };
   offer.reactions[type] = (offer.reactions[type] || 0) + 1;
   writeDB(db);
+  invalidateFirestoreOffersCache();
   res.json({ success: true, reactions: offer.reactions });
 });
 
@@ -2949,29 +3076,51 @@ function sanitizeProductPayload(body, existingProduct = null) {
   };
 }
 
-async function fetchFirestoreProductsList() {
+let firestoreProductsCache = { data: null, fetchedAt: 0, inFlight: null };
+function invalidateFirestoreProductsCache() {
+  firestoreProductsCache = { data: null, fetchedAt: 0, inFlight: null };
+}
+
+async function fetchFirestoreProductsList({ forceRefresh = false } = {}) {
   if (!fbClientDb || !fbFsFns) return null;
-  try {
-    const snap = await Promise.race([
-      fbFsFns.getDocs(fbFsFns.collection(fbClientDb, 'products')),
-      new Promise((resolve) => setTimeout(() => resolve(null), 2500))
-    ]);
-    if (!snap || typeof snap.forEach !== 'function') return null;
-    const list = [];
-    snap.forEach((docSnap) => {
-      const data = docSnap.data();
-      if (data && data.name) {
-        const numericId = Number(data.id) || parseInt(docSnap.id, 10);
-        if (Number.isFinite(numericId) && numericId > 0) {
-          list.push({ ...data, id: numericId });
-        }
-      }
-    });
-    return list;
-  } catch (err) {
-    console.warn('[Firestore Products Fetch Notice]:', err.message);
-    return null;
+  if (!forceRefresh && firestoreProductsCache.data !== null && (Date.now() - firestoreProductsCache.fetchedAt < FIRESTORE_PUBLIC_CACHE_TTL_MS)) {
+    return firestoreProductsCache.data;
   }
+  if (!forceRefresh && firestoreProductsCache.inFlight) {
+    return firestoreProductsCache.inFlight;
+  }
+
+  const promise = (async () => {
+    try {
+      const snap = await Promise.race([
+        fbFsFns.getDocs(fbFsFns.collection(fbClientDb, 'products')),
+        new Promise((resolve) => setTimeout(() => resolve(null), 1200))
+      ]);
+      if (!snap || typeof snap.forEach !== 'function') return firestoreProductsCache.data || null;
+      const list = [];
+      snap.forEach((docSnap) => {
+        const data = docSnap.data();
+        if (data && data.name) {
+          const numericId = Number(data.id) || parseInt(docSnap.id, 10);
+          if (Number.isFinite(numericId) && numericId > 0) {
+            list.push({ ...data, id: numericId });
+          }
+        }
+      });
+      firestoreProductsCache = { data: list, fetchedAt: Date.now(), inFlight: null };
+      return list;
+    } catch (err) {
+      console.warn('[Firestore Products Fetch Notice]:', err.message);
+      return firestoreProductsCache.data || null;
+    } finally {
+      if (firestoreProductsCache.inFlight === promise) {
+        firestoreProductsCache.inFlight = null;
+      }
+    }
+  })();
+
+  firestoreProductsCache.inFlight = promise;
+  return promise;
 }
 
 async function fetchFirestoreProductById(productId) {
@@ -2979,7 +3128,7 @@ async function fetchFirestoreProductById(productId) {
   try {
     const snap = await Promise.race([
       fbFsFns.getDoc(fbFsFns.doc(fbClientDb, 'products', String(productId))),
-      new Promise((resolve) => setTimeout(() => resolve(null), 2500))
+      new Promise((resolve) => setTimeout(() => resolve(null), 1500))
     ]);
     if (snap && typeof snap.exists === 'function' && snap.exists()) {
       const data = snap.data();
@@ -2996,6 +3145,7 @@ async function getMergedShopProducts(db) {
   const deletedSet = new Set((db.deletedProductIds || []).map(x => Number(x)));
   const remoteProducts = await fetchFirestoreProductsList();
 
+  let merged = [];
   if (remoteProducts && remoteProducts.length > 0) {
     const byId = new Map();
     // Remote Firestore catalog is authoritative across serverless cold starts
@@ -3010,21 +3160,25 @@ async function getMergedShopProducts(db) {
       if (deletedSet.has(lid)) return;
       const existing = byId.get(lid);
       if (!existing) {
-        // Only merge local items that were edited/created after seed if remote is incomplete
-        if (lp.updatedAt) byId.set(lid, lp);
+        if (lp.updatedAt || !remoteProducts.length) byId.set(lid, lp);
       } else if (lp.updatedAt && existing.updatedAt && lp.updatedAt > existing.updatedAt) {
         byId.set(lid, lp);
       }
     });
-    return Array.from(byId.values());
+    merged = Array.from(byId.values());
+  } else {
+    merged = localProducts.filter(p => !deletedSet.has(Number(p.id)));
   }
 
-  return localProducts.filter(p => !deletedSet.has(Number(p.id)));
+  if (merged.length === 0 && deletedSet.size === 0) {
+    return getDefaultProductsList();
+  }
+  return merged;
 }
 
 // Public Shop Catalog API
 app.get('/api/products', async (req, res) => {
-  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('Cache-Control', 'public, max-age=15, stale-while-revalidate=45');
   const db = readDB();
   const merged = await getMergedShopProducts(db);
   const list = merged.slice().sort((a, b) => Number(a.id) - Number(b.id));
@@ -3052,7 +3206,7 @@ app.post('/api/admin/products', checkAdmin, async (req, res) => {
   const db = readDB();
   db.products = db.products || [];
   db.productsInitialized = true;
-  const remoteList = await fetchFirestoreProductsList().catch(() => null);
+  const remoteList = await fetchFirestoreProductsList({ forceRefresh: true }).catch(() => null);
   const maxLocalId = db.products.reduce((m, p) => Math.max(m, Number(p.id) || 0), 0);
   const maxRemoteId = Array.isArray(remoteList) ? remoteList.reduce((m, p) => Math.max(m, Number(p.id) || 0), 0) : 0;
   db.nextProductId = Math.max(Number(db.nextProductId) || 1, maxLocalId + 1, maxRemoteId + 1);
@@ -3081,6 +3235,7 @@ app.post('/api/admin/products', checkAdmin, async (req, res) => {
   });
   if (db.auditLogs.length > 500) db.auditLogs.pop();
   writeDB(db);
+  invalidateFirestoreProductsCache();
   res.status(201).json({ success: true, product: created });
 });
 
@@ -3130,6 +3285,7 @@ async function handleAdminUpdateProduct(req, res) {
   });
   if (db.auditLogs.length > 500) db.auditLogs.pop();
   writeDB(db);
+  invalidateFirestoreProductsCache();
   res.json({ success: true, product: updated });
 }
 
@@ -3166,6 +3322,7 @@ app.delete('/api/admin/products/:id', checkAdmin, async (req, res) => {
   });
   if (db.auditLogs.length > 500) db.auditLogs.pop();
   writeDB(db);
+  invalidateFirestoreProductsCache();
   res.json({ success: true });
 });
 

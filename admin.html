@@ -1389,14 +1389,14 @@
 
     <!-- Admin Product Add / Edit Modal -->
     <div id="adminProductModal" class="fixed inset-0 bg-black/70 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
-        <div class="bg-white dark:bg-[#111827] w-full max-w-xl p-6 sm:p-7 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
+        <div class="bg-white dark:bg-[#111827] w-full max-w-2xl p-6 sm:p-7 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
             <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div>
                     <h3 id="adminProductModalTitle" class="font-extrabold text-base text-slate-900 dark:text-white flex items-center gap-2">
                         <i class="fa-solid fa-box-open text-emerald-600"></i>
                         <span>Add New Shop Product</span>
                     </h3>
-                    <p class="text-xs text-slate-500">Customize product details, pricing, stock, and image for the public shop.</p>
+                    <p class="text-xs text-slate-500">Customize product details, gallery, variants, benefits &amp; pricing for all users publicly.</p>
                 </div>
                 <button onclick="closeAdminProductModal()" class="text-slate-400 hover:text-slate-900 dark:hover:text-white p-1 cursor-pointer">
                     <i class="fa-solid fa-xmark text-lg"></i>
@@ -1430,7 +1430,7 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
                     <div>
                         <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Sale Price (৳) *</label>
                         <input type="number" id="prodPrice" min="1" required placeholder="1250" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-mono-code text-slate-900 dark:text-white focus:border-emerald-500 outline-none">
@@ -1447,27 +1447,62 @@
                         <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Reviews</label>
                         <input type="number" id="prodReviews" min="0" value="25" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-mono-code text-slate-900 dark:text-white focus:border-emerald-500 outline-none">
                     </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Call Order #</label>
+                        <input type="text" id="prodCallPhone" value="01868-461577" placeholder="01868-461577" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-mono-code text-slate-900 dark:text-white focus:border-emerald-500 outline-none">
+                    </div>
                 </div>
 
                 <div>
-                    <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Product Image URL</label>
+                    <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Main Product Image URL</label>
                     <input type="text" id="prodImage" placeholder="https://images.unsplash.com/..." class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-xs font-mono-code text-slate-900 dark:text-white focus:border-emerald-500 outline-none">
                 </div>
 
                 <div>
-                    <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Specifications / Description *</label>
-                    <textarea id="prodSpecs" rows="2" required placeholder="Key technical features, warranty, compatibility..." class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:border-emerald-500 outline-none resize-none"></textarea>
+                    <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Extra Gallery Image URLs (1 per line)</label>
+                    <textarea id="prodGallery" rows="2" placeholder="https://...&#10;https://..." class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-xs font-mono-code text-slate-900 dark:text-white focus:border-emerald-500 outline-none resize-y"></textarea>
                 </div>
 
-                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer">
-                    <input type="checkbox" id="prodInStock" checked class="w-4 h-4 rounded text-emerald-600 accent-emerald-600">
-                    <span class="font-bold text-slate-800 dark:text-slate-200">In Stock (Available for Customer Cash-on-Delivery Orders)</span>
-                </label>
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase">Selectable Options / Variants ("বাছাই করুন:")</span>
+                        <button type="button" onclick="addAdminVariantRow()" class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold cursor-pointer">+ Add Option</button>
+                    </div>
+                    <div id="adminVariantsList" class="space-y-2"></div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Short Specifications *</label>
+                    <input type="text" id="prodSpecs" required placeholder="Short feature summary &amp; compatibility..." class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:border-emerald-500 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Detailed Product Description</label>
+                    <textarea id="prodDescription" rows="3" placeholder="Full description shown on the product detail popup..." class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:border-emerald-500 outline-none resize-y"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Benefits Section Title</label>
+                        <input type="text" id="prodBenefitsTitle" value="কেন এই পণ্যটি বেছে নেবেন?" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:border-emerald-500 outline-none">
+                    </div>
+                    <div class="flex items-end">
+                        <label class="w-full flex items-center gap-2.5 p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 cursor-pointer">
+                            <input type="checkbox" id="prodInStock" checked class="w-4 h-4 rounded text-emerald-600 accent-emerald-600">
+                            <span class="font-bold text-emerald-900 dark:text-emerald-200">In Stock (Publicly Orderable)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Benefits Checklist (1 bullet per line)</label>
+                    <textarea id="prodFeatures" rows="3" placeholder="১০০% জেনুইন কোয়ালিটি&#10;সারাদেশে ক্যাশ অন ডেলিভারি" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:border-emerald-500 outline-none resize-y"></textarea>
+                </div>
 
                 <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
                     <button type="button" onclick="closeAdminProductModal()" class="px-4 py-2 text-xs font-bold text-slate-500 hover:text-slate-900 cursor-pointer">Cancel</button>
                     <button type="submit" id="saveAdminProductBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-md transition-all cursor-pointer">
-                        <i class="fa-solid fa-check"></i> Save Product
+                        <i class="fa-solid fa-check"></i> Save &amp; Publish Product
                     </button>
                 </div>
             </form>
@@ -1914,12 +1949,53 @@
             }
         }
 
+        let _adminFsKit = null;
+        async function getAdminFirestoreKit() {
+            if (_adminFsKit) return _adminFsKit;
+            if (!window.HabibAuth || !window.HabibAuth.db || !window.HabibAuth.auth || !window.HabibAuth.auth.currentUser) {
+                return null;
+            }
+            try {
+                const mod = await import('https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js');
+                _adminFsKit = { db: window.HabibAuth.db, ...mod };
+                return _adminFsKit;
+            } catch (err) {
+                console.warn('Firestore kit load notice:', err);
+                return null;
+            }
+        }
+
         // Orders & Recent Orders Table
         async function loadAdminOrders() {
             try {
                 const res = await adminFetch('/api/orders');
                 const rawOrders = await res.json().catch(() => []);
-                cachedOrders = Array.isArray(rawOrders) ? rawOrders : [];
+                let mergedOrders = Array.isArray(rawOrders) ? [...rawOrders] : [];
+
+                const fsKit = await getAdminFirestoreKit();
+                if (fsKit) {
+                    try {
+                        const snap = await fsKit.getDocs(fsKit.collection(fsKit.db, 'orders'));
+                        const byCode = new Map();
+                        mergedOrders.forEach(o => {
+                            const key = String(o.orderCode || o.id || '');
+                            if (key) byCode.set(key, o);
+                        });
+                        snap.forEach(d => {
+                            const data = d.data();
+                            if (!data) return;
+                            const key = String(data.orderCode || d.id || '');
+                            if (key && !byCode.has(key)) {
+                                byCode.set(key, data);
+                            }
+                        });
+                        mergedOrders = Array.from(byCode.values()).sort((a, b) => Number(b.id || 0) - Number(a.id || 0));
+                    } catch (fsErr) {
+                        console.warn('Admin Firestore orders merge notice:', fsErr.message || fsErr);
+                    }
+                }
+
+                cachedOrders = mergedOrders;
                 
                 document.getElementById('badgeOrdersCount').innerText = cachedOrders.length;
                 document.getElementById('dashMetricOrders').innerText = Number(1542 + cachedOrders.length).toLocaleString();
@@ -1988,6 +2064,9 @@
                                     : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200 inline-flex items-center gap-1"><i class="fa-solid fa-clock"></i> Sheet Pending</span>';
                             const cleanPhone = String(o.phone || '').replace(/[^0-9]/g, '');
                             const orderDisplayCode = escapeHtml(o.orderCode || (`#ORD-${o.id}`));
+                            const delivInfo = o.deliveryZoneLabel
+                                ? `${escapeHtml(o.deliveryZoneLabel)} (৳${Number(o.deliveryCharge || 0)})`
+                                : (o.deliveryCharge ? `৳${Number(o.deliveryCharge)}` : 'Standard');
 
                             return `
                                 <div class="bg-white dark:bg-[#111827] rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800/80 shadow-xs flex flex-col justify-between space-y-3">
@@ -2003,7 +2082,10 @@
                                         <div class="text-xs text-slate-500 space-y-1">
                                             <div><strong class="text-slate-700 dark:text-slate-300">Customer:</strong> ${escapeHtml(o.customerName)} (Qty: ${Number(o.quantity || 1)})</div>
                                             <div><strong class="text-slate-700 dark:text-slate-300">Phone:</strong> <a href="tel:${escapeHtml(cleanPhone)}" class="text-blue-500 hover:underline font-mono-code">${escapeHtml(o.phone)}</a></div>
+                                            ${o.customerEmail ? `<div><strong class="text-slate-700 dark:text-slate-300">Email:</strong> ${escapeHtml(o.customerEmail)}</div>` : ''}
                                             <div><strong class="text-slate-700 dark:text-slate-300">Address:</strong> ${escapeHtml(o.address)}</div>
+                                            ${o.customerNote ? `<div><strong class="text-slate-700 dark:text-slate-300">Note:</strong> ${escapeHtml(o.customerNote)}</div>` : ''}
+                                            <div><strong class="text-slate-700 dark:text-slate-300">Delivery:</strong> ${delivInfo}</div>
                                             <div><strong class="text-slate-700 dark:text-slate-300">Payment:</strong> <span class="text-emerald-700 font-bold">${escapeHtml(o.paymentMethod || 'Cash on Delivery')}</span></div>
                                         </div>
                                         ${syncStatus === 'failed' && sheetSync.lastError ? `
@@ -2013,7 +2095,7 @@
                                         ` : ''}
                                     </div>
                                     <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 flex-wrap">
-                                        <select onchange="updateOrderStatus(${Number(o.id)}, this.value)" class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-white rounded-lg text-xs px-2.5 py-1 outline-none">
+                                        <select onchange="updateOrderStatus(${Number(o.id)}, this.value, '${escapeHtml(o.orderCode || '')}')" class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-white rounded-lg text-xs px-2.5 py-1 outline-none">
                                             <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
                                             <option value="Confirmed" ${o.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
                                             <option value="Shipped" ${o.status === 'Shipped' ? 'selected' : ''}>Shipped</option>
@@ -2041,12 +2123,20 @@
             }
         }
 
-        async function updateOrderStatus(id, status) {
+        async function updateOrderStatus(id, status, orderCode) {
             await adminFetch(`/api/orders/${id}/status`, {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ status })
             });
+            if (orderCode) {
+                const fsKit = await getAdminFirestoreKit();
+                if (fsKit) {
+                    try {
+                        await fsKit.setDoc(fsKit.doc(fsKit.db, 'orders', String(orderCode)), { status }, { merge: true });
+                    } catch (e) {}
+                }
+            }
             loadAdminOrders();
         }
 
@@ -2064,6 +2154,14 @@
                 });
                 const data = await res.json().catch(() => ({}));
                 if (res.ok && data.success) {
+                    if (data.order && data.order.orderCode) {
+                        const fsKit = await getAdminFirestoreKit();
+                        if (fsKit) {
+                            try {
+                                await fsKit.setDoc(fsKit.doc(fsKit.db, 'orders', String(data.order.orderCode)), { sheetSync: data.order.sheetSync }, { merge: true });
+                            } catch (e) {}
+                        }
+                    }
                     alert(data.message || 'Order synced to Google Sheets.');
                 } else {
                     alert('Sync failed: ' + (data.error || 'Could not reach Google Sheets Web App.'));
@@ -2308,7 +2406,28 @@
             try {
                 const res = await adminFetch('/api/contacts');
                 const rawContacts = await res.json().catch(() => []);
-                cachedContacts = Array.isArray(rawContacts) ? rawContacts : [];
+                let mergedContacts = Array.isArray(rawContacts) ? [...rawContacts] : [];
+
+                const fsKit = await getAdminFirestoreKit();
+                if (fsKit) {
+                    try {
+                        const snap = await fsKit.getDocs(fsKit.collection(fsKit.db, 'contacts'));
+                        const byId = new Map();
+                        mergedContacts.forEach(c => byId.set(String(c.id), c));
+                        snap.forEach(d => {
+                            const data = d.data();
+                            if (data && data.message) {
+                                const key = String(data.id || d.id);
+                                if (!byId.has(key)) byId.set(key, data);
+                            }
+                        });
+                        mergedContacts = Array.from(byId.values()).sort((a, b) => Number(b.id || 0) - Number(a.id || 0));
+                    } catch (fsErr) {
+                        console.warn('Admin Firestore contacts merge notice:', fsErr.message || fsErr);
+                    }
+                }
+
+                cachedContacts = mergedContacts;
                 document.getElementById('badgeMessagesCount').innerText = cachedContacts.length;
 
                 const grid = document.getElementById('nexoraMessagesGrid');
@@ -2330,9 +2449,9 @@
                             <div class="p-3 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300">
                                 "${escapeHtml(c.message)}"
                             </div>
-                            ${c.reply ? `
+                            ${(c.adminReply || c.reply) ? `
                                 <div class="p-2.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-xs text-blue-700 dark:text-blue-300">
-                                    <strong>Admin Reply:</strong> ${escapeHtml(c.reply)}
+                                    <strong>Admin Reply:</strong> ${escapeHtml(c.adminReply || c.reply)}
                                 </div>
                             ` : ''}
                         </div>
@@ -2360,7 +2479,7 @@
             document.getElementById('modalClientName').innerText = contact.name;
             document.getElementById('modalMessageTime').innerText = contact.date || '';
             document.getElementById('modalClientMessage').innerText = `"${contact.message}"`;
-            document.getElementById('replyMessageText').value = contact.reply || '';
+            document.getElementById('replyMessageText').value = contact.adminReply || contact.reply || '';
             document.getElementById('replyModal').classList.remove('hidden');
             document.getElementById('replyModal').classList.add('flex');
         }
@@ -2373,12 +2492,12 @@
         async function submitReply(e) {
             e.preventDefault();
             const id = document.getElementById('replyContactId').value;
-            const reply = document.getElementById('replyMessageText').value;
+            const replyMessage = document.getElementById('replyMessageText').value;
 
             await adminFetch(`/api/contacts/${id}/reply`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ reply })
+                body: JSON.stringify({ replyMessage })
             });
             closeReplyModal();
             loadAdminContacts();
@@ -2417,7 +2536,33 @@
             try {
                 const res = await adminFetch('/api/admin/products');
                 const data = await res.json().catch(() => ({}));
-                cachedProducts = Array.isArray(data.products) ? data.products : [];
+                let list = Array.isArray(data.products) ? data.products : [];
+
+                const fsKit = await getAdminFirestoreKit();
+                if (fsKit) {
+                    try {
+                        const snap = await fsKit.getDocs(fsKit.collection(fsKit.db, 'products'));
+                        if (!snap.empty) {
+                            const byId = new Map();
+                            snap.forEach(d => {
+                                const pd = d.data();
+                                if (pd && pd.name) {
+                                    const nid = Number(pd.id) || parseInt(d.id, 10);
+                                    if (Number.isFinite(nid) && nid > 0) {
+                                        byId.set(nid, { ...pd, id: nid });
+                                    }
+                                }
+                            });
+                            if (byId.size > 0) {
+                                list = Array.from(byId.values()).sort((a, b) => Number(a.id) - Number(b.id));
+                            }
+                        }
+                    } catch (fsErr) {
+                        console.warn('Admin Firestore products load notice:', fsErr.message || fsErr);
+                    }
+                }
+
+                cachedProducts = list;
                 const countBadge = document.getElementById('adminProductsCountBadge');
                 if (countBadge) countBadge.innerText = `${cachedProducts.length} Items`;
                 filterAdminProducts();
@@ -2450,9 +2595,11 @@
             }
 
             grid.innerHTML = items.map(p => {
-                const priceNum = Number(p.price) || 0;
-                const oldPriceNum = Math.max(priceNum, Number(p.oldPrice) || priceNum);
+                const firstVar = Array.isArray(p.variants) && p.variants.length > 0 ? p.variants[0] : null;
+                const priceNum = Number(firstVar ? firstVar.price : p.price) || Number(p.price) || 0;
+                const oldPriceNum = Math.max(priceNum, Number(firstVar ? firstVar.oldPrice : p.oldPrice) || Number(p.oldPrice) || priceNum);
                 const inStock = p.inStock !== false;
+                const varCount = Array.isArray(p.variants) ? p.variants.length : 0;
                 return `
                     <div class="bg-white dark:bg-[#111827] rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800/80 shadow-xs flex flex-col justify-between">
                         <div>
@@ -2466,9 +2613,12 @@
                             <div class="p-4 space-y-2">
                                 <h4 class="font-extrabold text-slate-900 dark:text-white text-sm line-clamp-2">${escapeHtml(p.name)}</h4>
                                 <p class="text-[11px] text-slate-500 line-clamp-2">${escapeHtml(p.specs || '')}</p>
-                                <div class="flex items-center gap-2 pt-1">
-                                    <span class="text-base font-black font-mono-code text-emerald-600">৳${priceNum.toLocaleString()}</span>
-                                    ${oldPriceNum > priceNum ? `<span class="text-xs text-slate-400 line-through font-mono-code">৳${oldPriceNum.toLocaleString()}</span>` : ''}
+                                <div class="flex items-center justify-between gap-2 pt-1">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-base font-black font-mono-code text-emerald-600">৳${priceNum.toLocaleString()}</span>
+                                        ${oldPriceNum > priceNum ? `<span class="text-xs text-slate-400 line-through font-mono-code">৳${oldPriceNum.toLocaleString()}</span>` : ''}
+                                    </div>
+                                    ${varCount > 0 ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${varCount} options</span>` : ''}
                                 </div>
                             </div>
                         </div>
@@ -2498,14 +2648,48 @@
             }
         }
 
+        function addAdminVariantRow(label = '', price = '', oldPrice = '') {
+            const list = document.getElementById('adminVariantsList');
+            if (!list) return;
+            const row = document.createElement('div');
+            row.className = 'admin-variant-row grid grid-cols-12 gap-2 items-center';
+            row.innerHTML = `
+                <input type="text" placeholder="অপশন নাম (e.g. ১ কেজি)" value="${escapeHtml(label)}" class="col-span-5 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs outline-none adm-var-label">
+                <input type="number" min="1" placeholder="Price" value="${escapeHtml(String(price || ''))}" class="col-span-3 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-mono-code outline-none adm-var-price">
+                <input type="number" min="0" placeholder="Old Price" value="${escapeHtml(String(oldPrice || ''))}" class="col-span-3 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-mono-code outline-none adm-var-old">
+                <button type="button" onclick="this.parentElement.remove()" class="col-span-1 h-8 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 flex items-center justify-center cursor-pointer" title="Remove">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            `;
+            list.appendChild(row);
+        }
+
+        async function syncAdminBaselineToFirestoreIfEmpty(fsKit) {
+            if (!fsKit) return;
+            try {
+                const snap = await fsKit.getDocs(fsKit.collection(fsKit.db, 'products'));
+                if (snap.empty && cachedProducts.length > 0) {
+                    await Promise.all(cachedProducts.map(item =>
+                        fsKit.setDoc(fsKit.doc(fsKit.db, 'products', String(item.id)), {
+                            ...item,
+                            id: Number(item.id),
+                            inStock: item.inStock !== false
+                        }).catch(() => {})
+                    ));
+                }
+            } catch (e) {}
+        }
+
         function openAdminProductModal(productId = null) {
             const modal = document.getElementById('adminProductModal');
             const titleEl = document.getElementById('adminProductModalTitle');
             const errBox = document.getElementById('adminProductFormError');
+            const varList = document.getElementById('adminVariantsList');
             if (errBox) {
                 errBox.classList.add('hidden');
                 errBox.innerText = '';
             }
+            if (varList) varList.innerHTML = '';
 
             if (productId) {
                 const prod = cachedProducts.find(p => Number(p.id) === Number(productId));
@@ -2518,9 +2702,18 @@
                 document.getElementById('prodOldPrice').value = Number(prod.oldPrice) || Number(prod.price) || '';
                 document.getElementById('prodRating').value = Number(prod.rating || 4.9);
                 document.getElementById('prodReviews').value = Number(prod.reviews || 0);
+                document.getElementById('prodCallPhone').value = prod.callPhone || '01868-461577';
                 document.getElementById('prodImage').value = prod.image || '';
+                const extraGallery = (Array.isArray(prod.gallery) ? prod.gallery : []).filter(u => u && u !== prod.image);
+                document.getElementById('prodGallery').value = extraGallery.join('\n');
                 document.getElementById('prodSpecs').value = prod.specs || '';
+                document.getElementById('prodDescription').value = prod.description || prod.specs || '';
+                document.getElementById('prodBenefitsTitle').value = prod.benefitsTitle || 'কেন এই পণ্যটি বেছে নেবেন?';
+                document.getElementById('prodFeatures').value = (Array.isArray(prod.features) ? prod.features : []).join('\n');
                 document.getElementById('prodInStock').checked = prod.inStock !== false;
+                if (Array.isArray(prod.variants) && prod.variants.length > 0) {
+                    prod.variants.forEach(v => addAdminVariantRow(v.label, v.price, v.oldPrice));
+                }
                 if (titleEl) titleEl.innerHTML = '<i class="fa-solid fa-pen-to-square text-blue-600"></i><span>Edit &amp; Customize Product</span>';
             } else {
                 document.getElementById('adminProductForm').reset();
@@ -2529,6 +2722,8 @@
                 document.getElementById('prodCatLabel').value = PRODUCT_CAT_DEFAULTS.displays;
                 document.getElementById('prodRating').value = '4.9';
                 document.getElementById('prodReviews').value = '25';
+                document.getElementById('prodCallPhone').value = '01868-461577';
+                document.getElementById('prodBenefitsTitle').value = 'কেন এই পণ্যটি বেছে নেবেন?';
                 document.getElementById('prodInStock').checked = true;
                 if (titleEl) titleEl.innerHTML = '<i class="fa-solid fa-box-open text-emerald-600"></i><span>Add New Shop Product</span>';
             }
@@ -2550,6 +2745,25 @@
             const errBox = document.getElementById('adminProductFormError');
             if (errBox) errBox.classList.add('hidden');
 
+            const variants = [];
+            document.querySelectorAll('#adminVariantsList .admin-variant-row').forEach((row, idx) => {
+                const label = row.querySelector('.adm-var-label')?.value.trim();
+                const vPrice = Number(row.querySelector('.adm-var-price')?.value);
+                const vOld = Number(row.querySelector('.adm-var-old')?.value || vPrice);
+                if (label && Number.isFinite(vPrice) && vPrice > 0) {
+                    variants.push({
+                        id: `v_${idx + 1}`,
+                        label,
+                        price: Math.round(vPrice),
+                        oldPrice: Math.max(Math.round(vPrice), Math.round(vOld || vPrice))
+                    });
+                }
+            });
+
+            const mainImg = document.getElementById('prodImage').value.trim();
+            const extraGal = (document.getElementById('prodGallery')?.value || '').split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
+            const gallery = [mainImg, ...extraGal.filter(u => u !== mainImg)].filter(Boolean);
+
             const payload = {
                 name: document.getElementById('prodName').value.trim(),
                 category: document.getElementById('prodCategory').value,
@@ -2558,13 +2772,19 @@
                 oldPrice: Number(document.getElementById('prodOldPrice').value || document.getElementById('prodPrice').value),
                 rating: Number(document.getElementById('prodRating').value || 4.9),
                 reviews: parseInt(document.getElementById('prodReviews').value || '0', 10),
-                image: document.getElementById('prodImage').value.trim(),
+                callPhone: (document.getElementById('prodCallPhone')?.value || '').trim() || '01868-461577',
+                image: mainImg,
+                gallery,
+                variants,
                 specs: document.getElementById('prodSpecs').value.trim(),
+                description: (document.getElementById('prodDescription')?.value || '').trim(),
+                benefitsTitle: (document.getElementById('prodBenefitsTitle')?.value || '').trim(),
+                features: (document.getElementById('prodFeatures')?.value || '').split('\n').map(s => s.trim()).filter(Boolean),
                 inStock: document.getElementById('prodInStock').checked
             };
 
             btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Saving...';
+            btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Publishing...';
 
             try {
                 const url = editId ? `/api/admin/products/${editId}` : '/api/admin/products';
@@ -2576,6 +2796,19 @@
                 });
                 const data = await res.json().catch(() => ({}));
                 if (res.ok && data.success) {
+                    const fsKit = await getAdminFirestoreKit();
+                    if (fsKit && data.product) {
+                        await syncAdminBaselineToFirestoreIfEmpty(fsKit);
+                        try {
+                            await fsKit.setDoc(fsKit.doc(fsKit.db, 'products', String(data.product.id)), {
+                                ...data.product,
+                                id: Number(data.product.id),
+                                inStock: data.product.inStock !== false
+                            });
+                        } catch (fsWriteErr) {
+                            console.warn('Firestore product save notice:', fsWriteErr.message || fsWriteErr);
+                        }
+                    }
                     closeAdminProductModal();
                     loadAdminProducts();
                     loadAdminAuditLogs();
@@ -2590,7 +2823,7 @@
                 }
             } finally {
                 btn.disabled = false;
-                btn.innerHTML = '<i class="fa-solid fa-check"></i> Save Product';
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Save &amp; Publish Product';
             }
         }
 
@@ -2601,16 +2834,37 @@
                 body: JSON.stringify({ inStock: nextStock })
             });
             if (res.ok) {
+                const data = await res.json().catch(() => ({}));
+                const fsKit = await getAdminFirestoreKit();
+                if (fsKit && data.product) {
+                    await syncAdminBaselineToFirestoreIfEmpty(fsKit);
+                    try {
+                        await fsKit.setDoc(fsKit.doc(fsKit.db, 'products', String(id)), {
+                            ...data.product,
+                            id: Number(id),
+                            inStock: Boolean(nextStock)
+                        });
+                    } catch (e) {}
+                }
                 loadAdminProducts();
             }
         }
 
         async function deleteAdminProduct(id) {
             if (!confirm('Delete this product from the public shop catalog?')) return;
+            const fsKit = await getAdminFirestoreKit();
+            if (fsKit) {
+                await syncAdminBaselineToFirestoreIfEmpty(fsKit);
+            }
             const res = await adminFetch(`/api/admin/products/${id}`, {
                 method: 'DELETE'
             });
             if (res.ok) {
+                if (fsKit) {
+                    try {
+                        await fsKit.deleteDoc(fsKit.doc(fsKit.db, 'products', String(id)));
+                    } catch (e) {}
+                }
                 loadAdminProducts();
                 loadAdminAuditLogs();
             } else {

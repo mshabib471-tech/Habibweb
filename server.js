@@ -13,6 +13,17 @@ try {
   console.warn('[GenAI Load Notice]:', genaiLoadErr.message);
 }
 
+let fbClientApp = null;
+let fbClientDb = null;
+let fbFsFns = null;
+try {
+  const { initializeApp: initClientApp, getApps: getClientApps, getApp: getClientApp } = require('firebase/app');
+  const fsMod = require('firebase/firestore');
+  fbFsFns = fsMod;
+} catch (fbClientLoadErr) {
+  console.warn('[Firebase Client SDK Load Notice]:', fbClientLoadErr.message);
+}
+
 let initializeAdminApp = null;
 let getAdminApps = null;
 let getAdminAuth = null;
@@ -122,7 +133,7 @@ try {
   }
 }
 
-// Initialize Firebase Admin SDK when available
+// Initialize Firebase Admin SDK & Firestore Client SDK when available
 try {
   if (initializeAdminApp && getAdminApps && !getAdminApps().length) {
     initializeAdminApp({
@@ -131,6 +142,16 @@ try {
   }
 } catch (e) {
   console.warn('[Firebase Admin Initialization Notice]:', e.message);
+}
+
+try {
+  if (fbFsFns) {
+    const { initializeApp: initClientApp, getApps: getClientApps, getApp: getClientApp } = require('firebase/app');
+    fbClientApp = getClientApps().length ? getClientApp() : initClientApp(firebaseConfig);
+    fbClientDb = fbFsFns.getFirestore(fbClientApp, firebaseConfig.firestoreDatabaseId);
+  }
+} catch (e) {
+  console.warn('[Firestore Client Initialization Notice]:', e.message);
 }
 
 // API Endpoint for Firebase Config
@@ -146,7 +167,7 @@ app.get('/api/health', (req, res) => {
 
 const EXAMPLE_DB_FILE = path.join(__dirname, 'database.example.json');
 
-const DEFAULT_SHOP_PRODUCTS = [
+let DEFAULT_SHOP_PRODUCTS = [
   {
     id: 1,
     name: "iPhone 14 / 15 Pro OLED Display Assembly (OEM Quality)",
@@ -305,6 +326,18 @@ const DEFAULT_SHOP_PRODUCTS = [
   }
 ];
 
+function getDefaultProductsList() {
+  try {
+    if (fs.existsSync(EXAMPLE_DB_FILE)) {
+      const parsed = JSON.parse(fs.readFileSync(EXAMPLE_DB_FILE, 'utf8'));
+      if (Array.isArray(parsed.products) && parsed.products.length > 0) {
+        return parsed.products.map(p => ({ ...p }));
+      }
+    }
+  } catch (e) {}
+  return DEFAULT_SHOP_PRODUCTS.map(p => ({ ...p }));
+}
+
 // DB Helper with Serverless Fallback & Automatic Example Seeding
 function readDB() {
   if (!fs.existsSync(DB_FILE)) {
@@ -318,6 +351,7 @@ function readDB() {
     }
   }
   if (!fs.existsSync(DB_FILE)) {
+    const seeded = getDefaultProductsList();
     return {
       posts: [],
       bookings: [],
@@ -325,7 +359,8 @@ function readDB() {
       contacts: [],
       aiMessages: [],
       orders: [],
-      products: DEFAULT_SHOP_PRODUCTS.map(p => ({ ...p })),
+      products: seeded,
+      deletedProductIds: [],
       productsInitialized: true,
       offers: [],
       simRequests: [],
@@ -337,7 +372,7 @@ function readDB() {
       nextAiMsgId: 1,
       nextOrderId: 1,
       nextOrderSeq: 100001,
-      nextProductId: DEFAULT_SHOP_PRODUCTS.length + 1,
+      nextProductId: seeded.length + 1,
       nextOfferId: 1,
       nextSimReqId: 1,
       auditLogs: []
@@ -355,6 +390,7 @@ function readDB() {
     data.simRequests = data.simRequests || [];
     data.simActivityLogs = data.simActivityLogs || [];
     data.auditLogs = data.auditLogs || [];
+    data.deletedProductIds = Array.isArray(data.deletedProductIds) ? data.deletedProductIds : [];
     data.nextPostId = data.nextPostId || 1;
     data.nextBookingId = data.nextBookingId || 1;
     data.nextUserId = data.nextUserId || 1;
@@ -366,14 +402,43 @@ function readDB() {
     data.nextSimReqId = data.nextSimReqId || 1;
 
     if (!data.productsInitialized && (!Array.isArray(data.products) || data.products.length === 0)) {
-      data.products = DEFAULT_SHOP_PRODUCTS.map(p => ({ ...p }));
+      const seeded = getDefaultProductsList();
+      data.products = seeded;
       data.productsInitialized = true;
-      data.nextProductId = DEFAULT_SHOP_PRODUCTS.length + 1;
+      data.nextProductId = seeded.length + 1;
       try {
         fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
       } catch (e) {}
     } else {
       data.products = Array.isArray(data.products) ? data.products : [];
+      const seedById = new Map(getDefaultProductsList().map(sp => [Number(sp.id), sp]));
+      let enrichedAny = false;
+      data.products = data.products.map(p => {
+        const sp = seedById.get(Number(p.id));
+        if (!sp || p.updatedAt) return p;
+        const missingFields =
+          (!Array.isArray(p.variants) && Array.isArray(sp.variants)) ||
+          (!Array.isArray(p.gallery) && Array.isArray(sp.gallery)) ||
+          (!Array.isArray(p.features) && Array.isArray(sp.features)) ||
+          (!p.description && sp.description) ||
+          (!p.callPhone && sp.callPhone);
+        if (!missingFields) return p;
+        enrichedAny = true;
+        return {
+          ...p,
+          gallery: Array.isArray(p.gallery) ? p.gallery : sp.gallery,
+          variants: Array.isArray(p.variants) ? p.variants : sp.variants,
+          description: p.description || sp.description || p.specs,
+          benefitsTitle: p.benefitsTitle || sp.benefitsTitle || 'কেন এই পণ্যটি বেছে নেবেন?',
+          features: Array.isArray(p.features) ? p.features : sp.features,
+          callPhone: p.callPhone || sp.callPhone || '01868-461577'
+        };
+      });
+      if (enrichedAny) {
+        try {
+          fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
+        } catch (e) {}
+      }
       const maxProdId = data.products.reduce((max, p) => Math.max(max, Number(p.id) || 0), 0);
       data.nextProductId = Math.max(Number(data.nextProductId) || 1, maxProdId + 1);
     }
@@ -2583,9 +2648,9 @@ app.get(['/dashboard', '/dashboard.html', '/user-dashboard', '/user-dashboard.ht
   res.sendFile(path.join(__dirname, 'dashboard.html'));
 });
 
-// Contact Form API with User ID & Admin Message Reply System
-app.post('/api/contact', (req, res) => {
-  const { name, contact, message, subject, userCode } = req.body;
+// Contact Form API with User ID, Firestore Persistence & Admin Message Reply System
+app.post('/api/contact', async (req, res) => {
+  const { name, contact, message, subject, userCode } = req.body || {};
   if (!name || !contact || !message) {
     return res.status(400).json({ error: 'Name, contact info, and message are required.' });
   }
@@ -2594,19 +2659,43 @@ app.post('/api/contact', (req, res) => {
   db.nextContactId = db.nextContactId || 1;
   const newMsg = {
     id: db.nextContactId++,
-    userCode: userCode || '',
-    name: name.trim(),
-    contact: contact.trim(),
-    message: message.trim(),
-    subject: (subject || 'General Inquiry').trim(),
+    userCode: String(userCode || '').trim().slice(0, 64),
+    name: String(name).trim().slice(0, 100),
+    contact: String(contact).trim().slice(0, 120),
+    message: String(message).trim().slice(0, 2000),
+    subject: String(subject || 'General Inquiry').trim().slice(0, 160),
     status: 'pending',
     adminReply: '',
     repliedAt: '',
     replyMethod: '',
+    createdAt: new Date().toISOString(),
     date: new Date().toLocaleDateString('en-GB') + ' ' + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
   };
   db.contacts.unshift(newMsg);
   writeDB(db);
+
+  if (fbClientDb && fbFsFns) {
+    try {
+      const docId = `msg_${Date.now()}_${crypto.randomInt(100, 999)}`;
+      await Promise.race([
+        fbFsFns.setDoc(fbFsFns.doc(fbClientDb, 'contacts', docId), {
+          id: newMsg.id,
+          name: newMsg.name,
+          contact: newMsg.contact,
+          message: newMsg.message,
+          subject: newMsg.subject,
+          userCode: newMsg.userCode,
+          status: 'pending',
+          date: newMsg.date,
+          createdAt: newMsg.createdAt
+        }),
+        new Promise((resolve) => setTimeout(resolve, 2500))
+      ]);
+    } catch (fsErr) {
+      console.warn('[Firestore Contact Backup Notice]:', fsErr.message);
+    }
+  }
+
   res.json({ success: true, message: 'Message received successfully!', id: newMsg.id });
 });
 
@@ -2683,7 +2772,7 @@ app.delete('/api/ai-messages/:id', checkAdmin, (req, res) => {
 });
 
 // ============================================================================
-// SHOP PRODUCTS CATALOG & GOOGLE SHEETS ORDER INTEGRATION
+// SHOP PRODUCTS CATALOG, FIRESTORE HYBRID SYNC & GOOGLE SHEETS ORDER INTEGRATION
 // ============================================================================
 const DEFAULT_GOOGLE_SHEETS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxXA7w2dQ-hhJTCsu8eUNaqyGoLM3-7o6pzL9lujwep3GE1qw6fRwgRuk9zImQH9nYMYA/exec';
 const DEFAULT_GOOGLE_SHEETS_SPREADSHEET_ID = '10BFj8IGwn8Gj0yJm2IYr5CpPCggV7CZ2i4hZg-pXp-M';
@@ -2697,23 +2786,63 @@ const ALLOWED_PRODUCT_CATEGORIES = {
   frp: 'FRP & Dongles'
 };
 
+const DELIVERY_ZONES = {
+  chattogram_inside: { key: 'chattogram_inside', label: 'চট্টগ্রাম জেলার ভেতরে', fee: 80 },
+  outside_chattogram: { key: 'outside_chattogram', label: 'চট্টগ্রাম জেলার বাহিরে', fee: 150 }
+};
+
+function isValidImageUrl(urlStr) {
+  const s = String(urlStr || '').trim();
+  return Boolean(s && (s.startsWith('/') || /^https?:\/\//i.test(s)));
+}
+
 function sanitizeProductPayload(body, existingProduct = null) {
-  const name = body.name !== undefined ? String(body.name).trim().slice(0, 140) : (existingProduct ? existingProduct.name : '');
+  const name = body.name !== undefined ? String(body.name).trim().slice(0, 160) : (existingProduct ? existingProduct.name : '');
   if (!name || name.length < 2) {
     return { error: 'Product name must be at least 2 characters.' };
   }
 
   let category = body.category !== undefined ? String(body.category).trim().toLowerCase() : (existingProduct ? existingProduct.category : 'displays');
-  if (!/^[a-z0-9_-]{2,32}$/.test(category)) {
+  if (!/^[a-z0-9_-]{2,40}$/.test(category)) {
     category = 'displays';
   }
 
   const defaultCatLabel = ALLOWED_PRODUCT_CATEGORIES[category] || 'Repair Parts';
   const catLabel = body.catLabel !== undefined
-    ? String(body.catLabel).trim().slice(0, 48) || defaultCatLabel
+    ? String(body.catLabel).trim().slice(0, 60) || defaultCatLabel
     : (existingProduct ? existingProduct.catLabel : defaultCatLabel);
 
-  const rawPrice = body.price !== undefined ? Number(body.price) : (existingProduct ? Number(existingProduct.price) : NaN);
+  // Parse variants (e.g. [{ id, label, price, oldPrice }])
+  let variants = [];
+  if (body.variants !== undefined) {
+    if (Array.isArray(body.variants)) {
+      variants = body.variants
+        .slice(0, 20)
+        .map((v, idx) => {
+          if (!v || typeof v !== 'object') return null;
+          const label = String(v.label || v.name || '').trim().slice(0, 60);
+          const vPrice = Math.round(Number(v.price));
+          if (!label || !Number.isFinite(vPrice) || vPrice <= 0 || vPrice > 10000000) return null;
+          let vOld = Number(v.oldPrice);
+          vOld = (!Number.isFinite(vOld) || vOld < vPrice) ? vPrice : Math.round(vOld);
+          const rawId = String(v.id || `var_${idx + 1}`).trim().replace(/[^a-zA-Z0-9_-]/g, '');
+          return {
+            id: rawId || `var_${idx + 1}`,
+            label,
+            price: vPrice,
+            oldPrice: vOld
+          };
+        })
+        .filter(Boolean);
+    }
+  } else if (existingProduct && Array.isArray(existingProduct.variants)) {
+    variants = existingProduct.variants;
+  }
+
+  let rawPrice = body.price !== undefined ? Number(body.price) : (existingProduct ? Number(existingProduct.price) : NaN);
+  if ((!Number.isFinite(rawPrice) || rawPrice <= 0) && variants.length > 0) {
+    rawPrice = variants[0].price;
+  }
   if (!Number.isFinite(rawPrice) || rawPrice <= 0 || rawPrice > 10000000) {
     return { error: 'Valid positive product price is required.' };
   }
@@ -2736,23 +2865,65 @@ function sanitizeProductPayload(body, existingProduct = null) {
   const rawImage = body.image !== undefined ? String(body.image).trim() : (existingProduct ? existingProduct.image : '');
   let image = 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=600&q=75';
   if (rawImage) {
-    if (rawImage.startsWith('/') || /^https?:\/\//i.test(rawImage)) {
-      image = rawImage.slice(0, 600);
+    if (isValidImageUrl(rawImage)) {
+      image = rawImage.slice(0, 1000);
     } else {
       return { error: 'Product image URL must begin with http://, https://, or /' };
     }
   }
 
+  let gallery = [];
+  if (body.gallery !== undefined) {
+    const rawList = Array.isArray(body.gallery)
+      ? body.gallery
+      : String(body.gallery || '').split(/[\n,]+/);
+    gallery = rawList
+      .map(u => String(u || '').trim().slice(0, 1000))
+      .filter(u => isValidImageUrl(u))
+      .slice(0, 8);
+  } else if (existingProduct && Array.isArray(existingProduct.gallery)) {
+    gallery = existingProduct.gallery.filter(u => isValidImageUrl(u)).slice(0, 8);
+  }
+  if (image && !gallery.includes(image)) {
+    gallery.unshift(image);
+  }
+  gallery = gallery.slice(0, 8);
+
   const specs = body.specs !== undefined
-    ? String(body.specs).trim().slice(0, 320)
+    ? String(body.specs).trim().slice(0, 500)
     : (existingProduct ? existingProduct.specs : '100% Lab Tested Genuine Quality.');
+
+  const description = body.description !== undefined
+    ? String(body.description).trim().slice(0, 4000)
+    : (existingProduct && existingProduct.description ? existingProduct.description : (specs || '100% Lab Tested Genuine Quality.'));
+
+  const benefitsTitle = body.benefitsTitle !== undefined
+    ? String(body.benefitsTitle).trim().slice(0, 160)
+    : (existingProduct && existingProduct.benefitsTitle ? existingProduct.benefitsTitle : 'কেন এই পণ্যটি বেছে নেবেন?');
+
+  let features = [];
+  if (body.features !== undefined) {
+    const rawFeat = Array.isArray(body.features)
+      ? body.features
+      : String(body.features || '').split('\n');
+    features = rawFeat
+      .map(f => String(f || '').trim().slice(0, 220))
+      .filter(Boolean)
+      .slice(0, 20);
+  } else if (existingProduct && Array.isArray(existingProduct.features)) {
+    features = existingProduct.features.slice(0, 20);
+  }
+
+  const callPhone = body.callPhone !== undefined
+    ? String(body.callPhone).trim().slice(0, 30) || '01868-461577'
+    : (existingProduct && existingProduct.callPhone ? existingProduct.callPhone : '01868-461577');
 
   const inStock = body.inStock !== undefined
     ? (body.inStock === true || body.inStock === 'true' || body.inStock === 1 || body.inStock === '1')
     : (existingProduct ? Boolean(existingProduct.inStock) : true);
 
   const badge = body.badge !== undefined
-    ? String(body.badge).trim().slice(0, 32)
+    ? String(body.badge).trim().slice(0, 40)
     : (existingProduct && existingProduct.badge ? existingProduct.badge : '');
 
   return {
@@ -2765,30 +2936,111 @@ function sanitizeProductPayload(body, existingProduct = null) {
       rating,
       reviews,
       image,
+      gallery,
+      variants,
       specs: specs || '100% Lab Tested Genuine Quality.',
+      description: description || specs || '100% Lab Tested Genuine Quality.',
+      benefitsTitle: benefitsTitle || 'কেন এই পণ্যটি বেছে নেবেন?',
+      features,
+      callPhone,
       inStock,
       badge
     }
   };
 }
 
+async function fetchFirestoreProductsList() {
+  if (!fbClientDb || !fbFsFns) return null;
+  try {
+    const snap = await Promise.race([
+      fbFsFns.getDocs(fbFsFns.collection(fbClientDb, 'products')),
+      new Promise((resolve) => setTimeout(() => resolve(null), 2500))
+    ]);
+    if (!snap || typeof snap.forEach !== 'function') return null;
+    const list = [];
+    snap.forEach((docSnap) => {
+      const data = docSnap.data();
+      if (data && data.name) {
+        const numericId = Number(data.id) || parseInt(docSnap.id, 10);
+        if (Number.isFinite(numericId) && numericId > 0) {
+          list.push({ ...data, id: numericId });
+        }
+      }
+    });
+    return list;
+  } catch (err) {
+    console.warn('[Firestore Products Fetch Notice]:', err.message);
+    return null;
+  }
+}
+
+async function fetchFirestoreProductById(productId) {
+  if (!fbClientDb || !fbFsFns) return null;
+  try {
+    const snap = await Promise.race([
+      fbFsFns.getDoc(fbFsFns.doc(fbClientDb, 'products', String(productId))),
+      new Promise((resolve) => setTimeout(() => resolve(null), 2500))
+    ]);
+    if (snap && typeof snap.exists === 'function' && snap.exists()) {
+      const data = snap.data();
+      return { ...data, id: Number(data.id) || Number(productId) };
+    }
+  } catch (err) {
+    console.warn('[Firestore Single Product Fetch Notice]:', err.message);
+  }
+  return null;
+}
+
+async function getMergedShopProducts(db) {
+  const localProducts = Array.isArray(db.products) ? db.products : [];
+  const deletedSet = new Set((db.deletedProductIds || []).map(x => Number(x)));
+  const remoteProducts = await fetchFirestoreProductsList();
+
+  if (remoteProducts && remoteProducts.length > 0) {
+    const byId = new Map();
+    // Remote Firestore catalog is authoritative across serverless cold starts
+    remoteProducts.forEach(p => {
+      if (!deletedSet.has(Number(p.id))) {
+        byId.set(Number(p.id), p);
+      }
+    });
+    // Include any fresher local writes in case Firestore mirror is lagging
+    localProducts.forEach(lp => {
+      const lid = Number(lp.id);
+      if (deletedSet.has(lid)) return;
+      const existing = byId.get(lid);
+      if (!existing) {
+        // Only merge local items that were edited/created after seed if remote is incomplete
+        if (lp.updatedAt) byId.set(lid, lp);
+      } else if (lp.updatedAt && existing.updatedAt && lp.updatedAt > existing.updatedAt) {
+        byId.set(lid, lp);
+      }
+    });
+    return Array.from(byId.values());
+  }
+
+  return localProducts.filter(p => !deletedSet.has(Number(p.id)));
+}
+
 // Public Shop Catalog API
-app.get('/api/products', (req, res) => {
+app.get('/api/products', async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const db = readDB();
-  const list = (db.products || []).slice().sort((a, b) => Number(a.id) - Number(b.id));
+  const merged = await getMergedShopProducts(db);
+  const list = merged.slice().sort((a, b) => Number(a.id) - Number(b.id));
   res.json({ success: true, products: list });
 });
 
 // Admin Shop Products CRUD API (Protected by checkAdmin + CSRF)
-app.get('/api/admin/products', checkAdmin, (req, res) => {
+app.get('/api/admin/products', checkAdmin, async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const db = readDB();
-  const list = (db.products || []).slice().sort((a, b) => Number(b.id) - Number(a.id));
+  const merged = await getMergedShopProducts(db);
+  const list = merged.slice().sort((a, b) => Number(b.id) - Number(a.id));
   res.json({ success: true, products: list });
 });
 
-app.post('/api/admin/products', checkAdmin, (req, res) => {
+app.post('/api/admin/products', checkAdmin, async (req, res) => {
   if (!verifyAdminCsrf(req)) {
     return res.status(403).json({ error: 'CSRF validation failed for admin product action.' });
   }
@@ -2800,16 +3052,26 @@ app.post('/api/admin/products', checkAdmin, (req, res) => {
   const db = readDB();
   db.products = db.products || [];
   db.productsInitialized = true;
-  db.nextProductId = Math.max(Number(db.nextProductId) || 1, db.products.reduce((m, p) => Math.max(m, Number(p.id) || 0), 0) + 1);
+  const remoteList = await fetchFirestoreProductsList().catch(() => null);
+  const maxLocalId = db.products.reduce((m, p) => Math.max(m, Number(p.id) || 0), 0);
+  const maxRemoteId = Array.isArray(remoteList) ? remoteList.reduce((m, p) => Math.max(m, Number(p.id) || 0), 0) : 0;
+  db.nextProductId = Math.max(Number(db.nextProductId) || 1, maxLocalId + 1, maxRemoteId + 1);
+
+  const requestedId = parseInt(req.body && req.body.id, 10);
+  const assignedId = (Number.isFinite(requestedId) && requestedId > 0 && !db.products.some(p => Number(p.id) === requestedId))
+    ? requestedId
+    : db.nextProductId++;
+  if (assignedId >= db.nextProductId) db.nextProductId = assignedId + 1;
 
   const created = {
-    id: db.nextProductId++,
+    id: assignedId,
     ...product,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
     updatedBy: req.adminUser.email
   };
   db.products.unshift(created);
+  db.deletedProductIds = (db.deletedProductIds || []).filter(id => Number(id) !== assignedId);
   db.auditLogs = db.auditLogs || [];
   db.auditLogs.unshift({
     action: 'PRODUCT_CREATED',
@@ -2822,7 +3084,7 @@ app.post('/api/admin/products', checkAdmin, (req, res) => {
   res.status(201).json({ success: true, product: created });
 });
 
-function handleAdminUpdateProduct(req, res) {
+async function handleAdminUpdateProduct(req, res) {
   if (!verifyAdminCsrf(req)) {
     return res.status(403).json({ error: 'CSRF validation failed for admin product action.' });
   }
@@ -2832,12 +3094,15 @@ function handleAdminUpdateProduct(req, res) {
   }
 
   const db = readDB();
-  const idx = (db.products || []).findIndex(p => Number(p.id) === targetId);
-  if (idx === -1) {
+  let idx = (db.products || []).findIndex(p => Number(p.id) === targetId);
+  let existing = idx !== -1 ? db.products[idx] : null;
+  if (!existing) {
+    existing = await fetchFirestoreProductById(targetId);
+  }
+  if (!existing) {
     return res.status(404).json({ error: 'Product not found.' });
   }
 
-  const existing = db.products[idx];
   const { product, error } = sanitizeProductPayload(req.body || {}, existing);
   if (error) {
     return res.status(400).json({ error });
@@ -2846,11 +3111,15 @@ function handleAdminUpdateProduct(req, res) {
   const updated = {
     ...existing,
     ...product,
-    id: existing.id,
+    id: Number(existing.id),
     updatedAt: new Date().toISOString(),
     updatedBy: req.adminUser.email
   };
-  db.products[idx] = updated;
+  if (idx !== -1) {
+    db.products[idx] = updated;
+  } else {
+    db.products.unshift(updated);
+  }
   db.productsInitialized = true;
   db.auditLogs = db.auditLogs || [];
   db.auditLogs.unshift({
@@ -2867,7 +3136,7 @@ function handleAdminUpdateProduct(req, res) {
 app.patch('/api/admin/products/:id', checkAdmin, handleAdminUpdateProduct);
 app.put('/api/admin/products/:id', checkAdmin, handleAdminUpdateProduct);
 
-app.delete('/api/admin/products/:id', checkAdmin, (req, res) => {
+app.delete('/api/admin/products/:id', checkAdmin, async (req, res) => {
   if (!verifyAdminCsrf(req)) {
     return res.status(403).json({ error: 'CSRF validation failed for admin product action.' });
   }
@@ -2877,12 +3146,16 @@ app.delete('/api/admin/products/:id', checkAdmin, (req, res) => {
   }
 
   const db = readDB();
-  const existing = (db.products || []).find(p => Number(p.id) === targetId);
+  let existing = (db.products || []).find(p => Number(p.id) === targetId);
+  if (!existing) {
+    existing = await fetchFirestoreProductById(targetId);
+  }
   if (!existing) {
     return res.status(404).json({ error: 'Product not found.' });
   }
 
   db.products = (db.products || []).filter(p => Number(p.id) !== targetId);
+  db.deletedProductIds = Array.from(new Set([...(db.deletedProductIds || []), targetId]));
   db.productsInitialized = true;
   db.auditLogs = db.auditLogs || [];
   db.auditLogs.unshift({
@@ -2905,19 +3178,24 @@ function getGoogleSheetsConfig() {
 
 function generateAuthoritativeOrderCode(db) {
   db.orders = db.orders || [];
-  let seq = Number(db.nextOrderSeq) || 100001;
   const existingCodes = new Set(db.orders.map(o => String(o.orderCode || '').toUpperCase()));
-  while (existingCodes.has(`HIF-${seq}`)) {
-    seq++;
+  // Cross-instance collision-resistant sequential/time-based ID (never resets to duplicate HIF-100001 on cold Vercel containers)
+  const timeComponent = String(Date.now()).slice(-5);
+  let candidate = `HIF-${timeComponent}${crypto.randomInt(100, 999)}`;
+  while (existingCodes.has(candidate)) {
+    candidate = `HIF-${timeComponent}${crypto.randomInt(100, 999)}`;
   }
-  db.nextOrderSeq = seq + 1;
-  return `HIF-${seq}`;
+  db.nextOrderSeq = (Number(db.nextOrderSeq) || 100001) + 1;
+  return candidate;
 }
 
 async function syncOrderToGoogleSheet(orderIdOrObj, { forceRetry = false } = {}) {
   const numericOrderId = typeof orderIdOrObj === 'object' ? Number(orderIdOrObj.id) : Number(orderIdOrObj);
   let db = readDB();
   let order = (db.orders || []).find(o => Number(o.id) === numericOrderId);
+  if (!order && typeof orderIdOrObj === 'object') {
+    order = orderIdOrObj;
+  }
   if (!order) {
     return { success: false, status: 'failed', error: 'Order record not found in database.' };
   }
@@ -2958,15 +3236,18 @@ async function syncOrderToGoogleSheet(orderIdOrObj, { forceRetry = false } = {})
     writeDB(db);
 
     const verifiedTotalBalance = Number(order.totalAmount);
-    const productDisplay = Number(order.quantity) > 1
-      ? `${order.productName} (x${order.quantity})`
-      : String(order.productName);
+    const productDisplay = String(order.productName || 'Order Item');
+    const addressParts = [order.address];
+    if (order.deliveryZoneLabel) addressParts.push(`[${order.deliveryZoneLabel}]`);
+    if (order.customerEmail) addressParts.push(`(${order.customerEmail})`);
+    if (order.customerNote) addressParts.push(`[মন্তব্য: ${order.customerNote}]`);
+    const fullSheetAddress = addressParts.filter(Boolean).join(' ').slice(0, 380);
 
     // Exact Column Order A-F + normalized keys for Apps Script compatibility
     const payload = {
       "Your Full Name": order.customerName,
       "Mobile Number": order.phone,
-      "Full Delivery Address": order.address,
+      "Full Delivery Address": fullSheetAddress,
       "Balance": verifiedTotalBalance,
       "Product Name": productDisplay,
       "Order ID": order.orderCode,
@@ -2978,9 +3259,15 @@ async function syncOrderToGoogleSheet(orderIdOrObj, { forceRetry = false } = {})
       mobileNumber: order.phone,
       phone: order.phone,
       phoneNumber: order.phone,
-      address: order.address,
-      deliveryAddress: order.address,
-      fullDeliveryAddress: order.address,
+      address: fullSheetAddress,
+      deliveryAddress: fullSheetAddress,
+      fullDeliveryAddress: fullSheetAddress,
+      email: order.customerEmail || '',
+      note: order.customerNote || '',
+      customerNote: order.customerNote || '',
+      deliveryZone: order.deliveryZoneLabel || '',
+      deliveryCharge: Number(order.deliveryCharge || 0),
+      subtotal: Number(order.subtotal || verifiedTotalBalance),
       balance: verifiedTotalBalance,
       totalPrice: verifiedTotalBalance,
       totalAmount: verifiedTotalBalance,
@@ -3024,11 +3311,9 @@ async function syncOrderToGoogleSheet(orderIdOrObj, { forceRetry = false } = {})
 
     // Re-read DB to avoid clobbering concurrent mutations
     db = readDB();
-    order = (db.orders || []).find(o => Number(o.id) === numericOrderId);
-    if (!order) {
-      return { success: false, status: 'failed', error: 'Order removed during sync.' };
-    }
-    order.sheetSync = order.sheetSync || {};
+    const storedOrder = (db.orders || []).find(o => Number(o.id) === numericOrderId);
+    const targetOrder = storedOrder || order;
+    targetOrder.sheetSync = targetOrder.sheetSync || {};
 
     const confirmed = Boolean(
       response.ok &&
@@ -3038,48 +3323,112 @@ async function syncOrderToGoogleSheet(orderIdOrObj, { forceRetry = false } = {})
     );
 
     if (confirmed) {
-      order.sheetSync.status = 'synced';
-      order.sheetSync.syncedAt = new Date().toISOString();
-      order.sheetSync.lastError = null;
-      order.sheetSync.duplicateDetected = Boolean(parsed.duplicate);
-      order.sheetSync.sheetRow = parsed.rowNumber || parsed.row || order.sheetSync.sheetRow || null;
-      order.sheetSync.remoteMessage = String(parsed.message || 'Synced to Google Sheet').slice(0, 160);
+      targetOrder.sheetSync.status = 'synced';
+      targetOrder.sheetSync.syncedAt = new Date().toISOString();
+      targetOrder.sheetSync.lastError = null;
+      targetOrder.sheetSync.duplicateDetected = Boolean(parsed.duplicate);
+      targetOrder.sheetSync.sheetRow = parsed.rowNumber || parsed.row || targetOrder.sheetSync.sheetRow || null;
+      targetOrder.sheetSync.remoteMessage = String(parsed.message || 'Synced to Google Sheet').slice(0, 160);
       writeDB(db);
-      return { success: true, status: 'synced', duplicate: Boolean(parsed.duplicate), remote: parsed, order };
+      if (fbClientDb && fbFsFns && targetOrder.orderCode) {
+        try {
+          await Promise.race([
+            fbFsFns.setDoc(fbFsFns.doc(fbClientDb, 'orders', String(targetOrder.orderCode)), { sheetSync: targetOrder.sheetSync }, { merge: true }),
+            new Promise((resolve) => setTimeout(resolve, 2000))
+          ]);
+        } catch (e) {}
+      }
+      return { success: true, status: 'synced', duplicate: Boolean(parsed.duplicate), remote: parsed, order: targetOrder };
     }
 
     const errMsg = (parsed && (parsed.error || parsed.message))
       ? String(parsed.error || parsed.message).slice(0, 220)
       : `Google Apps Script returned HTTP ${response.status} (non-JSON or rejected response).`;
-    order.sheetSync.status = 'failed';
-    order.sheetSync.lastError = errMsg;
+    targetOrder.sheetSync.status = 'failed';
+    targetOrder.sheetSync.lastError = errMsg;
     writeDB(db);
-    return { success: false, status: 'failed', error: errMsg, remote: parsed, order };
+    if (fbClientDb && fbFsFns && targetOrder.orderCode) {
+      try {
+        await Promise.race([
+          fbFsFns.setDoc(fbFsFns.doc(fbClientDb, 'orders', String(targetOrder.orderCode)), { sheetSync: targetOrder.sheetSync }, { merge: true }),
+          new Promise((resolve) => setTimeout(resolve, 2000))
+        ]);
+      } catch (e) {}
+    }
+    return { success: false, status: 'failed', error: errMsg, remote: parsed, order: targetOrder };
   } catch (err) {
     db = readDB();
-    order = (db.orders || []).find(o => Number(o.id) === numericOrderId);
-    if (order) {
-      order.sheetSync = order.sheetSync || {};
-      order.sheetSync.status = 'failed';
-      order.sheetSync.lastError = String(err.message || 'Network timeout contacting Google Sheets Web App').slice(0, 220);
+    const storedOrder = (db.orders || []).find(o => Number(o.id) === numericOrderId);
+    const targetOrder = storedOrder || order;
+    if (targetOrder) {
+      targetOrder.sheetSync = targetOrder.sheetSync || {};
+      targetOrder.sheetSync.status = 'failed';
+      targetOrder.sheetSync.lastError = String(err.message || 'Network timeout contacting Google Sheets Web App').slice(0, 220);
       writeDB(db);
+      if (fbClientDb && fbFsFns && targetOrder.orderCode) {
+        try {
+          await Promise.race([
+            fbFsFns.setDoc(fbFsFns.doc(fbClientDb, 'orders', String(targetOrder.orderCode)), { sheetSync: targetOrder.sheetSync }, { merge: true }),
+            new Promise((resolve) => setTimeout(resolve, 2000))
+          ]);
+        } catch (e) {}
+      }
     }
-    return { success: false, status: 'failed', error: err.message || 'Google Sheets sync error', order };
+    return { success: false, status: 'failed', error: err.message || 'Google Sheets sync error', order: targetOrder };
   } finally {
     inFlightSheetSyncs.delete(lockKey);
   }
 }
 
-// Ecommerce Shop Orders API (Authenticated User + Authoritative Server Pricing + Cash on Delivery Only + Google Sheets Sync)
-app.post('/api/orders', async (req, res) => {
-  const authUser = await getAuthenticatedUser(req);
-  if (!authUser || !authUser.email) {
-    return res.status(401).json({
-      error: 'Authentication required. Please sign in to place an order.'
-    });
+async function persistFirestoreOrder(newOrder) {
+  if (!fbClientDb || !fbFsFns) return;
+  try {
+    const docData = {
+      id: Number(newOrder.id),
+      orderCode: newOrder.orderCode,
+      userCode: newOrder.userCode || '',
+      customerName: newOrder.customerName,
+      phone: newOrder.phone,
+      address: newOrder.address,
+      customerEmail: newOrder.customerEmail || '',
+      email: newOrder.email || '',
+      customerNote: newOrder.customerNote || '',
+      productName: newOrder.productName,
+      items: (newOrder.items || []).map(it => ({
+        productId: Number(it.productId),
+        productName: String(it.productName || ''),
+        variantLabel: String(it.variantLabel || ''),
+        unitPrice: Number(it.unitPrice || 0),
+        quantity: Number(it.quantity || 1)
+      })),
+      quantity: Number(newOrder.quantity || 1),
+      deliveryZone: newOrder.deliveryZone,
+      deliveryZoneLabel: newOrder.deliveryZoneLabel,
+      deliveryCharge: Number(newOrder.deliveryCharge || 0),
+      subtotal: Number(newOrder.subtotal || 0),
+      totalAmount: Number(newOrder.totalAmount || 0),
+      price: newOrder.price,
+      paymentMethod: 'Cash on Delivery',
+      status: newOrder.status || 'Pending',
+      sheetSync: newOrder.sheetSync || { status: 'pending' },
+      createdAt: newOrder.createdAt,
+      date: newOrder.date
+    };
+    if (newOrder.uid) docData.userId = newOrder.uid;
+    await Promise.race([
+      fbFsFns.setDoc(fbFsFns.doc(fbClientDb, 'orders', String(newOrder.orderCode)), docData, { merge: true }),
+      new Promise((resolve) => setTimeout(resolve, 2500))
+    ]);
+  } catch (fsErr) {
+    console.warn('[Firestore Order Backup Notice]:', fsErr.message);
   }
+}
 
+// Ecommerce Shop Orders API (Guest & Authenticated COD Checkout + Authoritative Server Pricing + Google Sheets Sync)
+app.post('/api/orders', async (req, res) => {
+  const authUser = await getAuthenticatedUser(req).catch(() => null);
   const body = req.body || {};
+
   const customerName = String(body.customerName || '').trim().slice(0, 100);
   const rawPhone = String(body.phone || '').trim();
   const normalizedDigits = rawPhone.replace(/[^\d]/g, '');
@@ -3088,35 +3437,50 @@ app.post('/api/orders', async (req, res) => {
     cleanPhone = cleanPhone.slice(2);
   }
   const address = String(body.address || '').trim().slice(0, 250);
-  const productId = parseInt(body.productId, 10);
-  const qty = parseInt(body.quantity === undefined ? 1 : body.quantity, 10);
+  const rawCustomerEmail = String(body.customerEmail !== undefined ? body.customerEmail : (body.email || '')).trim().toLowerCase().slice(0, 150);
+  if (rawCustomerEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawCustomerEmail)) {
+    return res.status(400).json({ error: 'ইমেইল ফরম্যাট সঠিক নয় অথবা এটি খালি রাখুন (Invalid optional email address).' });
+  }
+  const customerNote = String(body.customerNote !== undefined ? body.customerNote : (body.note || '')).trim().slice(0, 400);
+
+  const zoneKey = String(body.deliveryZone || '').trim();
+  const deliveryZoneObj = DELIVERY_ZONES[zoneKey];
+  if (!deliveryZoneObj) {
+    return res.status(400).json({ error: 'অনুগ্রহ করে ডেলিভারি এলাকা নির্বাচন করুন (Please select a delivery zone).' });
+  }
+
+  const termsAccepted = body.termsAccepted === true || body.termsAccepted === 'true' || body.termsAccepted === 1;
+  if (!termsAccepted) {
+    return res.status(400).json({ error: 'অর্ডার কনফার্ম করতে অনুগ্রহ করে শর্তাবলি ও নীতিমালায় সম্মতি দিন (Please accept the terms & conditions).' });
+  }
+
   const clientRequestId = body.clientRequestId ? String(body.clientRequestId).trim().slice(0, 64) : '';
 
   if (customerName.length < 2) {
-    return res.status(400).json({ error: 'Valid customer full name is required (at least 2 characters).' });
+    return res.status(400).json({ error: 'অনুগ্রহ করে আপনার সঠিক নাম লিখুন (Valid customer name is required).' });
   }
   if (!/^01[3-9]\d{8}$/.test(cleanPhone) && !/^\d{10,15}$/.test(normalizedDigits)) {
-    return res.status(400).json({ error: 'Valid mobile number is required (e.g. 01XXXXXXXXX).' });
+    return res.status(400).json({ error: 'সঠিক ১১ ডিজিটের মোবাইল নাম্বার দিন (e.g. 01XXXXXXXXX).' });
   }
-  if (address.length < 5) {
-    return res.status(400).json({ error: 'Complete delivery address is required (at least 5 characters).' });
+  if (address.length < 4) {
+    return res.status(400).json({ error: 'সম্পূর্ণ ডেলিভারি ঠিকানা লিখুন (Delivery address is required).' });
   }
-  if (!Number.isFinite(productId) || productId <= 0) {
-    return res.status(400).json({ error: 'Valid product selection is required.' });
-  }
-  if (!Number.isFinite(qty) || qty < 1 || qty > 10) {
-    return res.status(400).json({ error: 'Quantity must be between 1 and 10.' });
+
+  const rawItems = Array.isArray(body.items) && body.items.length > 0
+    ? body.items.slice(0, 20)
+    : [{ productId: body.productId, variantId: body.variantId, variantLabel: body.variantLabel, quantity: body.quantity === undefined ? 1 : body.quantity }];
+
+  if (rawItems.length === 0) {
+    return res.status(400).json({ error: 'অর্ডার করার জন্য অন্তত একটি পণ্য নির্বাচন করুন।' });
   }
 
   const db = readDB();
   db.orders = db.orders || [];
   db.products = db.products || [];
 
-  // Prevent duplicate order creation on accidental double-submit with same clientRequestId
+  // Idempotency check on clientRequestId
   if (clientRequestId) {
-    const duplicateOrder = db.orders.find(
-      o => o.clientRequestId === clientRequestId && o.email && o.email.toLowerCase() === authUser.email.toLowerCase()
-    );
+    const duplicateOrder = db.orders.find(o => o.clientRequestId === clientRequestId);
     if (duplicateOrder) {
       if (duplicateOrder.sheetSync && duplicateOrder.sheetSync.status !== 'synced') {
         const retryResult = await syncOrderToGoogleSheet(duplicateOrder.id);
@@ -3125,6 +3489,9 @@ app.post('/api/orders', async (req, res) => {
           deduplicated: true,
           orderId: duplicateOrder.id,
           orderCode: duplicateOrder.orderCode,
+          productName: duplicateOrder.productName,
+          subtotal: duplicateOrder.subtotal,
+          deliveryCharge: duplicateOrder.deliveryCharge,
           totalAmount: duplicateOrder.totalAmount,
           price: duplicateOrder.price,
           paymentMethod: duplicateOrder.paymentMethod,
@@ -3136,6 +3503,9 @@ app.post('/api/orders', async (req, res) => {
         deduplicated: true,
         orderId: duplicateOrder.id,
         orderCode: duplicateOrder.orderCode,
+        productName: duplicateOrder.productName,
+        subtotal: duplicateOrder.subtotal,
+        deliveryCharge: duplicateOrder.deliveryCharge,
         totalAmount: duplicateOrder.totalAmount,
         price: duplicateOrder.price,
         paymentMethod: duplicateOrder.paymentMethod,
@@ -3144,29 +3514,85 @@ app.post('/api/orders', async (req, res) => {
     }
   }
 
-  // Authoritative product lookup & server-side pricing (never trust frontend price/orderId/status)
-  const product = db.products.find(p => Number(p.id) === productId);
-  if (!product) {
-    return res.status(404).json({ error: 'Selected product was not found in the store catalog.' });
-  }
-  if (product.inStock === false) {
-    return res.status(400).json({ error: 'This product is currently out of stock.' });
+  // Resolve and verify every line item authoritatively (local DB + Firestore cloud fallback)
+  const verifiedItems = [];
+  let subtotal = 0;
+  let totalQty = 0;
+
+  for (const rawIt of rawItems) {
+    const prodId = parseInt(rawIt && rawIt.productId, 10);
+    const qty = parseInt(rawIt && rawIt.quantity !== undefined ? rawIt.quantity : 1, 10);
+    if (!Number.isFinite(prodId) || prodId <= 0) {
+      return res.status(400).json({ error: 'Invalid product selection.' });
+    }
+    if (!Number.isFinite(qty) || qty < 1 || qty > 20) {
+      return res.status(400).json({ error: 'Product quantity must be between 1 and 20.' });
+    }
+
+    let product = db.products.find(p => Number(p.id) === prodId);
+    const fsProduct = await fetchFirestoreProductById(prodId);
+    if (fsProduct) {
+      product = fsProduct;
+    }
+    if (!product) {
+      return res.status(404).json({ error: `Selected product (#${prodId}) was not found.` });
+    }
+    if (product.inStock === false) {
+      return res.status(400).json({ error: `"${product.name}" is currently out of stock.` });
+    }
+
+    let unitPrice = Number(product.price);
+    let chosenVariantLabel = '';
+    const variantsList = Array.isArray(product.variants) ? product.variants : [];
+    const reqVarId = rawIt && rawIt.variantId ? String(rawIt.variantId).trim() : '';
+    const reqVarLabel = rawIt && rawIt.variantLabel ? String(rawIt.variantLabel).trim() : '';
+
+    if (variantsList.length > 0 && (reqVarId || reqVarLabel)) {
+      const matchedVariant = variantsList.find(v =>
+        (reqVarId && String(v.id) === reqVarId) ||
+        (reqVarLabel && String(v.label) === reqVarLabel)
+      );
+      if (matchedVariant && Number.isFinite(Number(matchedVariant.price)) && Number(matchedVariant.price) > 0) {
+        unitPrice = Number(matchedVariant.price);
+        chosenVariantLabel = String(matchedVariant.label || '');
+      }
+    }
+
+    if (!Number.isFinite(unitPrice) || unitPrice <= 0) {
+      return res.status(500).json({ error: 'Product pricing configuration error.' });
+    }
+
+    const lineSubtotal = Math.round(unitPrice * qty);
+    subtotal += lineSubtotal;
+    totalQty += qty;
+
+    verifiedItems.push({
+      productId: Number(product.id),
+      productName: String(product.name),
+      variantId: reqVarId || '',
+      variantLabel: chosenVariantLabel,
+      unitPrice: Math.round(unitPrice),
+      quantity: qty,
+      lineTotal: lineSubtotal
+    });
   }
 
-  const unitPrice = Number(product.price);
-  if (!Number.isFinite(unitPrice) || unitPrice <= 0) {
-    return res.status(500).json({ error: 'Product pricing configuration error.' });
-  }
-
-  const verifiedTotalAmount = Math.round(unitPrice * qty);
+  const deliveryCharge = deliveryZoneObj.fee;
+  const verifiedTotalAmount = Math.round(subtotal + deliveryCharge);
   const formattedPrice = `৳${verifiedTotalAmount.toLocaleString('en-US')}`;
 
-  const resolvedUser = (db.users || []).find(
-    u => u.email && u.email.toLowerCase() === authUser.email.toLowerCase()
-  );
+  const summaryProductName = verifiedItems.map(it => {
+    const labelPart = it.variantLabel ? ` - ${it.variantLabel}` : '';
+    const qtyPart = (verifiedItems.length > 1 || it.quantity > 1) ? ` (x${it.quantity})` : '';
+    return `${it.productName}${labelPart}${qtyPart}`;
+  }).join(', ').slice(0, 480);
+
+  const authEmail = (authUser && authUser.email) ? authUser.email.toLowerCase() : '';
+  const effectiveEmail = rawCustomerEmail || authEmail;
+  const resolvedUser = authEmail ? (db.users || []).find(u => u.email && u.email.toLowerCase() === authEmail) : null;
   const resolvedUserCode = (resolvedUser && resolvedUser.userCode)
     ? resolvedUser.userCode
-    : `HIFIX-USR-${authUser.uid ? authUser.uid.slice(0, 8) : 'AUTH'}`;
+    : (authUser && authUser.uid ? `HIFIX-USR-${authUser.uid.slice(0, 8)}` : 'GUEST');
 
   db.nextOrderId = Math.max(Number(db.nextOrderId) || 1, db.orders.reduce((m, o) => Math.max(m, Number(o.id) || 0), 0) + 1);
   const orderCode = generateAuthoritativeOrderCode(db);
@@ -3175,18 +3601,26 @@ app.post('/api/orders', async (req, res) => {
     id: db.nextOrderId++,
     orderCode,
     clientRequestId: clientRequestId || undefined,
-    uid: authUser.uid || '',
+    uid: (authUser && authUser.uid) ? authUser.uid : '',
     userCode: resolvedUserCode,
-    email: authUser.email.toLowerCase(),
-    productId: product.id,
-    productName: product.name,
-    unitPrice,
+    email: effectiveEmail,
+    customerEmail: rawCustomerEmail,
+    customerNote,
+    productId: verifiedItems[0].productId,
+    productName: summaryProductName,
+    items: verifiedItems,
+    unitPrice: verifiedItems[0].unitPrice,
+    subtotal,
+    deliveryZone: deliveryZoneObj.key,
+    deliveryZoneLabel: deliveryZoneObj.label,
+    deliveryCharge,
     totalAmount: verifiedTotalAmount,
     price: formattedPrice,
-    quantity: qty,
+    quantity: totalQty,
     customerName,
     phone: cleanPhone,
     address,
+    termsAccepted: true,
     paymentMethod: 'Cash on Delivery',
     status: 'Pending',
     createdAt: new Date().toISOString(),
@@ -3205,15 +3639,21 @@ app.post('/api/orders', async (req, res) => {
   db.orders.unshift(newOrder);
   writeDB(db);
 
-  // Sync verified order to Google Sheets (graceful fallback: order remains saved if Sheet fails)
+  // Sync to Google Sheets first, then persist final order + sync status to Firestore
   const syncResult = await syncOrderToGoogleSheet(newOrder.id);
+  await persistFirestoreOrder(syncResult.order || newOrder);
 
   res.status(201).json({
     success: true,
     orderId: newOrder.id,
     orderCode: newOrder.orderCode,
     productName: newOrder.productName,
+    items: newOrder.items,
     quantity: newOrder.quantity,
+    subtotal: newOrder.subtotal,
+    deliveryZone: newOrder.deliveryZone,
+    deliveryZoneLabel: newOrder.deliveryZoneLabel,
+    deliveryCharge: newOrder.deliveryCharge,
     totalAmount: newOrder.totalAmount,
     price: newOrder.price,
     paymentMethod: newOrder.paymentMethod,

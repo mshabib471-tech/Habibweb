@@ -2,42 +2,110 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     // Hardened Helper Functions
-    function isSignedIn() { 
-      return request.auth != null; 
+    function isSignedIn() {
+      return request.auth != null;
     }
-    
+
     function isEmailVerified() {
       return isSignedIn() && (
-        request.auth.token.email_verified == true || 
+        request.auth.token.email_verified == true ||
         request.auth.token.firebase.sign_in_provider == 'google.com'
       );
     }
 
-    // Strict Admin Authorization:
-    // Requires email verification AND matching authoritative admin allowlist or database admin document
-    function isAdmin() { 
+    function isAdmin() {
       return isSignedIn() && (
         exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
         (
-          isEmailVerified() && 
+          isEmailVerified() &&
           request.auth.token.email != null && (
             request.auth.token.email.lower() == 'tec.habiburrahman@gmail.com' ||
             request.auth.token.email.lower() == 'mshabib471@gmail.com'
           )
         )
-      ); 
+      );
     }
 
-    function isValidId(id) { 
-      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); 
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
     }
 
-    function incoming() { 
-      return request.resource.data; 
+    function incoming() {
+      return request.resource.data;
     }
 
-    function existing() { 
-      return resource.data; 
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidProduct(data) {
+      return data.keys().hasAll(['id', 'name', 'category', 'price', 'inStock']) &&
+        data.keys().hasOnly([
+          'id', 'name', 'category', 'catLabel', 'price', 'oldPrice',
+          'rating', 'reviews', 'image', 'gallery', 'variants', 'specs',
+          'description', 'benefitsTitle', 'features', 'callPhone',
+          'inStock', 'badge', 'createdAt', 'updatedAt', 'updatedBy'
+        ]) &&
+        data.id is int && data.id > 0 &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 160 &&
+        data.category is string && data.category.size() >= 2 && data.category.size() <= 40 &&
+        (!('catLabel' in data) || (data.catLabel is string && data.catLabel.size() <= 60)) &&
+        data.price is number && data.price > 0 && data.price <= 10000000 &&
+        (!('oldPrice' in data) || (data.oldPrice is number && data.oldPrice >= 0 && data.oldPrice <= 10000000)) &&
+        (!('rating' in data) || (data.rating is number && data.rating >= 0 && data.rating <= 5)) &&
+        (!('reviews' in data) || (data.reviews is int && data.reviews >= 0)) &&
+        (!('image' in data) || (data.image is string && data.image.size() <= 1000)) &&
+        (!('gallery' in data) || (data.gallery is list && data.gallery.size() <= 10 && (data.gallery.size() == 0 || data.gallery[0] is string))) &&
+        (!('variants' in data) || (data.variants is list && data.variants.size() <= 20 && (data.variants.size() == 0 || data.variants[0] is map))) &&
+        (!('specs' in data) || (data.specs is string && data.specs.size() <= 500)) &&
+        (!('description' in data) || (data.description is string && data.description.size() <= 4000)) &&
+        (!('benefitsTitle' in data) || (data.benefitsTitle is string && data.benefitsTitle.size() <= 160)) &&
+        (!('features' in data) || (data.features is list && data.features.size() <= 25 && (data.features.size() == 0 || data.features[0] is string))) &&
+        (!('callPhone' in data) || (data.callPhone is string && data.callPhone.size() <= 30)) &&
+        data.inStock is bool &&
+        (!('badge' in data) || (data.badge is string && data.badge.size() <= 40)) &&
+        (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 64)) &&
+        (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 64)) &&
+        (!('updatedBy' in data) || (data.updatedBy is string && data.updatedBy.size() <= 150));
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll(['customerName', 'phone', 'address']) &&
+        data.keys().hasOnly([
+          'id', 'orderCode', 'userId', 'userCode', 'customerName', 'phone',
+          'address', 'customerEmail', 'email', 'customerNote', 'productId', 'productName',
+          'items', 'quantity', 'deliveryZone', 'deliveryZoneLabel',
+          'deliveryCharge', 'subtotal', 'totalAmount', 'price',
+          'paymentMethod', 'status', 'sheetSync', 'createdAt', 'updatedAt', 'date'
+        ]) &&
+        data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 100 &&
+        data.phone is string && data.phone.size() >= 8 && data.phone.size() <= 30 &&
+        data.address is string && data.address.size() >= 4 && data.address.size() <= 300 &&
+        (!('customerEmail' in data) || (data.customerEmail is string && data.customerEmail.size() <= 150)) &&
+        (!('email' in data) || (data.email is string && data.email.size() <= 150)) &&
+        (!('customerNote' in data) || (data.customerNote is string && data.customerNote.size() <= 400)) &&
+        (!('orderCode' in data) || (data.orderCode is string && data.orderCode.size() <= 40)) &&
+        (!('productName' in data) || (data.productName is string && data.productName.size() <= 500)) &&
+        (!('deliveryZone' in data) || (data.deliveryZone is string && data.deliveryZone.size() <= 40)) &&
+        (!('deliveryZoneLabel' in data) || (data.deliveryZoneLabel is string && data.deliveryZoneLabel.size() <= 80)) &&
+        (!('deliveryCharge' in data) || (data.deliveryCharge is number && data.deliveryCharge >= 0 && data.deliveryCharge <= 5000)) &&
+        (!('subtotal' in data) || (data.subtotal is number && data.subtotal >= 0 && data.subtotal <= 50000000)) &&
+        (!('totalAmount' in data) || (data.totalAmount is number && data.totalAmount >= 0 && data.totalAmount <= 50000000)) &&
+        (!('price' in data) || (data.price is string && data.price.size() <= 40)) &&
+        (!('paymentMethod' in data) || data.paymentMethod == 'Cash on Delivery') &&
+        (!('status' in data) || (data.status is string && data.status.size() <= 32)) &&
+        (!isSignedIn() || !('userId' in data) || data.userId == request.auth.uid);
+    }
+
+    function isValidContact(data) {
+      return data.keys().hasAll(['name', 'contact', 'message']) &&
+        data.keys().hasOnly(['id', 'name', 'contact', 'message', 'subject', 'userCode', 'status', 'adminReply', 'repliedAt', 'replyMethod', 'date', 'createdAt']) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+        data.contact is string && data.contact.size() >= 2 && data.contact.size() <= 120 &&
+        data.message is string && data.message.size() >= 1 && data.message.size() <= 2000 &&
+        (!('subject' in data) || (data.subject is string && data.subject.size() <= 160)) &&
+        (!('userCode' in data) || (data.userCode is string && data.userCode.size() <= 64)) &&
+        (!('status' in data) || data.status == 'pending');
     }
 
     // 1. Default Deny Catch-all
@@ -47,23 +115,24 @@ service cloud.firestore {
 
     // 2. Admins Collection - Role Based Access Control
     match /admins/{userId} {
-      allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
-      allow write: if false; // Only manageable server-side or via console
+      allow get: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+      allow write: if false;
     }
 
     // 3. Users Collection (Customer profiles & permissions)
     match /users/{userId} {
       allow get: if isSignedIn() && (request.auth.uid == userId || isAdmin());
       allow list: if isAdmin();
-      allow create: if isSignedIn() && request.auth.uid == userId &&
+      allow create: if isSignedIn() && isValidId(userId) && request.auth.uid == userId &&
         incoming().keys().hasAll(['email']) &&
         incoming().email is string &&
         incoming().email.size() <= 150 &&
         (!('role' in incoming()) || incoming().role == 'customer' || isAdmin());
-      allow update: if isSignedIn() && (
-        isAdmin() || 
+      allow update: if isSignedIn() && isValidId(userId) && (
+        isAdmin() ||
         (
-          request.auth.uid == userId && 
+          request.auth.uid == userId &&
           incoming().diff(existing()).affectedKeys().hasOnly(['name', 'phone', 'avatar', 'lastLogin']) &&
           (!('role' in incoming()) || incoming().role == existing().role) &&
           (!('isBanned' in incoming()) || incoming().isBanned == existing().isBanned)
@@ -74,68 +143,77 @@ service cloud.firestore {
 
     // 4. Offers Collection: Public read, Admin write
     match /offers/{offerId} {
-      allow read: if true;
-      allow create, update, delete: if isAdmin();
+      allow get: if isValidId(offerId);
+      allow list: if true;
+      allow create, update, delete: if isAdmin() && isValidId(offerId);
     }
 
     // 5. Services Collection: Public read, Admin write
     match /services/{serviceId} {
-      allow read: if true;
-      allow create, update, delete: if isAdmin();
+      allow get: if isValidId(serviceId);
+      allow list: if true;
+      allow create, update, delete: if isAdmin() && isValidId(serviceId);
     }
 
     // 6. Courses Collection: Public read, Admin write
     match /courses/{courseId} {
-      allow read: if true;
-      allow create, update, delete: if isAdmin();
+      allow get: if isValidId(courseId);
+      allow list: if true;
+      allow create, update, delete: if isAdmin() && isValidId(courseId);
     }
 
     // 7. Posts & Blog Articles: Public read, Admin write
     match /posts/{postId} {
-      allow read: if true;
-      allow create, update, delete: if isAdmin();
+      allow get: if isValidId(postId);
+      allow list: if true;
+      allow create, update, delete: if isAdmin() && isValidId(postId);
     }
 
     match /blogs/{blogId} {
-      allow read: if true;
-      allow create, update, delete: if isAdmin();
+      allow get: if isValidId(blogId);
+      allow list: if true;
+      allow create, update, delete: if isAdmin() && isValidId(blogId);
     }
 
-    // 8. Repair Bookings: Users can create and read own bookings; Admin full control
+    // 8. Public Shop Products Catalog: Public read, Admin write with validation
+    match /products/{productId} {
+      allow get: if isValidId(productId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(productId) && isValidProduct(incoming());
+      allow update: if isAdmin() && isValidId(productId) && isValidProduct(incoming());
+      allow delete: if isAdmin() && isValidId(productId);
+    }
+
+    // 9. Repair Bookings: Users can create and read own bookings; Admin full control
     match /bookings/{bookingId} {
       allow get: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
       allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
-      allow create: if incoming().keys().hasAll(['customerName', 'phone']) &&
+      allow create: if isValidId(bookingId) &&
+        incoming().keys().hasAll(['customerName', 'phone']) &&
         incoming().customerName is string && incoming().customerName.size() <= 100 &&
         incoming().phone is string && incoming().phone.size() <= 30 &&
         (!isSignedIn() || !('userId' in incoming()) || incoming().userId == request.auth.uid);
       allow update, delete: if isAdmin();
     }
 
-    // 9. Shop Orders: Users can create and read own orders; Admin full control
-    // Users CANNOT approve or modify status (prevents fraud & self-approval)
+    // 10. Shop Orders: Guests/Users can create validated COD orders; Users read own, Admin full control
     match /orders/{orderId} {
       allow get: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
       allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
-      allow create: if incoming().keys().hasAll(['customerName', 'phone', 'address']) &&
-        incoming().customerName is string && incoming().customerName.size() <= 100 &&
-        incoming().phone is string && incoming().phone.size() <= 30 &&
-        incoming().address is string && incoming().address.size() <= 300 &&
-        (!isSignedIn() || !('userId' in incoming()) || incoming().userId == request.auth.uid);
-      allow update, delete: if isAdmin();
+      allow create: if isValidId(orderId) && isValidOrder(incoming()) &&
+        (!('status' in incoming()) || incoming().status == 'Pending');
+      allow update: if isAdmin() && isValidId(orderId) && isValidOrder(incoming());
+      allow delete: if isAdmin() && isValidId(orderId);
     }
 
-    // 10. Contact Inquiries & Repair Tickets: Public create, Admin view/reply
+    // 11. Contact Inquiries & Repair Tickets: Public create, Admin view/reply
     match /contacts/{contactId} {
       allow get, list: if isAdmin();
-      allow create: if incoming().keys().hasAll(['name', 'contact', 'message']) &&
-        incoming().name is string && incoming().name.size() <= 100 &&
-        incoming().contact is string && incoming().contact.size() <= 100 &&
-        incoming().message is string && incoming().message.size() <= 2000;
+      allow create: if isValidId(contactId) && isValidContact(incoming());
       allow update, delete: if isAdmin();
     }
 
-    // 11. Audit Logs: Strictly Admin access
+    // 12. Audit Logs: Strictly Admin access
     match /audit_logs/{logId} {
       allow read, write: if isAdmin();
     }

@@ -56,6 +56,73 @@
       },
       "required": ["title", "description"]
     },
+    "product": {
+      "title": "Product",
+      "description": "A public shop product customizable by admins",
+      "type": "object",
+      "properties": {
+        "id": { "type": "integer" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "catLabel": { "type": "string", "maxLength": 60 },
+        "price": { "type": "number" },
+        "oldPrice": { "type": "number" },
+        "rating": { "type": "number" },
+        "reviews": { "type": "integer" },
+        "image": { "type": "string", "maxLength": 1000 },
+        "gallery": { "type": "array" },
+        "variants": { "type": "array" },
+        "specs": { "type": "string", "maxLength": 500 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "benefitsTitle": { "type": "string", "maxLength": 160 },
+        "features": { "type": "array" },
+        "callPhone": { "type": "string", "maxLength": 30 },
+        "inStock": { "type": "boolean" },
+        "badge": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 },
+        "updatedBy": { "type": "string", "maxLength": 150 }
+      },
+      "required": ["id", "name", "category", "price", "inStock"]
+    },
+    "order": {
+      "title": "Order",
+      "description": "A customer Cash-on-Delivery shop order",
+      "type": "object",
+      "properties": {
+        "orderCode": { "type": "string", "maxLength": 40 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 8, "maxLength": 30 },
+        "address": { "type": "string", "minLength": 4, "maxLength": 300 },
+        "customerEmail": { "type": "string", "maxLength": 150 },
+        "customerNote": { "type": "string", "maxLength": 400 },
+        "productName": { "type": "string", "maxLength": 500 },
+        "deliveryZone": { "type": "string", "maxLength": 40 },
+        "deliveryCharge": { "type": "number" },
+        "subtotal": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["Cash on Delivery"] },
+        "status": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["customerName", "phone", "address"]
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "A customer contact inquiry message",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "contact": { "type": "string", "maxLength": 120 },
+        "message": { "type": "string", "maxLength": 2000 },
+        "subject": { "type": "string", "maxLength": 160 },
+        "userCode": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "maxLength": 32 },
+        "date": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["name", "contact", "message"]
+    },
     "user": {
       "title": "User",
       "description": "Application user",
@@ -73,6 +140,9 @@
     "/blogs/{blogId}": { "schema": "blog", "description": "Blogs" },
     "/courses/{courseId}": { "schema": "course", "description": "Courses offered" },
     "/offers/{offerId}": { "schema": "offer", "description": "Promotional offers" },
+    "/products/{productId}": { "schema": "product", "description": "Public e-commerce products catalog" },
+    "/orders/{orderId}": { "schema": "order", "description": "Customer Cash on Delivery orders" },
+    "/contacts/{contactId}": { "schema": "contact", "description": "Customer inquiries and support messages" },
     "/users/{userId}": { "schema": "user", "description": "Users and their roles" }
   }
 }

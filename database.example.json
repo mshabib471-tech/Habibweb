@@ -239,7 +239,24 @@
       "rating": 4.9,
       "reviews": 142,
       "image": "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600&q=75",
+      "gallery": [
+        "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600&q=75",
+        "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=75"
+      ],
+      "variants": [
+        { "id": "oem-14pro", "label": "iPhone 14 Pro (OEM)", "price": 7500, "oldPrice": 9500 },
+        { "id": "oem-15pro", "label": "iPhone 15 Pro (120Hz)", "price": 9800, "oldPrice": 12200 }
+      ],
       "specs": "120Hz ProMotion Support, TrueTone Rewritable, Scratch-resistant Ceramic Shield.",
+      "description": "হাবিব আইফিক্স ল্যাবে প্রতিটি ডিসপ্লে ইন্সটলেশন ও ডেলিভারির আগে মাইক্রোস্কোপ ও কালার-টেস্টার দিয়ে শতভাগ পরীক্ষা করা হয়। TrueTone প্রোগ্রামিং ও 120Hz ProMotion স্মুথনেস সম্পূর্ণ অক্ষুণ্ণ থাকে।",
+      "benefitsTitle": "কেন হাবিব আইফিক্স অরিজিনাল ডিসপ্লে বেছে নেবেন?",
+      "features": [
+        "১০০% অরিজিনাল কালার ও হাই ব্রাইটনেস আউটডোর ভিজিবিলিটি",
+        "TrueTone এবং Face ID ফ্লেক্স সম্পূর্ণ সাপোর্টেড",
+        "৩০ দিনের অফিসিয়াল রিপ্লেসমেন্ট ওয়ারেন্টি",
+        "সারাদেশে ২৪-৪৮ ঘণ্টায় ক্যাশ অন ডেলিভারি"
+      ],
+      "callPhone": "01868-461577",
       "inStock": true
     },
     {
@@ -252,7 +269,23 @@
       "rating": 5.0,
       "reviews": 98,
       "image": "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600&q=75",
+      "gallery": [
+        "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600&q=75",
+        "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600&q=75"
+      ],
+      "variants": [
+        { "id": "s22u", "label": "S22 Ultra (With Frame)", "price": 8800, "oldPrice": 11000 },
+        { "id": "s23u", "label": "S23 Ultra (Original Service Pack)", "price": 11500, "oldPrice": 14000 }
+      ],
       "specs": "Original Curved Edge, S-Pen Digitizer Responsive, Ultrasonic Fingerprint Active.",
+      "description": "স্যামসাং ফ্ল্যাগশিপ সিরিজের জন্য অরিজিনাল সার্ভিস প্যাক কার্ভড Dynamic AMOLED 2X প্যানেল। S-Pen ও ইন-ডিসপ্লে আল্ট্রাসনিক ফিঙ্গারপ্রিন্ট শতভাগ কাজ করে।",
+      "benefitsTitle": "এই ডিসপ্লের প্রধান সুবিধাসমূহ:",
+      "features": [
+        "অরিজিনাল 120Hz অ্যাডাপ্টিভ রিফ্রেশ রেট ও HDR10+ সাপোর্ট",
+        "ইন-ডিসপ্লে ফিঙ্গারপ্রিন্ট ও S-Pen সম্পূর্ণ সক্রিয়",
+        "প্রি-ইনস্টল্ড অরিজিনাল ফ্রেম থাকায় ফিটিং নিখুঁত হয়"
+      ],
+      "callPhone": "01868-461577",
       "inStock": true
     },
     {
@@ -265,7 +298,22 @@
       "rating": 4.8,
       "reviews": 215,
       "image": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&q=75",
+      "gallery": [
+        "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&q=75"
+      ],
+      "variants": [
+        { "id": "rn10pro", "label": "Redmi Note 10 Pro", "price": 3200, "oldPrice": 4200 },
+        { "id": "rn12pro", "label": "Redmi Note 12 Pro", "price": 3600, "oldPrice": 4500 }
+      ],
       "specs": "Vibrant Color Contrast, 120Hz Touch Refresh Rate, 100% Touch Accuracy.",
+      "description": "শাওমি ও রেডমি নোট সিরিজের অরিজিনাল AMOLED প্যানেল। গেমিং এবং দৈনন্দিন ব্যবহারে ল্যাগ-ফ্রি মাল্টি-টাচ রেসপন্স।",
+      "benefitsTitle": "কেন এই অ্যামোলেড প্যানেল নেবেন?",
+      "features": [
+        "১২০ হার্টজ টাচ রেসপন্স ও ডিপ ব্ল্যাক কনট্রাস্ট",
+        "কম ব্যাটারি খরচে দীর্ঘ সময় ব্যবহারের নিশ্চয়তা",
+        "সেফ শক-প্রুফ প্যাকেজিংয়ে হোম ডেলিভারি"
+      ],
+      "callPhone": "01868-461577",
       "inStock": true
     },
     {
@@ -278,7 +326,22 @@
       "rating": 4.9,
       "reviews": 184,
       "image": "https://images.unsplash.com/photo-1609081219090-a6d81d3085bf?w=600&q=75",
+      "gallery": [
+        "https://images.unsplash.com/photo-1609081219090-a6d81d3085bf?w=600&q=75"
+      ],
+      "variants": [
+        { "id": "ip13", "label": "iPhone 13 (3227mAh)", "price": 1850, "oldPrice": 2400 },
+        { "id": "ip14pm", "label": "iPhone 14 Pro Max (4323mAh)", "price": 2350, "oldPrice": 2900 }
+      ],
       "specs": "Pure Cobalt Cell, 0 Cycle Count, 6 Months Direct Replacement Warranty.",
+      "description": "আইফোনের জন্য জিরো-সাইকেল পিওর কোবাল্ট ব্যাটারি সেল। বিএমএস প্রোগ্রামিং সাপোর্টেড হওয়ায় ১০০% ব্যাটারি হেলথ বজায় থাকে।",
+      "benefitsTitle": "ব্যাটারির বিশেষ বৈশিষ্ট্য:",
+      "features": [
+        "জিরো সাইকেল কাউন্ট — একদম নতুন সেল",
+        "৬ মাসের ডিরেক্ট রিপ্লেসমেন্ট গ্যারান্টি",
+        "ওভার-হিট ও শর্ট-সার্কিট প্রোটেকশন চিপ"
+      ],
+      "callPhone": "01868-461577",
       "inStock": true
     },
     {
@@ -291,7 +354,21 @@
       "rating": 4.8,
       "reviews": 160,
       "image": "https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=600&q=75",
+      "gallery": [
+        "https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=600&q=75"
+      ],
+      "variants": [
+        { "id": "a52", "label": "4500mAh (A52 / A53)", "price": 1400, "oldPrice": 1800 },
+        { "id": "m51", "label": "5000mAh (A72 / M31 / F62)", "price": 1650, "oldPrice": 2100 }
+      ],
       "specs": "Compatible with A52/A72/M51/Note Series, Overheat & Surge Protection.",
+      "description": "স্যামসাং সুপার ফাস্ট চার্জিং সাপোর্টেড অরিজিনাল কোয়ালিটি লিথিয়াম পলিমার ব্যাটারি।",
+      "benefitsTitle": "কেন এই ব্যাটারি নেবেন?",
+      "features": [
+        "25W / 45W সুপার ফাস্ট চার্জিং সাপোর্ট",
+        "সারাদিন নিশ্চিন্ত ব্যাকআপ ও ৬ মাসের ওয়ারেন্টি"
+      ],
+      "callPhone": "01868-461577",
       "inStock": true
     },
     {
@@ -304,7 +381,21 @@
       "rating": 5.0,
       "reviews": 73,
       "image": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=600&q=75",
+      "gallery": [
+        "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=600&q=75"
+      ],
+      "variants": [
+        { "id": "861dw-std", "label": "Quick 861DW (Full Box + 4 Nozzles)", "price": 18500, "oldPrice": 22000 }
+      ],
       "specs": "Digital Temperature Lock, 3 Preset Memory Channels, Auto Sleep Sensor Handle.",
+      "description": "মাদারবোর্ড ও সিপিইউ রিবলিংয়ের জন্য বিশ্বের সবচেয়ে জনপ্রিয় Quick 861DW অরিজিনাল ১০০০ ওয়াট হট এয়ার গান।",
+      "benefitsTitle": "টেকনিশিয়ানদের পছন্দের কারণ:",
+      "features": [
+        "তিনটি কাস্টম টেম্পারেচার ও এয়ারফ্লো চ্যানেল মেমোরি",
+        "ব্রাশলেস মোটর ও স্ট্যান্ডে রাখলে অটো স্লিপ ফিচার",
+        "৪টি অরিজিনাল স্ট্রেইট ও বেন্ট নজেল ফ্রি"
+      ],
+      "callPhone": "01868-461577",
       "inStock": true
     },
     {
@@ -317,7 +408,22 @@
       "rating": 5.0,
       "reviews": 52,
       "image": "https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=600&q=75",
+      "gallery": [
+        "https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=600&q=75"
+      ],
+      "variants": [
+        { "id": "scope-std", "label": "Microscope + LED Light", "price": 24000, "oldPrice": 28500 },
+        { "id": "scope-cam", "label": "With 4K HDMI Camera Kit", "price": 32500, "oldPrice": 37000 }
+      ],
       "specs": "High-definition optics for micro-soldering, LED ring light & 4K HDMI camera port.",
+      "description": "মাইক্রো-সোল্ডারিং, জাম্পারিং এবং বিজিএ কাজের জন্য সুপার ক্লিয়ার ওয়াইড-অ্যাঙ্গেল ট্রাইনোকুলার মাইক্রোস্কোপ।",
+      "benefitsTitle": "কেন এই মাইক্রোস্কোপটি সেরা?",
+      "features": [
+        "7X থেকে 45X কন্টিনিউয়াস জুম ও ওয়াইড ফিল্ড লেন্স",
+        "অ্যাডজাস্টেবল ১৪৪-এলইডি রিং লাইট অন্তর্ভুক্ত",
+        "বড় বেজ প্লেট ও দীর্ঘ ওয়ার্কিং ডিস্ট্যান্স"
+      ],
+      "callPhone": "01868-461577",
       "inStock": true
     },
     {
@@ -330,7 +436,20 @@
       "rating": 4.9,
       "reviews": 31,
       "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=75",
+      "gallery": [
+        "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=75"
+      ],
+      "variants": [
+        { "id": "shortcam2", "label": "Standard Unit", "price": 36000, "oldPrice": 42000 }
+      ],
       "specs": "Instant 1-second motherboard leak detection, high resolution thermal mapping.",
+      "description": "মাদারবোর্ডের শর্ট ক্যাপাসিটর ও লিকেজ আইসি মাত্র ১ সেকেন্ডে শনাক্ত করার ইনফ্রারেড থার্মাল ক্যামেরা।",
+      "benefitsTitle": "থার্মাল ক্যামেরার উপকারিতা:",
+      "features": [
+        "রজন ছাড়াই মাইক্রো-অ্যাম্পিয়ার লিকেজ দ্রুত শনাক্ত করে",
+        "PC সফটওয়্যারে রিয়েল-টাইম টেম্পারেচার কার্ভ"
+      ],
+      "callPhone": "01868-461577",
       "inStock": true
     },
     {
@@ -343,7 +462,21 @@
       "rating": 4.8,
       "reviews": 89,
       "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=75",
+      "gallery": [
+        "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=75"
+      ],
+      "variants": [
+        { "id": "pm7250", "label": "PM7250 (1 Pc)", "price": 650, "oldPrice": 900 },
+        { "id": "pm8150", "label": "PM8150 + PM8150B Combo", "price": 1200, "oldPrice": 1600 }
+      ],
       "specs": "New with pre-balled leaded solder balls, ready for instant BGA installation.",
+      "description": "অরিজিনাল ফ্যাক্টরি প্রি-বল্ড কোয়ালকম পাওয়ার আইসি — সরাসরি মাদারবোর্ডে বসানোর জন্য প্রস্তুত।",
+      "benefitsTitle": "প্রধান সুবিধাসমূহ:",
+      "features": [
+        "১০০% ফ্রেশ ও অরিজিনাল চিপসেট",
+        "প্রি-বল্ড সোল্ডার বল থাকায় রিবলিংয়ের ঝামেলা নেই"
+      ],
+      "callPhone": "01868-461577",
       "inStock": true
     },
     {
@@ -356,7 +489,21 @@
       "rating": 4.9,
       "reviews": 240,
       "image": "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=600&q=75",
+      "gallery": [
+        "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=600&q=75"
+      ],
+      "variants": [
+        { "id": "183c", "label": "183°C Paste + Flux", "price": 750, "oldPrice": 1100 },
+        { "id": "138c", "label": "138°C Low-Temp Combo", "price": 850, "oldPrice": 1200 }
+      ],
       "specs": "183°C melting point, ideal for CPU/RAM reballing, zero oxidation residue.",
+      "description": "CPU ও RAM রিবলিংয়ের জন্য রিলাইফ হাই-পিউরিটি সোল্ডার পেস্ট এবং অরিজিনাল নো-ক্লিন ফ্লাক্স কম্বো।",
+      "benefitsTitle": "কেন এটি টেকনিশিয়ানদের প্রথম পছন্দ?",
+      "features": [
+        "একদম স্মুথ বল তৈরি হয় ও অক্সিডেশন হয় না",
+        "কম ধোঁয়া ও পরিষ্কার সার্কিট ফিনিশ"
+      ],
+      "callPhone": "01868-461577",
       "inStock": true
     },
     {
@@ -369,7 +516,20 @@
       "rating": 4.9,
       "reviews": 135,
       "image": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600&q=75",
+      "gallery": [
+        "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600&q=75"
+      ],
+      "variants": [
+        { "id": "v2-edl", "label": "2-in-1 Type-C & Micro", "price": 850, "oldPrice": 1200 }
+      ],
       "specs": "Hardware button for forcing Qualcomm 9008 EDL Mode without disassembling back cover.",
+      "description": "ব্যাকশেল না খুলেই কোয়ালকম 9008 EDL ও ফ্ল্যাশিং মোডে নেওয়ার প্রফেশনাল ডিপ-ফ্ল্যাশ ক্যাবল।",
+      "benefitsTitle": "মূল বৈশিষ্ট্য:",
+      "features": [
+        "Type-C এবং Micro-USB ডুয়াল সাপোর্ট",
+        "Xiaomi, Vivo, Oppo, Realme টেস্টপয়েন্ট ছাড়াই EDL কানেকশন"
+      ],
+      "callPhone": "01868-461577",
       "inStock": true
     },
     {
@@ -382,10 +542,25 @@
       "rating": 4.8,
       "reviews": 112,
       "image": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&q=75",
+      "gallery": [
+        "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&q=75"
+      ],
+      "variants": [
+        { "id": "oca-50", "label": "50 Pcs Pack (250um)", "price": 950, "oldPrice": 1400 },
+        { "id": "oca-100", "label": "100 Pcs Master Pack", "price": 1750, "oldPrice": 2500 }
+      ],
       "specs": "Bubble-free 250um thickness, high optical transmittance, Mitsubishi raw material.",
+      "description": "অরিজিনাল মিতসুবিশি র-মেটেরিয়াল দিয়ে তৈরি ২৫০ মাইক্রন বাবল-ফ্রি ওকা (OCA) শীট।",
+      "benefitsTitle": "OCA শীটের সুবিধাসমূহ:",
+      "features": [
+        "৯৯.৯% অপটিক্যাল স্বচ্ছতা ও বাবল-ফ্রি ল্যামিনেশন",
+        "সব ৬.৭ ইঞ্চি পর্যন্ত AMOLED ও IPS ডিসপ্লের জন্য উপযোগী"
+      ],
+      "callPhone": "01868-461577",
       "inStock": true
     }
   ],
+  "deletedProductIds": [],
   "productsInitialized": true,
   "contacts": [],
   "aiMessages": [],

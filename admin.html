@@ -921,20 +921,44 @@
                 </div>
             </div>
 
-            <!-- TAB 5: PRODUCTS (Parts & Lab Tools Inventory) -->
+            <!-- TAB 5: PRODUCTS (Full Shop Inventory & Customization) -->
             <div id="tabPane-products" class="nexora-tab-pane hidden space-y-6">
-                <div class="flex items-center justify-between flex-wrap gap-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div>
-                        <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Products & Parts Inventory</h2>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">AMOLED displays, power ICs, micro-soldering paste, stencils, and hardware lab inventory.</p>
+                        <h2 class="text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                            <i class="fa-solid fa-boxes-stacked text-emerald-600"></i>
+                            <span>Shop Products &amp; Full Catalog Control</span>
+                            <span id="adminProductsCountBadge" class="bg-emerald-100 text-emerald-800 text-xs px-2.5 py-0.5 rounded-full font-mono-code font-bold">0 Items</span>
+                        </h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Add, edit, customize pricing/specs/stock, or remove products displayed live on shop.html.</p>
                     </div>
-                    <a href="shop.html" target="_blank" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs flex items-center gap-2 shadow-sm transition-all">
-                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> View Public Shop Page
-                    </a>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-xs text-slate-400"></i>
+                            <input type="text" id="adminProductSearch" oninput="filterAdminProducts()" placeholder="Search product..." class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-900 dark:text-white outline-none focus:border-blue-500">
+                        </div>
+                        <select id="adminProductCatFilter" onchange="filterAdminProducts()" class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-1.5 text-xs text-slate-700 dark:text-slate-200 outline-none">
+                            <option value="all">All Categories</option>
+                            <option value="displays">Displays &amp; Glass</option>
+                            <option value="batteries">Batteries</option>
+                            <option value="tools">Lab Tools</option>
+                            <option value="chips">IC &amp; Micro-Soldering</option>
+                            <option value="frp">FRP &amp; Dongles</option>
+                        </select>
+                        <button onclick="openAdminProductModal()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-2 shadow-sm transition-all cursor-pointer">
+                            <i class="fa-solid fa-plus"></i> Add Product
+                        </button>
+                        <button onclick="loadAdminProducts()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 font-bold text-xs cursor-pointer" title="Refresh">
+                            <i class="fa-solid fa-rotate"></i>
+                        </button>
+                        <a href="shop.html" target="_blank" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs flex items-center gap-2 shadow-sm transition-all">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Public Shop
+                        </a>
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="nexoraProductsGrid">
-                    <!-- Populated dynamically -->
+                    <!-- Populated dynamically from /api/admin/products -->
                 </div>
             </div>
 
@@ -1363,12 +1387,100 @@
         </div>
     </div>
 
+    <!-- Admin Product Add / Edit Modal -->
+    <div id="adminProductModal" class="fixed inset-0 bg-black/70 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
+        <div class="bg-white dark:bg-[#111827] w-full max-w-xl p-6 sm:p-7 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3">
+                <div>
+                    <h3 id="adminProductModalTitle" class="font-extrabold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-box-open text-emerald-600"></i>
+                        <span>Add New Shop Product</span>
+                    </h3>
+                    <p class="text-xs text-slate-500">Customize product details, pricing, stock, and image for the public shop.</p>
+                </div>
+                <button onclick="closeAdminProductModal()" class="text-slate-400 hover:text-slate-900 dark:hover:text-white p-1 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div id="adminProductFormError" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold"></div>
+
+            <form id="adminProductForm" onsubmit="saveAdminProduct(event)" class="space-y-3.5 text-xs">
+                <input type="hidden" id="prodEditId" value="">
+
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Product Name *</label>
+                    <input type="text" id="prodName" required placeholder="e.g. iPhone 15 Pro Max Original OLED Display" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:border-emerald-500 outline-none">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Category *</label>
+                        <select id="prodCategory" onchange="syncProdCategoryLabelDefault()" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:border-emerald-500 outline-none">
+                            <option value="displays">displays (Displays &amp; Glass)</option>
+                            <option value="batteries">batteries (Batteries)</option>
+                            <option value="tools">tools (Lab Tools)</option>
+                            <option value="chips">chips (IC &amp; Micro-Soldering)</option>
+                            <option value="frp">frp (FRP &amp; Dongles)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Badge / Label *</label>
+                        <input type="text" id="prodCatLabel" required placeholder="e.g. Original Display" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:border-emerald-500 outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Sale Price (৳) *</label>
+                        <input type="number" id="prodPrice" min="1" required placeholder="1250" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-mono-code text-slate-900 dark:text-white focus:border-emerald-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Old Price (৳)</label>
+                        <input type="number" id="prodOldPrice" min="0" placeholder="1600" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-mono-code text-slate-900 dark:text-white focus:border-emerald-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Rating (1-5)</label>
+                        <input type="number" id="prodRating" min="1" max="5" step="0.1" value="4.9" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-mono-code text-slate-900 dark:text-white focus:border-emerald-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Reviews</label>
+                        <input type="number" id="prodReviews" min="0" value="25" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-mono-code text-slate-900 dark:text-white focus:border-emerald-500 outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Product Image URL</label>
+                    <input type="text" id="prodImage" placeholder="https://images.unsplash.com/..." class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-xs font-mono-code text-slate-900 dark:text-white focus:border-emerald-500 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Specifications / Description *</label>
+                    <textarea id="prodSpecs" rows="2" required placeholder="Key technical features, warranty, compatibility..." class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:border-emerald-500 outline-none resize-none"></textarea>
+                </div>
+
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer">
+                    <input type="checkbox" id="prodInStock" checked class="w-4 h-4 rounded text-emerald-600 accent-emerald-600">
+                    <span class="font-bold text-slate-800 dark:text-slate-200">In Stock (Available for Customer Cash-on-Delivery Orders)</span>
+                </label>
+
+                <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                    <button type="button" onclick="closeAdminProductModal()" class="px-4 py-2 text-xs font-bold text-slate-500 hover:text-slate-900 cursor-pointer">Cancel</button>
+                    <button type="submit" id="saveAdminProductBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-md transition-all cursor-pointer">
+                        <i class="fa-solid fa-check"></i> Save Product
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- Script to wire real data and authentication -->
     <script>
         const nexoraTabs = ['dashboard', 'analytics', 'orders', 'customers', 'products', 'courses', 'messages', 'finance', 'reports', 'sim-management', 'settings'];
         let cachedUsers = [];
         let cachedContacts = [];
         let cachedOrders = [];
+        let cachedProducts = [];
         let cachedBookings = [];
         let cachedAuditLogs = [];
         let activeReplyContact = null;
@@ -1825,6 +1937,8 @@
                     recentTbody.innerHTML = sampleRecent.slice(0, 5).map(o => {
                         const statusColors = {
                             'Completed': 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400',
+                            'Delivered': 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400',
+                            'Confirmed': 'bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400',
                             'Processing': 'bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400',
                             'Shipped': 'bg-purple-100 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400',
                             'Cancelled': 'bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400',
@@ -1832,10 +1946,11 @@
                         };
                         const statusBadgeClass = statusColors[o.status] || statusColors['Processing'];
                         const avatarImg = o.avatar || `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(o.customerName || 'Customer')}`;
+                        const orderCodeLabel = escapeHtml(o.orderCode || (`#ORD-${o.id}`));
 
                         return `
                             <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-                                <td class="py-3 px-3 font-mono-code font-bold text-slate-900 dark:text-white">#ORD-${o.id}</td>
+                                <td class="py-3 px-3 font-mono-code font-bold text-slate-900 dark:text-white">${orderCodeLabel}</td>
                                 <td class="py-3 px-3">
                                     <div class="flex items-center gap-2.5">
                                         <img src="${avatarImg}" class="w-6 h-6 rounded-full object-cover">
@@ -1848,7 +1963,7 @@
                                     <span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${statusBadgeClass}">${escapeHtml(o.status || 'Processing')}</span>
                                 </td>
                                 <td class="py-3 px-3 text-right">
-                                    <button onclick="switchNexoraTab('orders')" class="text-slate-400 hover:text-slate-800 dark:hover:text-white p-1">
+                                    <button onclick="switchNexoraTab('orders')" class="text-slate-400 hover:text-slate-800 dark:hover:text-white p-1 cursor-pointer">
                                         <i class="fa-solid fa-ellipsis-vertical"></i>
                                     </button>
                                 </td>
@@ -1863,34 +1978,62 @@
                     if (cachedOrders.length === 0) {
                         shopGrid.innerHTML = '<p class="text-slate-400 text-xs col-span-3 py-8 text-center">No shop orders yet.</p>';
                     } else {
-                        shopGrid.innerHTML = cachedOrders.map(o => `
-                            <div class="bg-white dark:bg-[#111827] rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800/80 shadow-xs flex flex-col justify-between space-y-3">
-                                <div class="space-y-2">
-                                    <div class="flex items-center justify-between">
-                                        <span class="font-mono-code font-bold text-xs text-blue-600 dark:text-blue-400">#ORD-${o.id}</span>
-                                        <span class="text-xs font-mono-code font-bold text-emerald-600 dark:text-emerald-400">${escapeHtml(o.price)}</span>
+                        shopGrid.innerHTML = cachedOrders.map(o => {
+                            const sheetSync = o.sheetSync || { status: 'pending' };
+                            const syncStatus = String(sheetSync.status || 'pending').toLowerCase();
+                            const syncBadge = syncStatus === 'synced'
+                                ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 inline-flex items-center gap-1"><i class="fa-solid fa-table"></i> Sheet Synced</span>'
+                                : syncStatus === 'failed'
+                                    ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200 inline-flex items-center gap-1"><i class="fa-solid fa-triangle-exclamation"></i> Sheet Failed</span>'
+                                    : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200 inline-flex items-center gap-1"><i class="fa-solid fa-clock"></i> Sheet Pending</span>';
+                            const cleanPhone = String(o.phone || '').replace(/[^0-9]/g, '');
+                            const orderDisplayCode = escapeHtml(o.orderCode || (`#ORD-${o.id}`));
+
+                            return `
+                                <div class="bg-white dark:bg-[#111827] rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800/80 shadow-xs flex flex-col justify-between space-y-3">
+                                    <div class="space-y-2">
+                                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                                            <span class="font-mono-code font-bold text-xs text-blue-600 dark:text-blue-400">${orderDisplayCode}</span>
+                                            <div class="flex items-center gap-1.5">
+                                                ${syncBadge}
+                                                <span class="text-xs font-mono-code font-bold text-emerald-600 dark:text-emerald-400">${escapeHtml(o.price)}</span>
+                                            </div>
+                                        </div>
+                                        <h4 class="font-bold text-slate-900 dark:text-white text-sm line-clamp-2">${escapeHtml(o.productName)}</h4>
+                                        <div class="text-xs text-slate-500 space-y-1">
+                                            <div><strong class="text-slate-700 dark:text-slate-300">Customer:</strong> ${escapeHtml(o.customerName)} (Qty: ${Number(o.quantity || 1)})</div>
+                                            <div><strong class="text-slate-700 dark:text-slate-300">Phone:</strong> <a href="tel:${escapeHtml(cleanPhone)}" class="text-blue-500 hover:underline font-mono-code">${escapeHtml(o.phone)}</a></div>
+                                            <div><strong class="text-slate-700 dark:text-slate-300">Address:</strong> ${escapeHtml(o.address)}</div>
+                                            <div><strong class="text-slate-700 dark:text-slate-300">Payment:</strong> <span class="text-emerald-700 font-bold">${escapeHtml(o.paymentMethod || 'Cash on Delivery')}</span></div>
+                                        </div>
+                                        ${syncStatus === 'failed' && sheetSync.lastError ? `
+                                            <div class="p-2 rounded-xl bg-rose-50 border border-rose-200 text-[10px] text-rose-700 font-mono-code break-words">
+                                                Sync error: ${escapeHtml(sheetSync.lastError)}
+                                            </div>
+                                        ` : ''}
                                     </div>
-                                    <h4 class="font-bold text-slate-900 dark:text-white text-sm line-clamp-1">${escapeHtml(o.productName)}</h4>
-                                    <div class="text-xs text-slate-500 space-y-1">
-                                        <div><strong class="text-slate-700 dark:text-slate-300">Customer:</strong> ${escapeHtml(o.customerName)} (Qty: ${o.quantity})</div>
-                                        <div><strong class="text-slate-700 dark:text-slate-300">Phone:</strong> <a href="tel:${o.phone}" class="text-blue-500 hover:underline font-mono-code">${escapeHtml(o.phone)}</a></div>
-                                        <div><strong class="text-slate-700 dark:text-slate-300">Address:</strong> ${escapeHtml(o.address)}</div>
+                                    <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 flex-wrap">
+                                        <select onchange="updateOrderStatus(${Number(o.id)}, this.value)" class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-white rounded-lg text-xs px-2.5 py-1 outline-none">
+                                            <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                                            <option value="Confirmed" ${o.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
+                                            <option value="Shipped" ${o.status === 'Shipped' ? 'selected' : ''}>Shipped</option>
+                                            <option value="Delivered" ${o.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+                                            <option value="Cancelled" ${o.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+                                        </select>
+                                        <div class="flex items-center gap-2">
+                                            ${syncStatus !== 'synced' ? `
+                                                <button onclick="retryOrderSheetSync(${Number(o.id)}, this)" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-[11px] font-bold flex items-center gap-1 cursor-pointer">
+                                                    <i class="fa-solid fa-rotate"></i> Retry Sync
+                                                </button>
+                                            ` : ''}
+                                            <a href="https://wa.me/88${cleanPhone}" target="_blank" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
+                                                <i class="fa-brands fa-whatsapp"></i> Chat
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                                    <select onchange="updateOrderStatus(${o.id}, this.value)" class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-white rounded-lg text-xs px-2.5 py-1 outline-none">
-                                        <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
-                                        <option value="Confirmed" ${o.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
-                                        <option value="Shipped" ${o.status === 'Shipped' ? 'selected' : ''}>Shipped</option>
-                                        <option value="Delivered" ${o.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
-                                        <option value="Cancelled" ${o.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
-                                    </select>
-                                    <a href="https://wa.me/88${(o.phone || '').replace(/[^0-9]/g, '')}" target="_blank" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
-                                        <i class="fa-brands fa-whatsapp"></i> Chat
-                                    </a>
-                                </div>
-                            </div>
-                        `).join('');
+                            `;
+                        }).join('');
                     }
                 }
             } catch (err) {
@@ -1905,6 +2048,35 @@
                 body: JSON.stringify({ status })
             });
             loadAdminOrders();
+        }
+
+        async function retryOrderSheetSync(id, btnEl) {
+            const origHtml = btnEl ? btnEl.innerHTML : '';
+            if (btnEl) {
+                btnEl.disabled = true;
+                btnEl.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Syncing...';
+            }
+            try {
+                const res = await adminFetch(`/api/admin/orders/${id}/retry-sheet-sync`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({})
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && data.success) {
+                    alert(data.message || 'Order synced to Google Sheets.');
+                } else {
+                    alert('Sync failed: ' + (data.error || 'Could not reach Google Sheets Web App.'));
+                }
+            } catch (err) {
+                alert('Network error retrying Google Sheets sync.');
+            } finally {
+                if (btnEl) {
+                    btnEl.disabled = false;
+                    btnEl.innerHTML = origHtml;
+                }
+                loadAdminOrders();
+            }
         }
 
         // Repair Bookings
@@ -2228,33 +2400,223 @@
             window.open(url, '_blank');
         }
 
-        // Products Catalog
+        // Products Catalog (Live Backend CRUD)
+        const PRODUCT_CAT_DEFAULTS = {
+            displays: 'Original Display',
+            batteries: 'Battery',
+            tools: 'Lab Equipment',
+            chips: 'Micro-Soldering IC',
+            frp: 'FRP & Dongles'
+        };
+
         async function loadAdminProducts() {
             const grid = document.getElementById('nexoraProductsGrid');
             if (!grid) return;
-            const sampleProducts = [
-                { name: 'iPhone 15 Pro Max Original OLED Screen Assembly', price: '৳14,500', cat: 'AMOLED Displays', stock: '8 in stock' },
-                { name: 'Samsung S24 Ultra Dynamic AMOLED 2X Display', price: '৳18,200', cat: 'AMOLED Displays', stock: '5 in stock' },
-                { name: 'Qualcomm Snapdragon PM8350 Power IC Original', price: '৳1,850', cat: 'Power ICs', stock: '24 in stock' },
-                { name: 'Relife RL-403 Low Temperature Solder Paste 138°C', price: '৳480', cat: 'Micro-Soldering', stock: '45 in stock' },
-                { name: 'FRP 2027 Android 14/15 EDL Deep Flash Cable', price: '৳650', cat: 'Unlock Tools', stock: '30 in stock' },
-                { name: 'Xiaomi 13 Pro High Capacity BMS Swap Battery', price: '৳1,650', cat: 'Batteries', stock: '12 in stock' }
-            ];
+            grid.innerHTML = '<div class="col-span-full py-10 text-center text-xs text-slate-400"><i class="fa-solid fa-spinner animate-spin mr-1"></i> Loading shop products...</div>';
 
-            grid.innerHTML = sampleProducts.map(p => `
-                <div class="bg-white dark:bg-[#111827] rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800/80 shadow-xs flex flex-col justify-between space-y-3">
-                    <div class="space-y-1.5">
-                        <span class="text-[10px] font-bold uppercase text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-500/10 px-2 py-0.5 rounded-full">${p.cat}</span>
-                        <h4 class="font-extrabold text-slate-900 dark:text-white text-sm line-clamp-2">${p.name}</h4>
-                        <div class="text-base font-black font-mono-code text-slate-900 dark:text-white pt-1">${p.price}</div>
-                        <span class="text-xs text-emerald-600 dark:text-emerald-400 font-bold"><i class="fa-solid fa-circle-check text-[10px]"></i> ${p.stock}</span>
+            try {
+                const res = await adminFetch('/api/admin/products');
+                const data = await res.json().catch(() => ({}));
+                cachedProducts = Array.isArray(data.products) ? data.products : [];
+                const countBadge = document.getElementById('adminProductsCountBadge');
+                if (countBadge) countBadge.innerText = `${cachedProducts.length} Items`;
+                filterAdminProducts();
+            } catch (err) {
+                grid.innerHTML = '<div class="col-span-full py-10 text-center text-xs text-rose-600">Failed to load products catalog.</div>';
+            }
+        }
+
+        function filterAdminProducts() {
+            const query = (document.getElementById('adminProductSearch')?.value || '').toLowerCase().trim();
+            const catFilter = document.getElementById('adminProductCatFilter')?.value || 'all';
+            const filtered = cachedProducts.filter(p => {
+                const matchCat = catFilter === 'all' || p.category === catFilter;
+                const matchQ = !query
+                    || String(p.name || '').toLowerCase().includes(query)
+                    || String(p.catLabel || '').toLowerCase().includes(query)
+                    || String(p.specs || '').toLowerCase().includes(query);
+                return matchCat && matchQ;
+            });
+            renderAdminProducts(filtered);
+        }
+
+        function renderAdminProducts(items) {
+            const grid = document.getElementById('nexoraProductsGrid');
+            if (!grid) return;
+
+            if (!items || items.length === 0) {
+                grid.innerHTML = '<p class="text-slate-400 text-xs col-span-full py-10 text-center">No shop products found. Click "+ Add Product" to create one.</p>';
+                return;
+            }
+
+            grid.innerHTML = items.map(p => {
+                const priceNum = Number(p.price) || 0;
+                const oldPriceNum = Math.max(priceNum, Number(p.oldPrice) || priceNum);
+                const inStock = p.inStock !== false;
+                return `
+                    <div class="bg-white dark:bg-[#111827] rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800/80 shadow-xs flex flex-col justify-between">
+                        <div>
+                            <div class="h-36 w-full bg-slate-100 relative overflow-hidden">
+                                <img src="${escapeHtml(p.image || 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=600&q=75')}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover">
+                                <span class="absolute top-2.5 left-2.5 text-[10px] font-bold uppercase text-blue-700 bg-white/95 px-2.5 py-0.5 rounded-full border border-blue-200 shadow-xs">${escapeHtml(p.catLabel || p.category)}</span>
+                                <span class="absolute top-2.5 right-2.5 text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-xs ${inStock ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
+                                    ${inStock ? 'In Stock' : 'Out of Stock'}
+                                </span>
+                            </div>
+                            <div class="p-4 space-y-2">
+                                <h4 class="font-extrabold text-slate-900 dark:text-white text-sm line-clamp-2">${escapeHtml(p.name)}</h4>
+                                <p class="text-[11px] text-slate-500 line-clamp-2">${escapeHtml(p.specs || '')}</p>
+                                <div class="flex items-center gap-2 pt-1">
+                                    <span class="text-base font-black font-mono-code text-emerald-600">৳${priceNum.toLocaleString()}</span>
+                                    ${oldPriceNum > priceNum ? `<span class="text-xs text-slate-400 line-through font-mono-code">৳${oldPriceNum.toLocaleString()}</span>` : ''}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="px-4 py-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 text-xs">
+                            <button onclick="openAdminProductModal(${Number(p.id)})" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold flex items-center gap-1 cursor-pointer">
+                                <i class="fa-solid fa-pen"></i> Edit
+                            </button>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="toggleAdminProductStock(${Number(p.id)}, ${!inStock})" class="px-2.5 py-1.5 rounded-lg border text-[11px] font-bold cursor-pointer ${inStock ? 'bg-amber-50 border-amber-200 text-amber-800 hover:bg-amber-100' : 'bg-emerald-50 border-emerald-200 text-emerald-800 hover:bg-emerald-100'}">
+                                    ${inStock ? 'Mark Out' : 'Restock'}
+                                </button>
+                                <button onclick="deleteAdminProduct(${Number(p.id)})" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold cursor-pointer" title="Delete Product">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
                     </div>
-                    <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
-                        <span class="text-slate-400 font-mono-code text-[11px]">Lab Verified</span>
-                        <a href="shop.html" target="_blank" class="text-blue-600 dark:text-blue-400 font-bold hover:underline">View in Store &rarr;</a>
-                    </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
+        }
+
+        function syncProdCategoryLabelDefault() {
+            const cat = document.getElementById('prodCategory').value;
+            const labelEl = document.getElementById('prodCatLabel');
+            if (!document.getElementById('prodEditId').value && labelEl) {
+                labelEl.value = PRODUCT_CAT_DEFAULTS[cat] || 'Repair Parts';
+            }
+        }
+
+        function openAdminProductModal(productId = null) {
+            const modal = document.getElementById('adminProductModal');
+            const titleEl = document.getElementById('adminProductModalTitle');
+            const errBox = document.getElementById('adminProductFormError');
+            if (errBox) {
+                errBox.classList.add('hidden');
+                errBox.innerText = '';
+            }
+
+            if (productId) {
+                const prod = cachedProducts.find(p => Number(p.id) === Number(productId));
+                if (!prod) return;
+                document.getElementById('prodEditId').value = prod.id;
+                document.getElementById('prodName').value = prod.name || '';
+                document.getElementById('prodCategory').value = prod.category || 'displays';
+                document.getElementById('prodCatLabel').value = prod.catLabel || PRODUCT_CAT_DEFAULTS[prod.category] || 'Original Display';
+                document.getElementById('prodPrice').value = Number(prod.price) || '';
+                document.getElementById('prodOldPrice').value = Number(prod.oldPrice) || Number(prod.price) || '';
+                document.getElementById('prodRating').value = Number(prod.rating || 4.9);
+                document.getElementById('prodReviews').value = Number(prod.reviews || 0);
+                document.getElementById('prodImage').value = prod.image || '';
+                document.getElementById('prodSpecs').value = prod.specs || '';
+                document.getElementById('prodInStock').checked = prod.inStock !== false;
+                if (titleEl) titleEl.innerHTML = '<i class="fa-solid fa-pen-to-square text-blue-600"></i><span>Edit &amp; Customize Product</span>';
+            } else {
+                document.getElementById('adminProductForm').reset();
+                document.getElementById('prodEditId').value = '';
+                document.getElementById('prodCategory').value = 'displays';
+                document.getElementById('prodCatLabel').value = PRODUCT_CAT_DEFAULTS.displays;
+                document.getElementById('prodRating').value = '4.9';
+                document.getElementById('prodReviews').value = '25';
+                document.getElementById('prodInStock').checked = true;
+                if (titleEl) titleEl.innerHTML = '<i class="fa-solid fa-box-open text-emerald-600"></i><span>Add New Shop Product</span>';
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAdminProductModal() {
+            const modal = document.getElementById('adminProductModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function saveAdminProduct(e) {
+            e.preventDefault();
+            const editId = document.getElementById('prodEditId').value.trim();
+            const btn = document.getElementById('saveAdminProductBtn');
+            const errBox = document.getElementById('adminProductFormError');
+            if (errBox) errBox.classList.add('hidden');
+
+            const payload = {
+                name: document.getElementById('prodName').value.trim(),
+                category: document.getElementById('prodCategory').value,
+                catLabel: document.getElementById('prodCatLabel').value.trim(),
+                price: Number(document.getElementById('prodPrice').value),
+                oldPrice: Number(document.getElementById('prodOldPrice').value || document.getElementById('prodPrice').value),
+                rating: Number(document.getElementById('prodRating').value || 4.9),
+                reviews: parseInt(document.getElementById('prodReviews').value || '0', 10),
+                image: document.getElementById('prodImage').value.trim(),
+                specs: document.getElementById('prodSpecs').value.trim(),
+                inStock: document.getElementById('prodInStock').checked
+            };
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Saving...';
+
+            try {
+                const url = editId ? `/api/admin/products/${editId}` : '/api/admin/products';
+                const method = editId ? 'PATCH' : 'POST';
+                const res = await adminFetch(url, {
+                    method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && data.success) {
+                    closeAdminProductModal();
+                    loadAdminProducts();
+                    loadAdminAuditLogs();
+                } else if (errBox) {
+                    errBox.innerText = data.error || 'Could not save product.';
+                    errBox.classList.remove('hidden');
+                }
+            } catch (err) {
+                if (errBox) {
+                    errBox.innerText = 'Network error saving product.';
+                    errBox.classList.remove('hidden');
+                }
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Save Product';
+            }
+        }
+
+        async function toggleAdminProductStock(id, nextStock) {
+            const res = await adminFetch(`/api/admin/products/${id}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ inStock: nextStock })
+            });
+            if (res.ok) {
+                loadAdminProducts();
+            }
+        }
+
+        async function deleteAdminProduct(id) {
+            if (!confirm('Delete this product from the public shop catalog?')) return;
+            const res = await adminFetch(`/api/admin/products/${id}`, {
+                method: 'DELETE'
+            });
+            if (res.ok) {
+                loadAdminProducts();
+                loadAdminAuditLogs();
+            } else {
+                const data = await res.json().catch(() => ({}));
+                alert(data.error || 'Failed to delete product.');
+            }
         }
 
         // Audit Logs

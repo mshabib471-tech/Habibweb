@@ -146,6 +146,165 @@ app.get('/api/health', (req, res) => {
 
 const EXAMPLE_DB_FILE = path.join(__dirname, 'database.example.json');
 
+const DEFAULT_SHOP_PRODUCTS = [
+  {
+    id: 1,
+    name: "iPhone 14 / 15 Pro OLED Display Assembly (OEM Quality)",
+    category: "displays",
+    catLabel: "Original Display",
+    price: 7500,
+    oldPrice: 9500,
+    rating: 4.9,
+    reviews: 142,
+    image: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600&q=75",
+    specs: "120Hz ProMotion Support, TrueTone Rewritable, Scratch-resistant Ceramic Shield.",
+    inStock: true
+  },
+  {
+    id: 2,
+    name: "Samsung Galaxy S22 / S23 Ultra Dynamic AMOLED 2X Panel",
+    category: "displays",
+    catLabel: "Original Display",
+    price: 8800,
+    oldPrice: 11000,
+    rating: 5.0,
+    reviews: 98,
+    image: "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600&q=75",
+    specs: "Original Curved Edge, S-Pen Digitizer Responsive, Ultrasonic Fingerprint Active.",
+    inStock: true
+  },
+  {
+    id: 3,
+    name: "Redmi Note 10 / 11 / 12 Pro AMOLED Display Assembly",
+    category: "displays",
+    catLabel: "Original Display",
+    price: 3200,
+    oldPrice: 4200,
+    rating: 4.8,
+    reviews: 215,
+    image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&q=75",
+    specs: "Vibrant Color Contrast, 120Hz Touch Refresh Rate, 100% Touch Accuracy.",
+    inStock: true
+  },
+  {
+    id: 4,
+    name: "iPhone 13 / 14 High-Capacity Extended Battery (BMS Ready)",
+    category: "batteries",
+    catLabel: "Battery",
+    price: 1850,
+    oldPrice: 2400,
+    rating: 4.9,
+    reviews: 184,
+    image: "https://images.unsplash.com/photo-1609081219090-a6d81d3085bf?w=600&q=75",
+    specs: "Pure Cobalt Cell, 0 Cycle Count, 6 Months Direct Replacement Warranty.",
+    inStock: true
+  },
+  {
+    id: 5,
+    name: "Samsung 5000mAh Super Fast-Charge Original Battery Cell",
+    category: "batteries",
+    catLabel: "Battery",
+    price: 1400,
+    oldPrice: 1800,
+    rating: 4.8,
+    reviews: 160,
+    image: "https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=600&q=75",
+    specs: "Compatible with A52/A72/M51/Note Series, Overheat & Surge Protection.",
+    inStock: true
+  },
+  {
+    id: 6,
+    name: "Quick 861DW 1000W Lead-Free Hot Air Rework Station",
+    category: "tools",
+    catLabel: "Lab Equipment",
+    price: 18500,
+    oldPrice: 22000,
+    rating: 5.0,
+    reviews: 73,
+    image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=600&q=75",
+    specs: "Digital Temperature Lock, 3 Preset Memory Channels, Auto Sleep Sensor Handle.",
+    inStock: true
+  },
+  {
+    id: 7,
+    name: "7X-45X Continuous Zoom Stereo Trinocular Microscope",
+    category: "tools",
+    catLabel: "Lab Equipment",
+    price: 24000,
+    oldPrice: 28500,
+    rating: 5.0,
+    reviews: 52,
+    image: "https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=600&q=75",
+    specs: "High-definition optics for micro-soldering, LED ring light & 4K HDMI camera port.",
+    inStock: true
+  },
+  {
+    id: 8,
+    name: "PCB Short Cam II Infrared Thermal Imaging Camera",
+    category: "tools",
+    catLabel: "Lab Equipment",
+    price: 36000,
+    oldPrice: 42000,
+    rating: 4.9,
+    reviews: 31,
+    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=75",
+    specs: "Instant 1-second motherboard leak detection, high resolution thermal mapping.",
+    inStock: true
+  },
+  {
+    id: 9,
+    name: "PM7250 / PM8150 Qualcomm Original Power IC (PMIC)",
+    category: "chips",
+    catLabel: "Micro-Soldering IC",
+    price: 650,
+    oldPrice: 900,
+    rating: 4.8,
+    reviews: 89,
+    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=75",
+    specs: "New with pre-balled leaded solder balls, ready for instant BGA installation.",
+    inStock: true
+  },
+  {
+    id: 10,
+    name: "Relife High-Purity BGA No-Clean Solder Paste & Flux Kit",
+    category: "chips",
+    catLabel: "Soldering Consumables",
+    price: 750,
+    oldPrice: 1100,
+    rating: 4.9,
+    reviews: 240,
+    image: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=600&q=75",
+    specs: "183°C melting point, ideal for CPU/RAM reballing, zero oxidation residue.",
+    inStock: true
+  },
+  {
+    id: 11,
+    name: "Hydra / Chimera Multi-Brand Deep Flash EDL Cable 2026",
+    category: "frp",
+    catLabel: "FRP & Dongles",
+    price: 850,
+    oldPrice: 1200,
+    rating: 4.9,
+    reviews: 135,
+    image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600&q=75",
+    specs: "Hardware button for forcing Qualcomm 9008 EDL Mode without disassembling back cover.",
+    inStock: true
+  },
+  {
+    id: 12,
+    name: "Universal OCA Optical Clear Adhesive Sheets (50 Pcs Pack)",
+    category: "chips",
+    catLabel: "OCA Refurbishment",
+    price: 950,
+    oldPrice: 1400,
+    rating: 4.8,
+    reviews: 112,
+    image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&q=75",
+    specs: "Bubble-free 250um thickness, high optical transmittance, Mitsubishi raw material.",
+    inStock: true
+  }
+];
+
 // DB Helper with Serverless Fallback & Automatic Example Seeding
 function readDB() {
   if (!fs.existsSync(DB_FILE)) {
@@ -159,7 +318,30 @@ function readDB() {
     }
   }
   if (!fs.existsSync(DB_FILE)) {
-    return { posts: [], bookings: [], users: [], contacts: [], aiMessages: [], orders: [], offers: [], simRequests: [], simActivityLogs: [], nextPostId: 1, nextBookingId: 1, nextUserId: 1, nextContactId: 1, nextAiMsgId: 1, nextOrderId: 1, nextOfferId: 1, nextSimReqId: 1, auditLogs: [] };
+    return {
+      posts: [],
+      bookings: [],
+      users: [],
+      contacts: [],
+      aiMessages: [],
+      orders: [],
+      products: DEFAULT_SHOP_PRODUCTS.map(p => ({ ...p })),
+      productsInitialized: true,
+      offers: [],
+      simRequests: [],
+      simActivityLogs: [],
+      nextPostId: 1,
+      nextBookingId: 1,
+      nextUserId: 1,
+      nextContactId: 1,
+      nextAiMsgId: 1,
+      nextOrderId: 1,
+      nextOrderSeq: 100001,
+      nextProductId: DEFAULT_SHOP_PRODUCTS.length + 1,
+      nextOfferId: 1,
+      nextSimReqId: 1,
+      auditLogs: []
+    };
   }
   try {
     const data = JSON.parse(fs.readFileSync(DB_FILE, "utf8"));
@@ -179,11 +361,49 @@ function readDB() {
     data.nextContactId = data.nextContactId || 1;
     data.nextAiMsgId = data.nextAiMsgId || 1;
     data.nextOrderId = data.nextOrderId || 1;
+    data.nextOrderSeq = data.nextOrderSeq || 100001;
     data.nextOfferId = data.nextOfferId || 1;
     data.nextSimReqId = data.nextSimReqId || 1;
+
+    if (!data.productsInitialized && (!Array.isArray(data.products) || data.products.length === 0)) {
+      data.products = DEFAULT_SHOP_PRODUCTS.map(p => ({ ...p }));
+      data.productsInitialized = true;
+      data.nextProductId = DEFAULT_SHOP_PRODUCTS.length + 1;
+      try {
+        fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
+      } catch (e) {}
+    } else {
+      data.products = Array.isArray(data.products) ? data.products : [];
+      const maxProdId = data.products.reduce((max, p) => Math.max(max, Number(p.id) || 0), 0);
+      data.nextProductId = Math.max(Number(data.nextProductId) || 1, maxProdId + 1);
+    }
+
     return data;
   } catch (e) {
-    return { posts: [], bookings: [], users: [], contacts: [], aiMessages: [], orders: [], offers: [], simRequests: [], simActivityLogs: [], nextPostId: 1, nextBookingId: 1, nextUserId: 1, nextContactId: 1, nextAiMsgId: 1, nextOrderId: 1, nextOfferId: 1, nextSimReqId: 1, auditLogs: [] };
+    return {
+      posts: [],
+      bookings: [],
+      users: [],
+      contacts: [],
+      aiMessages: [],
+      orders: [],
+      products: DEFAULT_SHOP_PRODUCTS.map(p => ({ ...p })),
+      productsInitialized: true,
+      offers: [],
+      simRequests: [],
+      simActivityLogs: [],
+      nextPostId: 1,
+      nextBookingId: 1,
+      nextUserId: 1,
+      nextContactId: 1,
+      nextAiMsgId: 1,
+      nextOrderId: 1,
+      nextOrderSeq: 100001,
+      nextProductId: DEFAULT_SHOP_PRODUCTS.length + 1,
+      nextOfferId: 1,
+      nextSimReqId: 1,
+      auditLogs: []
+    };
   }
 }
 
@@ -2462,57 +2682,637 @@ app.delete('/api/ai-messages/:id', checkAdmin, (req, res) => {
   res.json({ success: true });
 });
 
-// Ecommerce Shop Orders API
-app.post('/api/orders', async (req, res) => {
-  const { productId, productName, price, customerName, phone, address, paymentMethod, quantity = 1, userCode, email } = req.body;
-  if (!customerName || !phone || !address) {
-    return res.status(400).json({ error: 'Customer name, phone, and delivery address are required.' });
+// ============================================================================
+// SHOP PRODUCTS CATALOG & GOOGLE SHEETS ORDER INTEGRATION
+// ============================================================================
+const DEFAULT_GOOGLE_SHEETS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxXA7w2dQ-hhJTCsu8eUNaqyGoLM3-7o6pzL9lujwep3GE1qw6fRwgRuk9zImQH9nYMYA/exec';
+const DEFAULT_GOOGLE_SHEETS_SPREADSHEET_ID = '10BFj8IGwn8Gj0yJm2IYr5CpPCggV7CZ2i4hZg-pXp-M';
+const inFlightSheetSyncs = new Set();
+
+const ALLOWED_PRODUCT_CATEGORIES = {
+  displays: 'Original Display',
+  batteries: 'Battery',
+  tools: 'Lab Equipment',
+  chips: 'Micro-Soldering IC',
+  frp: 'FRP & Dongles'
+};
+
+function sanitizeProductPayload(body, existingProduct = null) {
+  const name = body.name !== undefined ? String(body.name).trim().slice(0, 140) : (existingProduct ? existingProduct.name : '');
+  if (!name || name.length < 2) {
+    return { error: 'Product name must be at least 2 characters.' };
   }
 
+  let category = body.category !== undefined ? String(body.category).trim().toLowerCase() : (existingProduct ? existingProduct.category : 'displays');
+  if (!/^[a-z0-9_-]{2,32}$/.test(category)) {
+    category = 'displays';
+  }
+
+  const defaultCatLabel = ALLOWED_PRODUCT_CATEGORIES[category] || 'Repair Parts';
+  const catLabel = body.catLabel !== undefined
+    ? String(body.catLabel).trim().slice(0, 48) || defaultCatLabel
+    : (existingProduct ? existingProduct.catLabel : defaultCatLabel);
+
+  const rawPrice = body.price !== undefined ? Number(body.price) : (existingProduct ? Number(existingProduct.price) : NaN);
+  if (!Number.isFinite(rawPrice) || rawPrice <= 0 || rawPrice > 10000000) {
+    return { error: 'Valid positive product price is required.' };
+  }
+  const price = Math.round(rawPrice);
+
+  let oldPrice = body.oldPrice !== undefined ? Number(body.oldPrice) : (existingProduct ? Number(existingProduct.oldPrice) : price);
+  if (!Number.isFinite(oldPrice) || oldPrice < price) {
+    oldPrice = price;
+  } else {
+    oldPrice = Math.round(oldPrice);
+  }
+
+  let rating = body.rating !== undefined ? Number(body.rating) : (existingProduct ? Number(existingProduct.rating) : 4.9);
+  if (!Number.isFinite(rating) || rating < 1 || rating > 5) rating = 4.9;
+  rating = Math.round(rating * 10) / 10;
+
+  let reviews = body.reviews !== undefined ? parseInt(body.reviews, 10) : (existingProduct ? parseInt(existingProduct.reviews, 10) : 0);
+  if (!Number.isFinite(reviews) || reviews < 0) reviews = 0;
+
+  const rawImage = body.image !== undefined ? String(body.image).trim() : (existingProduct ? existingProduct.image : '');
+  let image = 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=600&q=75';
+  if (rawImage) {
+    if (rawImage.startsWith('/') || /^https?:\/\//i.test(rawImage)) {
+      image = rawImage.slice(0, 600);
+    } else {
+      return { error: 'Product image URL must begin with http://, https://, or /' };
+    }
+  }
+
+  const specs = body.specs !== undefined
+    ? String(body.specs).trim().slice(0, 320)
+    : (existingProduct ? existingProduct.specs : '100% Lab Tested Genuine Quality.');
+
+  const inStock = body.inStock !== undefined
+    ? (body.inStock === true || body.inStock === 'true' || body.inStock === 1 || body.inStock === '1')
+    : (existingProduct ? Boolean(existingProduct.inStock) : true);
+
+  const badge = body.badge !== undefined
+    ? String(body.badge).trim().slice(0, 32)
+    : (existingProduct && existingProduct.badge ? existingProduct.badge : '');
+
+  return {
+    product: {
+      name,
+      category,
+      catLabel,
+      price,
+      oldPrice,
+      rating,
+      reviews,
+      image,
+      specs: specs || '100% Lab Tested Genuine Quality.',
+      inStock,
+      badge
+    }
+  };
+}
+
+// Public Shop Catalog API
+app.get('/api/products', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  const db = readDB();
+  const list = (db.products || []).slice().sort((a, b) => Number(a.id) - Number(b.id));
+  res.json({ success: true, products: list });
+});
+
+// Admin Shop Products CRUD API (Protected by checkAdmin + CSRF)
+app.get('/api/admin/products', checkAdmin, (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  const db = readDB();
+  const list = (db.products || []).slice().sort((a, b) => Number(b.id) - Number(a.id));
+  res.json({ success: true, products: list });
+});
+
+app.post('/api/admin/products', checkAdmin, (req, res) => {
+  if (!verifyAdminCsrf(req)) {
+    return res.status(403).json({ error: 'CSRF validation failed for admin product action.' });
+  }
+  const { product, error } = sanitizeProductPayload(req.body || {});
+  if (error) {
+    return res.status(400).json({ error });
+  }
+
+  const db = readDB();
+  db.products = db.products || [];
+  db.productsInitialized = true;
+  db.nextProductId = Math.max(Number(db.nextProductId) || 1, db.products.reduce((m, p) => Math.max(m, Number(p.id) || 0), 0) + 1);
+
+  const created = {
+    id: db.nextProductId++,
+    ...product,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    updatedBy: req.adminUser.email
+  };
+  db.products.unshift(created);
+  db.auditLogs = db.auditLogs || [];
+  db.auditLogs.unshift({
+    action: 'PRODUCT_CREATED',
+    adminEmail: req.adminUser.email,
+    details: { id: created.id, name: created.name, price: created.price },
+    timestamp: new Date().toLocaleString('en-GB')
+  });
+  if (db.auditLogs.length > 500) db.auditLogs.pop();
+  writeDB(db);
+  res.status(201).json({ success: true, product: created });
+});
+
+function handleAdminUpdateProduct(req, res) {
+  if (!verifyAdminCsrf(req)) {
+    return res.status(403).json({ error: 'CSRF validation failed for admin product action.' });
+  }
+  const targetId = parseInt(req.params.id, 10);
+  if (!Number.isFinite(targetId)) {
+    return res.status(400).json({ error: 'Invalid product ID.' });
+  }
+
+  const db = readDB();
+  const idx = (db.products || []).findIndex(p => Number(p.id) === targetId);
+  if (idx === -1) {
+    return res.status(404).json({ error: 'Product not found.' });
+  }
+
+  const existing = db.products[idx];
+  const { product, error } = sanitizeProductPayload(req.body || {}, existing);
+  if (error) {
+    return res.status(400).json({ error });
+  }
+
+  const updated = {
+    ...existing,
+    ...product,
+    id: existing.id,
+    updatedAt: new Date().toISOString(),
+    updatedBy: req.adminUser.email
+  };
+  db.products[idx] = updated;
+  db.productsInitialized = true;
+  db.auditLogs = db.auditLogs || [];
+  db.auditLogs.unshift({
+    action: 'PRODUCT_UPDATED',
+    adminEmail: req.adminUser.email,
+    details: { id: updated.id, name: updated.name, price: updated.price, inStock: updated.inStock },
+    timestamp: new Date().toLocaleString('en-GB')
+  });
+  if (db.auditLogs.length > 500) db.auditLogs.pop();
+  writeDB(db);
+  res.json({ success: true, product: updated });
+}
+
+app.patch('/api/admin/products/:id', checkAdmin, handleAdminUpdateProduct);
+app.put('/api/admin/products/:id', checkAdmin, handleAdminUpdateProduct);
+
+app.delete('/api/admin/products/:id', checkAdmin, (req, res) => {
+  if (!verifyAdminCsrf(req)) {
+    return res.status(403).json({ error: 'CSRF validation failed for admin product action.' });
+  }
+  const targetId = parseInt(req.params.id, 10);
+  if (!Number.isFinite(targetId)) {
+    return res.status(400).json({ error: 'Invalid product ID.' });
+  }
+
+  const db = readDB();
+  const existing = (db.products || []).find(p => Number(p.id) === targetId);
+  if (!existing) {
+    return res.status(404).json({ error: 'Product not found.' });
+  }
+
+  db.products = (db.products || []).filter(p => Number(p.id) !== targetId);
+  db.productsInitialized = true;
+  db.auditLogs = db.auditLogs || [];
+  db.auditLogs.unshift({
+    action: 'PRODUCT_DELETED',
+    adminEmail: req.adminUser.email,
+    details: { id: existing.id, name: existing.name },
+    timestamp: new Date().toLocaleString('en-GB')
+  });
+  if (db.auditLogs.length > 500) db.auditLogs.pop();
+  writeDB(db);
+  res.json({ success: true });
+});
+
+function getGoogleSheetsConfig() {
+  const webAppUrl = String(process.env.GOOGLE_SHEETS_WEB_APP_URL || DEFAULT_GOOGLE_SHEETS_WEB_APP_URL).trim();
+  const spreadsheetId = String(process.env.GOOGLE_SHEETS_SPREADSHEET_ID || DEFAULT_GOOGLE_SHEETS_SPREADSHEET_ID).trim();
+  const webhookSecret = String(process.env.GOOGLE_SHEETS_WEBHOOK_SECRET || '').trim();
+  return { webAppUrl, spreadsheetId, webhookSecret };
+}
+
+function generateAuthoritativeOrderCode(db) {
+  db.orders = db.orders || [];
+  let seq = Number(db.nextOrderSeq) || 100001;
+  const existingCodes = new Set(db.orders.map(o => String(o.orderCode || '').toUpperCase()));
+  while (existingCodes.has(`HIF-${seq}`)) {
+    seq++;
+  }
+  db.nextOrderSeq = seq + 1;
+  return `HIF-${seq}`;
+}
+
+async function syncOrderToGoogleSheet(orderIdOrObj, { forceRetry = false } = {}) {
+  const numericOrderId = typeof orderIdOrObj === 'object' ? Number(orderIdOrObj.id) : Number(orderIdOrObj);
+  let db = readDB();
+  let order = (db.orders || []).find(o => Number(o.id) === numericOrderId);
+  if (!order) {
+    return { success: false, status: 'failed', error: 'Order record not found in database.' };
+  }
+
+  order.sheetSync = order.sheetSync || {
+    status: 'pending',
+    idempotencyKey: order.orderCode,
+    attempts: 0,
+    lastAttemptAt: null,
+    syncedAt: null,
+    lastError: null,
+    sheetRow: null
+  };
+
+  if (order.sheetSync.status === 'synced') {
+    return { success: true, alreadySynced: true, status: 'synced', order };
+  }
+
+  const lockKey = String(order.orderCode || order.id);
+  if (inFlightSheetSyncs.has(lockKey)) {
+    return { success: false, status: 'pending', inFlight: true, error: 'Sheet sync is already in progress for this Order ID.' };
+  }
+
+  const { webAppUrl, spreadsheetId, webhookSecret } = getGoogleSheetsConfig();
+  if (!webAppUrl || !/^https:\/\//i.test(webAppUrl)) {
+    order.sheetSync.status = 'failed';
+    order.sheetSync.lastAttemptAt = new Date().toISOString();
+    order.sheetSync.lastError = 'Google Sheets Web App URL is invalid or not configured.';
+    writeDB(db);
+    return { success: false, status: 'failed', error: order.sheetSync.lastError, order };
+  }
+
+  inFlightSheetSyncs.add(lockKey);
+  try {
+    order.sheetSync.attempts = (Number(order.sheetSync.attempts) || 0) + 1;
+    order.sheetSync.lastAttemptAt = new Date().toISOString();
+    order.sheetSync.idempotencyKey = order.orderCode;
+    writeDB(db);
+
+    const verifiedTotalBalance = Number(order.totalAmount);
+    const productDisplay = Number(order.quantity) > 1
+      ? `${order.productName} (x${order.quantity})`
+      : String(order.productName);
+
+    // Exact Column Order A-F + normalized keys for Apps Script compatibility
+    const payload = {
+      "Your Full Name": order.customerName,
+      "Mobile Number": order.phone,
+      "Full Delivery Address": order.address,
+      "Balance": verifiedTotalBalance,
+      "Product Name": productDisplay,
+      "Order ID": order.orderCode,
+      name: order.customerName,
+      fullName: order.customerName,
+      yourFullName: order.customerName,
+      customerName: order.customerName,
+      mobile: order.phone,
+      mobileNumber: order.phone,
+      phone: order.phone,
+      phoneNumber: order.phone,
+      address: order.address,
+      deliveryAddress: order.address,
+      fullDeliveryAddress: order.address,
+      balance: verifiedTotalBalance,
+      totalPrice: verifiedTotalBalance,
+      totalAmount: verifiedTotalBalance,
+      total: verifiedTotalBalance,
+      amount: verifiedTotalBalance,
+      price: verifiedTotalBalance,
+      product: productDisplay,
+      productName: productDisplay,
+      orderId: order.orderCode,
+      orderID: order.orderCode,
+      order_id: order.orderCode,
+      idempotencyKey: order.orderCode,
+      spreadsheetId,
+      forceRetry: Boolean(forceRetry)
+    };
+
+    const headers = {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    };
+    if (webhookSecret) {
+      payload.secret = webhookSecret;
+      headers['X-Webhook-Secret'] = webhookSecret;
+    }
+
+    const response = await fetch(webAppUrl, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(payload),
+      redirect: 'follow',
+      signal: AbortSignal.timeout(12000)
+    });
+
+    const rawText = await response.text().catch(() => '');
+    let parsed = null;
+    try {
+      parsed = rawText ? JSON.parse(rawText) : null;
+    } catch (parseErr) {
+      parsed = null;
+    }
+
+    // Re-read DB to avoid clobbering concurrent mutations
+    db = readDB();
+    order = (db.orders || []).find(o => Number(o.id) === numericOrderId);
+    if (!order) {
+      return { success: false, status: 'failed', error: 'Order removed during sync.' };
+    }
+    order.sheetSync = order.sheetSync || {};
+
+    const confirmed = Boolean(
+      response.ok &&
+      parsed &&
+      typeof parsed === 'object' &&
+      (parsed.success === true || parsed.duplicate === true)
+    );
+
+    if (confirmed) {
+      order.sheetSync.status = 'synced';
+      order.sheetSync.syncedAt = new Date().toISOString();
+      order.sheetSync.lastError = null;
+      order.sheetSync.duplicateDetected = Boolean(parsed.duplicate);
+      order.sheetSync.sheetRow = parsed.rowNumber || parsed.row || order.sheetSync.sheetRow || null;
+      order.sheetSync.remoteMessage = String(parsed.message || 'Synced to Google Sheet').slice(0, 160);
+      writeDB(db);
+      return { success: true, status: 'synced', duplicate: Boolean(parsed.duplicate), remote: parsed, order };
+    }
+
+    const errMsg = (parsed && (parsed.error || parsed.message))
+      ? String(parsed.error || parsed.message).slice(0, 220)
+      : `Google Apps Script returned HTTP ${response.status} (non-JSON or rejected response).`;
+    order.sheetSync.status = 'failed';
+    order.sheetSync.lastError = errMsg;
+    writeDB(db);
+    return { success: false, status: 'failed', error: errMsg, remote: parsed, order };
+  } catch (err) {
+    db = readDB();
+    order = (db.orders || []).find(o => Number(o.id) === numericOrderId);
+    if (order) {
+      order.sheetSync = order.sheetSync || {};
+      order.sheetSync.status = 'failed';
+      order.sheetSync.lastError = String(err.message || 'Network timeout contacting Google Sheets Web App').slice(0, 220);
+      writeDB(db);
+    }
+    return { success: false, status: 'failed', error: err.message || 'Google Sheets sync error', order };
+  } finally {
+    inFlightSheetSyncs.delete(lockKey);
+  }
+}
+
+// Ecommerce Shop Orders API (Authenticated User + Authoritative Server Pricing + Cash on Delivery Only + Google Sheets Sync)
+app.post('/api/orders', async (req, res) => {
   const authUser = await getAuthenticatedUser(req);
-  const resolvedEmail = authUser ? authUser.email : (email ? String(email).trim().toLowerCase() : '');
+  if (!authUser || !authUser.email) {
+    return res.status(401).json({
+      error: 'Authentication required. Please sign in to place an order.'
+    });
+  }
+
+  const body = req.body || {};
+  const customerName = String(body.customerName || '').trim().slice(0, 100);
+  const rawPhone = String(body.phone || '').trim();
+  const normalizedDigits = rawPhone.replace(/[^\d]/g, '');
+  let cleanPhone = normalizedDigits;
+  if (cleanPhone.startsWith('880') && cleanPhone.length === 13) {
+    cleanPhone = cleanPhone.slice(2);
+  }
+  const address = String(body.address || '').trim().slice(0, 250);
+  const productId = parseInt(body.productId, 10);
+  const qty = parseInt(body.quantity === undefined ? 1 : body.quantity, 10);
+  const clientRequestId = body.clientRequestId ? String(body.clientRequestId).trim().slice(0, 64) : '';
+
+  if (customerName.length < 2) {
+    return res.status(400).json({ error: 'Valid customer full name is required (at least 2 characters).' });
+  }
+  if (!/^01[3-9]\d{8}$/.test(cleanPhone) && !/^\d{10,15}$/.test(normalizedDigits)) {
+    return res.status(400).json({ error: 'Valid mobile number is required (e.g. 01XXXXXXXXX).' });
+  }
+  if (address.length < 5) {
+    return res.status(400).json({ error: 'Complete delivery address is required (at least 5 characters).' });
+  }
+  if (!Number.isFinite(productId) || productId <= 0) {
+    return res.status(400).json({ error: 'Valid product selection is required.' });
+  }
+  if (!Number.isFinite(qty) || qty < 1 || qty > 10) {
+    return res.status(400).json({ error: 'Quantity must be between 1 and 10.' });
+  }
 
   const db = readDB();
   db.orders = db.orders || [];
-  db.nextOrderId = db.nextOrderId || 1;
+  db.products = db.products || [];
+
+  // Prevent duplicate order creation on accidental double-submit with same clientRequestId
+  if (clientRequestId) {
+    const duplicateOrder = db.orders.find(
+      o => o.clientRequestId === clientRequestId && o.email && o.email.toLowerCase() === authUser.email.toLowerCase()
+    );
+    if (duplicateOrder) {
+      if (duplicateOrder.sheetSync && duplicateOrder.sheetSync.status !== 'synced') {
+        const retryResult = await syncOrderToGoogleSheet(duplicateOrder.id);
+        return res.json({
+          success: true,
+          deduplicated: true,
+          orderId: duplicateOrder.id,
+          orderCode: duplicateOrder.orderCode,
+          totalAmount: duplicateOrder.totalAmount,
+          price: duplicateOrder.price,
+          paymentMethod: duplicateOrder.paymentMethod,
+          sheetSync: retryResult.order ? retryResult.order.sheetSync : duplicateOrder.sheetSync
+        });
+      }
+      return res.json({
+        success: true,
+        deduplicated: true,
+        orderId: duplicateOrder.id,
+        orderCode: duplicateOrder.orderCode,
+        totalAmount: duplicateOrder.totalAmount,
+        price: duplicateOrder.price,
+        paymentMethod: duplicateOrder.paymentMethod,
+        sheetSync: duplicateOrder.sheetSync
+      });
+    }
+  }
+
+  // Authoritative product lookup & server-side pricing (never trust frontend price/orderId/status)
+  const product = db.products.find(p => Number(p.id) === productId);
+  if (!product) {
+    return res.status(404).json({ error: 'Selected product was not found in the store catalog.' });
+  }
+  if (product.inStock === false) {
+    return res.status(400).json({ error: 'This product is currently out of stock.' });
+  }
+
+  const unitPrice = Number(product.price);
+  if (!Number.isFinite(unitPrice) || unitPrice <= 0) {
+    return res.status(500).json({ error: 'Product pricing configuration error.' });
+  }
+
+  const verifiedTotalAmount = Math.round(unitPrice * qty);
+  const formattedPrice = `৳${verifiedTotalAmount.toLocaleString('en-US')}`;
+
+  const resolvedUser = (db.users || []).find(
+    u => u.email && u.email.toLowerCase() === authUser.email.toLowerCase()
+  );
+  const resolvedUserCode = (resolvedUser && resolvedUser.userCode)
+    ? resolvedUser.userCode
+    : `HIFIX-USR-${authUser.uid ? authUser.uid.slice(0, 8) : 'AUTH'}`;
+
+  db.nextOrderId = Math.max(Number(db.nextOrderId) || 1, db.orders.reduce((m, o) => Math.max(m, Number(o.id) || 0), 0) + 1);
+  const orderCode = generateAuthoritativeOrderCode(db);
+
   const newOrder = {
     id: db.nextOrderId++,
-    orderCode: `HIFIX-ORD-${Date.now().toString().slice(-6)}`,
-    userCode: userCode || (authUser ? `HIFIX-USR-${authUser.uid ? authUser.uid.slice(0, 8) : 'GUEST'}` : ''),
-    email: resolvedEmail,
-    productId: productId || 0,
-    productName: String(productName || 'Repair Part / Tool').slice(0, 100),
-    price: String(price || '৳০').slice(0, 30),
-    quantity: Math.max(1, parseInt(quantity) || 1),
-    customerName: String(customerName).slice(0, 100),
-    phone: String(phone).replace(/[^\d+ -]/g, '').slice(0, 20),
-    address: String(address).slice(0, 250),
-    paymentMethod: paymentMethod === 'bKash / Nagad' ? 'bKash / Nagad' : 'Cash on Delivery',
+    orderCode,
+    clientRequestId: clientRequestId || undefined,
+    uid: authUser.uid || '',
+    userCode: resolvedUserCode,
+    email: authUser.email.toLowerCase(),
+    productId: product.id,
+    productName: product.name,
+    unitPrice,
+    totalAmount: verifiedTotalAmount,
+    price: formattedPrice,
+    quantity: qty,
+    customerName,
+    phone: cleanPhone,
+    address,
+    paymentMethod: 'Cash on Delivery',
     status: 'Pending',
-    date: new Date().toLocaleDateString('en-GB') + ' ' + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
+    createdAt: new Date().toISOString(),
+    date: new Date().toLocaleDateString('en-GB') + ' ' + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
+    sheetSync: {
+      status: 'pending',
+      idempotencyKey: orderCode,
+      attempts: 0,
+      lastAttemptAt: null,
+      syncedAt: null,
+      lastError: null,
+      sheetRow: null
+    }
   };
+
   db.orders.unshift(newOrder);
   writeDB(db);
-  res.json({ success: true, orderId: newOrder.id, orderCode: newOrder.orderCode });
+
+  // Sync verified order to Google Sheets (graceful fallback: order remains saved if Sheet fails)
+  const syncResult = await syncOrderToGoogleSheet(newOrder.id);
+
+  res.status(201).json({
+    success: true,
+    orderId: newOrder.id,
+    orderCode: newOrder.orderCode,
+    productName: newOrder.productName,
+    quantity: newOrder.quantity,
+    totalAmount: newOrder.totalAmount,
+    price: newOrder.price,
+    paymentMethod: newOrder.paymentMethod,
+    sheetSync: syncResult.order ? syncResult.order.sheetSync : newOrder.sheetSync
+  });
 });
 
 app.get('/api/orders', checkAdmin, (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
   const db = readDB();
   res.json(db.orders || []);
 });
 
-app.patch('/api/orders/:id', checkAdmin, (req, res) => {
+function handleUpdateOrderStatus(req, res) {
+  if (!verifyAdminCsrf(req)) {
+    return res.status(403).json({ error: 'CSRF validation failed for admin order update.' });
+  }
   const db = readDB();
-  const order = (db.orders || []).find(o => o.id === parseInt(req.params.id));
+  const order = (db.orders || []).find(o => Number(o.id) === parseInt(req.params.id, 10));
   if (!order) return res.status(404).json({ error: 'Order not found' });
-  if (req.body.status) order.status = req.body.status;
-  writeDB(db);
+
+  const allowedStatuses = ['Pending', 'Confirmed', 'Processing', 'Shipped', 'Delivered', 'Completed', 'Cancelled'];
+  if (req.body && req.body.status) {
+    const nextStatus = String(req.body.status).trim();
+    if (!allowedStatuses.includes(nextStatus)) {
+      return res.status(400).json({ error: 'Invalid order status value.' });
+    }
+    order.status = nextStatus;
+    order.updatedAt = new Date().toISOString();
+    writeDB(db);
+  }
   res.json({ success: true, order });
+}
+
+app.patch('/api/orders/:id', checkAdmin, handleUpdateOrderStatus);
+app.patch('/api/orders/:id/status', checkAdmin, handleUpdateOrderStatus);
+
+app.post('/api/admin/orders/:id/retry-sheet-sync', checkAdmin, async (req, res) => {
+  if (!verifyAdminCsrf(req)) {
+    return res.status(403).json({ error: 'CSRF validation failed for retry sync.' });
+  }
+  const targetId = parseInt(req.params.id, 10);
+  if (!Number.isFinite(targetId)) {
+    return res.status(400).json({ error: 'Invalid order ID.' });
+  }
+
+  const db = readDB();
+  const existing = (db.orders || []).find(o => Number(o.id) === targetId);
+  if (!existing) {
+    return res.status(404).json({ error: 'Order not found.' });
+  }
+
+  if (existing.sheetSync && existing.sheetSync.status === 'synced') {
+    return res.json({
+      success: true,
+      alreadySynced: true,
+      message: `Order ${existing.orderCode} is already synced to Google Sheets.`,
+      order: existing
+    });
+  }
+
+  const syncResult = await syncOrderToGoogleSheet(targetId, { forceRetry: true });
+  const freshDb = readDB();
+  freshDb.auditLogs = freshDb.auditLogs || [];
+  freshDb.auditLogs.unshift({
+    action: syncResult.success ? 'ORDER_SHEET_SYNC_RETRY_SUCCESS' : 'ORDER_SHEET_SYNC_RETRY_FAILED',
+    adminEmail: req.adminUser.email,
+    details: {
+      orderId: targetId,
+      orderCode: existing.orderCode,
+      status: syncResult.status,
+      error: syncResult.error || null
+    },
+    timestamp: new Date().toLocaleString('en-GB')
+  });
+  if (freshDb.auditLogs.length > 500) freshDb.auditLogs.pop();
+  writeDB(freshDb);
+
+  if (syncResult.success) {
+    return res.json({
+      success: true,
+      message: `Order ${existing.orderCode} synced to Google Sheets successfully.`,
+      order: syncResult.order
+    });
+  }
+
+  return res.status(502).json({
+    success: false,
+    error: syncResult.error || 'Google Sheets sync retry failed.',
+    order: syncResult.order
+  });
 });
 
 app.delete('/api/orders/:id', checkAdmin, (req, res) => {
+  if (!verifyAdminCsrf(req)) {
+    return res.status(403).json({ error: 'CSRF validation failed for order deletion.' });
+  }
   const db = readDB();
-  db.orders = (db.orders || []).filter(o => o.id !== parseInt(req.params.id));
+  db.orders = (db.orders || []).filter(o => Number(o.id) !== parseInt(req.params.id, 10));
   writeDB(db);
   res.json({ success: true });
 });

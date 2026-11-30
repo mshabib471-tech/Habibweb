@@ -192,7 +192,7 @@
                     </div>
                     <div>
                         <h3 class="font-black text-base text-slate-900">Order Checkout</h3>
-                        <p class="text-[11px] text-slate-600 font-medium">ক্যাশ অন ডেলিভারি অথবা বিকাশ / নগদে পেমেন্ট</p>
+                        <p class="text-[11px] text-slate-600 font-medium">সারাদেশে ক্যাশ অন ডেলিভারি (Cash on Delivery Only)</p>
                     </div>
                 </div>
                 <button onclick="closeCheckoutModal()" class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer">
@@ -201,7 +201,7 @@
             </div>
 
             <!-- Product Preview Card inside Modal -->
-            <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 flex items-center gap-3.5 mb-5 shadow-xs">
+            <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 flex items-center gap-3.5 mb-4 shadow-xs">
                 <img id="modalProductImg" src="" class="w-16 h-16 rounded-xl object-cover border border-slate-200 shrink-0 bg-white">
                 <div class="flex-1 min-w-0">
                     <span id="modalProductCat" class="text-[9px] font-mono font-bold text-emerald-700 uppercase">CATEGORY</span>
@@ -210,11 +210,29 @@
                         <span id="modalProductPrice" class="text-sm font-mono font-black text-emerald-700">৳০</span>
                         <div class="flex items-center gap-2 text-xs">
                             <span class="text-slate-600 font-bold">Qty:</span>
-                            <input type="number" id="orderQty" min="1" max="10" value="1" onchange="updateModalTotal()" class="w-14 bg-white border border-slate-300 rounded-lg px-2 py-1 text-center text-xs text-slate-900 font-mono font-bold outline-none focus:border-emerald-600">
+                            <input type="number" id="orderQty" min="1" max="10" value="1" onchange="updateModalTotal()" oninput="updateModalTotal()" class="w-14 bg-white border border-slate-300 rounded-lg px-2 py-1 text-center text-xs text-slate-900 font-mono font-bold outline-none focus:border-emerald-600">
                         </div>
                     </div>
                 </div>
             </div>
+
+            <!-- Auth Verification Banner inside Checkout -->
+            <div id="checkoutAuthBanner" class="hidden mb-4 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs space-y-2">
+                <div class="flex items-start gap-2 text-amber-900 font-bold">
+                    <i class="fa-solid fa-lock text-amber-600 mt-0.5"></i>
+                    <span>অর্ডার কনফার্ম করতে আপনার অ্যাকাউন্টে সাইন-ইন থাকতে হবে (Sign in required to place an order).</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                    <button type="button" onclick="handleShopInlineGoogleSignIn()" id="checkoutGoogleSignInBtn" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-900 font-extrabold text-[11px] flex items-center gap-2 shadow-xs cursor-pointer">
+                        <i class="fa-brands fa-google text-rose-500"></i> Sign In with Google
+                    </button>
+                    <a href="login.html?redirect=shop.html" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] flex items-center gap-1.5">
+                        <i class="fa-solid fa-right-to-bracket"></i> Login / Register &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <div id="checkoutOrderError" class="hidden mb-3 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold"></div>
 
             <form id="orderForm" class="flex flex-col gap-3.5">
                 <input type="hidden" id="modalProductId">
@@ -232,16 +250,16 @@
                 </div>
                 <div>
                     <label class="block text-[11px] font-bold text-slate-800 uppercase mb-1">Payment Method (পেমেন্ট পদ্ধতি)</label>
-                    <div class="grid grid-cols-2 gap-2 text-xs">
-                        <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-300 bg-slate-50 cursor-pointer hover:border-emerald-600 hover:bg-emerald-50/50">
-                            <input type="radio" name="payMethod" value="Cash on Delivery" checked class="text-emerald-600">
-                            <span class="font-bold text-slate-900">Cash on Delivery</span>
-                        </label>
-                        <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-300 bg-slate-50 cursor-pointer hover:border-emerald-600 hover:bg-emerald-50/50">
-                            <input type="radio" name="payMethod" value="bKash / Nagad Send-Money" class="text-emerald-600">
-                            <span class="font-bold text-slate-900">bKash / Nagad</span>
-                        </label>
-                    </div>
+                    <label class="flex items-center justify-between gap-2 p-3 rounded-xl border-2 border-emerald-500/70 bg-emerald-50/70 cursor-pointer">
+                        <div class="flex items-center gap-2.5 text-xs">
+                            <input type="radio" name="payMethod" value="Cash on Delivery" checked class="text-emerald-600 accent-emerald-600">
+                            <div>
+                                <span class="font-extrabold text-slate-900 block">Cash on Delivery (ক্যাশ অন ডেলিভারি)</span>
+                                <span class="text-[10px] text-emerald-800 font-medium">পণ্য হাতে পেয়ে ডেলিভারিম্যানকে মূল্য পরিশোধ করুন</span>
+                            </div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-lg bg-emerald-600 text-white text-[9px] font-mono font-bold uppercase shrink-0">COD Only</span>
+                    </label>
                 </div>
 
                 <div class="pt-3 border-t border-slate-200 mt-2 flex items-center justify-between">
@@ -251,7 +269,7 @@
                     </div>
                     <div class="flex items-center gap-2">
                         <button type="button" onclick="closeCheckoutModal()" class="px-4 py-2.5 text-xs font-bold text-slate-600 hover:text-slate-900">Cancel</button>
-                        <button type="submit" id="btnConfirmOrder" class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs px-5 py-2.5 rounded-xl transition-all shadow-md shadow-emerald-600/30 cursor-pointer">
+                        <button type="submit" id="btnConfirmOrder" class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs px-5 py-2.5 rounded-xl transition-all shadow-md shadow-emerald-600/30 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                             Confirm Order &rarr;
                         </button>
                     </div>
@@ -271,7 +289,7 @@
                 ধন্যবাদ! আপনার অর্ডারটি হাবিব আইফিক্স ল্যাব টিমের কাছে পৌঁছে গেছে। আমাদের প্রতিনিধি কল করে অর্ডার কনফার্ম করবেন।
             </p>
             <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 mb-5 text-xs text-slate-800 font-mono font-bold" id="successOrderInfo">
-                Order ID: #HB-0000
+                Order ID: HIF-100001
             </div>
             <div class="flex flex-col gap-2">
                 <a id="successWaBtn" href="#" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-3 rounded-xl flex items-center justify-center gap-2 shadow">
@@ -329,169 +347,58 @@
     </footer>
     </div>
 
-    <!-- Products Catalog & Scripts -->
+    <!-- Live Products Catalog & Authenticated Checkout Scripts -->
     <script>
-        const products = [
-            {
-                id: 1,
-                name: "iPhone 14 / 15 Pro OLED Display Assembly (OEM Quality)",
-                category: "displays",
-                catLabel: "Original Display",
-                price: 7500,
-                oldPrice: 9500,
-                rating: 4.9,
-                reviews: 142,
-                image: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600&q=75",
-                specs: "120Hz ProMotion Support, TrueTone Rewritable, Scratch-resistant Ceramic Shield.",
-                inStock: true
-            },
-            {
-                id: 2,
-                name: "Samsung Galaxy S22 / S23 Ultra Dynamic AMOLED 2X Panel",
-                category: "displays",
-                catLabel: "Original Display",
-                price: 8800,
-                oldPrice: 11000,
-                rating: 5.0,
-                reviews: 98,
-                image: "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600&q=75",
-                specs: "Original Curved Edge, S-Pen Digitizer Responsive, Ultrasonic Fingerprint Active.",
-                inStock: true
-            },
-            {
-                id: 3,
-                name: "Redmi Note 10 / 11 / 12 Pro AMOLED Display Assembly",
-                category: "displays",
-                catLabel: "Original Display",
-                price: 3200,
-                oldPrice: 4200,
-                rating: 4.8,
-                reviews: 215,
-                image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&q=75",
-                specs: "Vibrant Color Contrast, 120Hz Touch Refresh Rate, 100% Touch Accuracy.",
-                inStock: true
-            },
-            {
-                id: 4,
-                name: "iPhone 13 / 14 High-Capacity Extended Battery (BMS Ready)",
-                category: "batteries",
-                catLabel: "Battery",
-                price: 1850,
-                oldPrice: 2400,
-                rating: 4.9,
-                reviews: 184,
-                image: "https://images.unsplash.com/photo-1609081219090-a6d81d3085bf?w=600&q=75",
-                specs: "Pure Cobalt Cell, 0 Cycle Count, 6 Months Direct Replacement Warranty.",
-                inStock: true
-            },
-            {
-                id: 5,
-                name: "Samsung 5000mAh Super Fast-Charge Original Battery Cell",
-                category: "batteries",
-                catLabel: "Battery",
-                price: 1400,
-                oldPrice: 1800,
-                rating: 4.8,
-                reviews: 160,
-                image: "https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=600&q=75",
-                specs: "Compatible with A52/A72/M51/Note Series, Overheat & Surge Protection.",
-                inStock: true
-            },
-            {
-                id: 6,
-                name: "Quick 861DW 1000W Lead-Free Hot Air Rework Station",
-                category: "tools",
-                catLabel: "Lab Equipment",
-                price: 18500,
-                oldPrice: 22000,
-                rating: 5.0,
-                reviews: 73,
-                image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=600&q=75",
-                specs: "Digital Temperature Lock, 3 Preset Memory Channels, Auto Sleep Sensor Handle.",
-                inStock: true
-            },
-            {
-                id: 7,
-                name: "7X-45X Continuous Zoom Stereo Trinocular Microscope",
-                category: "tools",
-                catLabel: "Lab Equipment",
-                price: 24000,
-                oldPrice: 28500,
-                rating: 5.0,
-                reviews: 52,
-                image: "https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=600&q=75",
-                specs: "High-definition optics for micro-soldering, LED ring light & 4K HDMI camera port.",
-                inStock: true
-            },
-            {
-                id: 8,
-                name: "PCB Short Cam II Infrared Thermal Imaging Camera",
-                category: "tools",
-                catLabel: "Lab Equipment",
-                price: 36000,
-                oldPrice: 42000,
-                rating: 4.9,
-                reviews: 31,
-                image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=75",
-                specs: "Instant 1-second motherboard leak detection, high resolution thermal mapping.",
-                inStock: true
-            },
-            {
-                id: 9,
-                name: "PM7250 / PM8150 Qualcomm Original Power IC (PMIC)",
-                category: "chips",
-                catLabel: "Micro-Soldering IC",
-                price: 650,
-                oldPrice: 900,
-                rating: 4.8,
-                reviews: 89,
-                image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=75",
-                specs: "New with pre-balled leaded solder balls, ready for instant BGA installation.",
-                inStock: true
-            },
-            {
-                id: 10,
-                name: "Relife High-Purity BGA No-Clean Solder Paste & Flux Kit",
-                category: "chips",
-                catLabel: "Soldering Consumables",
-                price: 750,
-                oldPrice: 1100,
-                rating: 4.9,
-                reviews: 240,
-                image: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=600&q=75",
-                specs: "183°C melting point, ideal for CPU/RAM reballing, zero oxidation residue.",
-                inStock: true
-            },
-            {
-                id: 11,
-                name: "Hydra / Chimera Multi-Brand Deep Flash EDL Cable 2026",
-                category: "frp",
-                catLabel: "FRP & Dongles",
-                price: 850,
-                oldPrice: 1200,
-                rating: 4.9,
-                reviews: 135,
-                image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600&q=75",
-                specs: "Hardware button for forcing Qualcomm 9008 EDL Mode without disassembling back cover.",
-                inStock: true
-            },
-            {
-                id: 12,
-                name: "Universal OCA Optical Clear Adhesive Sheets (50 Pcs Pack)",
-                category: "chips",
-                catLabel: "OCA Refurbishment",
-                price: 950,
-                oldPrice: 1400,
-                rating: 4.8,
-                reviews: 112,
-                image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&q=75",
-                specs: "Bubble-free 250um thickness, high optical transmittance, Mitsubishi raw material.",
-                inStock: true
-            }
-        ];
-
+        let products = [];
         let currentCat = 'all';
         let selectedProduct = null;
+        let currentCheckoutRequestId = '';
+        let orderSubmitInFlight = false;
+
+        function escapeShopHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function createClientRequestId() {
+            if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+                return window.crypto.randomUUID();
+            }
+            return 'req_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+        }
+
+        async function loadShopProducts() {
+            const grid = document.getElementById('productsGrid');
+            if (grid) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-16 text-center text-slate-500">
+                        <i class="fa-solid fa-spinner animate-spin text-2xl text-emerald-600 mb-2"></i>
+                        <p class="text-xs font-bold">শপ প্রোডাক্ট লোড হচ্ছে...</p>
+                    </div>
+                `;
+            }
+
+            try {
+                const res = await fetch('/api/products', { cache: 'no-store' });
+                const data = await res.json();
+                products = Array.isArray(data.products) ? data.products : [];
+                filterProducts();
+            } catch (err) {
+                if (grid) {
+                    grid.innerHTML = `
+                        <div class="col-span-full py-16 text-center text-rose-600 space-y-2">
+                            <i class="fa-solid fa-triangle-exclamation text-3xl"></i>
+                            <p class="font-bold text-sm">প্রোডাক্ট লোড করতে সমস্যা হয়েছে।</p>
+                            <button onclick="loadShopProducts()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold cursor-pointer">পুনরায় চেষ্টা করুন</button>
+                        </div>
+                    `;
+                }
+            }
+        }
 
         function renderProducts(items) {
             const grid = document.getElementById('productsGrid');
@@ -508,58 +415,79 @@
                 return;
             }
 
-            grid.innerHTML = items.map(p => `
-                <div class="bg-white rounded-3xl overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1.5 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-emerald-500/50 relative">
-                    <div>
-                        <div class="h-48 w-full overflow-hidden relative bg-slate-100">
-                            <img src="${p.image}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent"></div>
-                            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-md text-emerald-800 border border-emerald-300 text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-xs">
-                                ${p.catLabel}
-                            </span>
-                            <span class="absolute top-3 right-3 bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">
-                                SAVE ৳${p.oldPrice - p.price}
-                            </span>
-                        </div>
-                        <div class="p-5">
-                            <div class="flex items-center justify-between text-[11px] mb-2">
-                                <div class="flex items-center gap-1 text-amber-500">
-                                    <i class="fa-solid fa-star text-[10px]"></i>
-                                    <span class="font-extrabold">${p.rating}</span>
-                                    <span class="text-slate-500">(${p.reviews})</span>
-                                </div>
-                                <span class="text-emerald-700 font-extrabold text-[10px] flex items-center gap-1 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                                    <i class="fa-solid fa-circle-check text-[9px]"></i> ইন স্টক
+            grid.innerHTML = items.map(p => {
+                const priceNum = Number(p.price) || 0;
+                const oldPriceNum = Math.max(priceNum, Number(p.oldPrice) || priceNum);
+                const savings = oldPriceNum - priceNum;
+                const inStock = p.inStock !== false;
+                const safeName = escapeShopHtml(p.name);
+                const safeCatLabel = escapeShopHtml(p.catLabel || 'Repair Parts');
+                const safeSpecs = escapeShopHtml(p.specs || '');
+                const safeImg = escapeShopHtml(p.image || 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=600&q=75');
+
+                return `
+                    <div class="bg-white rounded-3xl overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1.5 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-emerald-500/50 relative">
+                        <div>
+                            <div class="h-48 w-full overflow-hidden relative bg-slate-100">
+                                <img src="${safeImg}" alt="${safeName}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent"></div>
+                                <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-md text-emerald-800 border border-emerald-300 text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-xs">
+                                    ${safeCatLabel}
                                 </span>
+                                ${savings > 0 ? `
+                                    <span class="absolute top-3 right-3 bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">
+                                        SAVE ৳${savings.toLocaleString()}
+                                    </span>
+                                ` : ''}
                             </div>
-                            <h3 class="font-black text-sm sm:text-base text-slate-900 group-hover:text-emerald-600 transition-colors mb-1.5 line-clamp-2">
-                                ${p.name}
-                            </h3>
-                            <p class="text-xs text-slate-600 font-medium line-clamp-2 leading-relaxed mb-4">
-                                ${p.specs}
-                            </p>
+                            <div class="p-5">
+                                <div class="flex items-center justify-between text-[11px] mb-2">
+                                    <div class="flex items-center gap-1 text-amber-500">
+                                        <i class="fa-solid fa-star text-[10px]"></i>
+                                        <span class="font-extrabold">${Number(p.rating || 4.9).toFixed(1)}</span>
+                                        <span class="text-slate-500">(${Number(p.reviews || 0)})</span>
+                                    </div>
+                                    ${inStock ? `
+                                        <span class="text-emerald-700 font-extrabold text-[10px] flex items-center gap-1 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                                            <i class="fa-solid fa-circle-check text-[9px]"></i> ইন স্টক
+                                        </span>
+                                    ` : `
+                                        <span class="text-rose-700 font-extrabold text-[10px] flex items-center gap-1 bg-rose-50 px-2 py-0.5 rounded-full border border-rose-200">
+                                            <i class="fa-solid fa-circle-xmark text-[9px]"></i> স্টক আউট
+                                        </span>
+                                    `}
+                                </div>
+                                <h3 class="font-black text-sm sm:text-base text-slate-900 group-hover:text-emerald-600 transition-colors mb-1.5 line-clamp-2">
+                                    ${safeName}
+                                </h3>
+                                <p class="text-xs text-slate-600 font-medium line-clamp-2 leading-relaxed mb-4">
+                                    ${safeSpecs}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="px-5 pb-5 pt-0">
+                            <div class="pt-3 border-t border-slate-100 flex items-center justify-between mb-3">
+                                <div>
+                                    <span class="text-base sm:text-lg font-black text-emerald-700 font-mono">৳${priceNum.toLocaleString()}</span>
+                                    ${oldPriceNum > priceNum ? `
+                                        <span class="text-xs text-slate-400 line-through ml-1.5 font-mono font-semibold">৳${oldPriceNum.toLocaleString()}</span>
+                                    ` : ''}
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="openCheckout(${Number(p.id)})" ${!inStock ? 'disabled' : ''} class="${inStock ? 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white cursor-pointer' : 'bg-slate-200 text-slate-500 cursor-not-allowed'} font-extrabold text-xs py-2.5 rounded-xl transition-all shadow flex items-center justify-center gap-1">
+                                    <i class="fa-solid fa-bolt"></i> ${inStock ? 'Buy Now' : 'Out of Stock'}
+                                </button>
+                                <a href="https://wa.me/8801868461577?text=${encodeURIComponent('Hello Habib Bhai, I want to order: ' + p.name + ' (Price: ৳' + priceNum + ')')}" target="_blank" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold text-xs py-2.5 rounded-xl transition-colors flex items-center justify-center gap-1 cursor-pointer">
+                                    <i class="fa-brands fa-whatsapp text-emerald-600"></i> WhatsApp
+                                </a>
+                            </div>
                         </div>
                     </div>
-                    
-                    <div class="px-5 pb-5 pt-0">
-                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between mb-3">
-                            <div>
-                                <span class="text-base sm:text-lg font-black text-emerald-700 font-mono">৳${p.price.toLocaleString()}</span>
-                                <span class="text-xs text-slate-400 line-through ml-1.5 font-mono font-semibold">৳${p.oldPrice.toLocaleString()}</span>
-                            </div>
-                        </div>
-                        
-                        <div class="grid grid-cols-2 gap-2">
-                            <button onclick="openCheckout(${p.id})" class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs py-2.5 rounded-xl transition-all shadow flex items-center justify-center gap-1 cursor-pointer">
-                                <i class="fa-solid fa-bolt"></i> Buy Now
-                            </button>
-                            <a href="https://wa.me/8801868461577?text=${encodeURIComponent('Hello Habib Bhai, I want to order: ' + p.name + ' (Price: ৳' + p.price + ')')}" target="_blank" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold text-xs py-2.5 rounded-xl transition-colors flex items-center justify-center gap-1 cursor-pointer">
-                                <i class="fa-brands fa-whatsapp text-emerald-600"></i> WhatsApp
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         function setCategory(cat, btnEl) {
@@ -578,32 +506,104 @@
             const query = (document.getElementById('productSearch').value || '').toLowerCase();
             const filtered = products.filter(p => {
                 const matchCat = (currentCat === 'all') || (p.category === currentCat);
-                const matchQuery = p.name.toLowerCase().includes(query) || p.specs.toLowerCase().includes(query) || p.catLabel.toLowerCase().includes(query);
+                const matchQuery = String(p.name || '').toLowerCase().includes(query)
+                    || String(p.specs || '').toLowerCase().includes(query)
+                    || String(p.catLabel || '').toLowerCase().includes(query);
                 return matchCat && matchQuery;
             });
             renderProducts(filtered);
         }
 
-        function openCheckout(productId) {
-            const product = products.find(p => p.id === productId);
-            if (!product) return;
+        function refreshCheckoutAuthState() {
+            const authBanner = document.getElementById('checkoutAuthBanner');
+            const submitBtn = document.getElementById('btnConfirmOrder');
+            const fbUser = window.HabibAuth && window.HabibAuth.auth ? window.HabibAuth.auth.currentUser : null;
+            const localUser = window.HabibAuth && window.HabibAuth.getCurrentUser ? window.HabibAuth.getCurrentUser() : null;
+            const isSignedIn = Boolean(fbUser || (localUser && localUser.email));
+
+            if (authBanner) {
+                authBanner.classList.toggle('hidden', isSignedIn);
+            }
+            if (submitBtn && !orderSubmitInFlight) {
+                submitBtn.disabled = !isSignedIn;
+            }
+            if (isSignedIn) {
+                const nameInput = document.getElementById('custName');
+                const phoneInput = document.getElementById('custPhone');
+                const addrInput = document.getElementById('custAddress');
+                if (nameInput && !nameInput.value.trim()) {
+                    nameInput.value = (localUser && localUser.name) || (fbUser && fbUser.displayName) || '';
+                }
+                if (phoneInput && !phoneInput.value.trim() && localUser && localUser.phone) {
+                    phoneInput.value = localUser.phone;
+                }
+                if (addrInput && !addrInput.value.trim() && localUser && localUser.address) {
+                    addrInput.value = localUser.address;
+                }
+            }
+            return isSignedIn;
+        }
+
+        async function handleShopInlineGoogleSignIn() {
+            const btn = document.getElementById('checkoutGoogleSignInBtn');
+            const errBox = document.getElementById('checkoutOrderError');
+            if (errBox) errBox.classList.add('hidden');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Signing in...';
+            }
+            try {
+                if (!window.HabibAuth || !window.HabibAuth.signInWithGoogleReal) {
+                    throw new Error('Authentication module not ready yet. Please refresh the page.');
+                }
+                await window.HabibAuth.signInWithGoogleReal();
+                refreshCheckoutAuthState();
+            } catch (err) {
+                if (errBox) {
+                    errBox.innerText = err.message || 'Google Sign-In failed.';
+                    errBox.classList.remove('hidden');
+                }
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-brands fa-google text-rose-500"></i> Sign In with Google';
+                }
+            }
+        }
+
+        async function openCheckout(productId) {
+            const product = products.find(p => Number(p.id) === Number(productId));
+            if (!product || product.inStock === false) return;
             selectedProduct = product;
+            currentCheckoutRequestId = createClientRequestId();
+
+            const errBox = document.getElementById('checkoutOrderError');
+            if (errBox) {
+                errBox.classList.add('hidden');
+                errBox.innerText = '';
+            }
 
             document.getElementById('modalProductId').value = product.id;
             document.getElementById('modalProductImg').src = product.image;
             document.getElementById('modalProductCat').innerText = product.catLabel;
             document.getElementById('modalProductTitle').innerText = product.name;
-            document.getElementById('modalProductPrice').innerText = '৳' + product.price.toLocaleString();
+            document.getElementById('modalProductPrice').innerText = '৳' + Number(product.price).toLocaleString();
             document.getElementById('orderQty').value = 1;
             updateModalTotal();
 
             document.getElementById('checkoutModal').style.display = 'flex';
+            if (window.HabibAuth && window.HabibAuth.waitForAuthReady) {
+                await window.HabibAuth.waitForAuthReady();
+            }
+            refreshCheckoutAuthState();
         }
 
         function updateModalTotal() {
             if (!selectedProduct) return;
-            const qty = parseInt(document.getElementById('orderQty').value) || 1;
-            const total = selectedProduct.price * qty;
+            let qty = parseInt(document.getElementById('orderQty').value, 10) || 1;
+            if (qty < 1) qty = 1;
+            if (qty > 10) qty = 10;
+            const total = Number(selectedProduct.price) * qty;
             document.getElementById('modalTotalPayable').innerText = '৳' + total.toLocaleString();
         }
 
@@ -611,54 +611,97 @@
             document.getElementById('checkoutModal').style.display = 'none';
         }
 
+        async function getShopAuthToken() {
+            let token = '';
+            try {
+                if (window.HabibAuth && window.HabibAuth.auth && window.HabibAuth.auth.currentUser) {
+                    token = await window.HabibAuth.auth.currentUser.getIdToken();
+                }
+            } catch (e) {}
+            if (!token && window.HabibAuth && window.HabibAuth.getSessionToken) {
+                token = window.HabibAuth.getSessionToken() || '';
+            }
+            return token;
+        }
+
         document.getElementById('orderForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            if (!selectedProduct) return;
+            if (!selectedProduct || orderSubmitInFlight) return;
+
+            const errBox = document.getElementById('checkoutOrderError');
+            if (errBox) {
+                errBox.classList.add('hidden');
+                errBox.innerText = '';
+            }
+
+            if (!refreshCheckoutAuthState()) {
+                if (errBox) {
+                    errBox.innerText = 'অর্ডার করার আগে অনুগ্রহ করে আপনার অ্যাকাউন্টে সাইন-ইন করুন।';
+                    errBox.classList.remove('hidden');
+                }
+                return;
+            }
 
             const btn = document.getElementById('btnConfirmOrder');
+            orderSubmitInFlight = true;
             btn.disabled = true;
-            btn.innerHTML = 'Processing...';
+            btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Processing...';
 
-            const qty = parseInt(document.getElementById('orderQty').value) || 1;
-            const totalPayable = selectedProduct.price * qty;
-            const payMethod = document.querySelector('input[name="payMethod"]:checked').value;
-
+            const qty = Math.min(10, Math.max(1, parseInt(document.getElementById('orderQty').value, 10) || 1));
             const payload = {
                 productId: selectedProduct.id,
-                productName: selectedProduct.name,
-                price: '৳' + totalPayable.toLocaleString(),
                 quantity: qty,
                 customerName: document.getElementById('custName').value.trim(),
                 phone: document.getElementById('custPhone').value.trim(),
                 address: document.getElementById('custAddress').value.trim(),
-                paymentMethod: payMethod
+                paymentMethod: 'Cash on Delivery',
+                clientRequestId: currentCheckoutRequestId
             };
 
             try {
+                const token = await getShopAuthToken();
+                const headers = { 'Content-Type': 'application/json' };
+                if (token) {
+                    headers['Authorization'] = 'Bearer ' + token;
+                }
+
                 const res = await fetch('/api/orders', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers,
+                    credentials: 'same-origin',
                     body: JSON.stringify(payload)
                 });
-                const data = await res.json();
+                const data = await res.json().catch(() => ({}));
 
-                if (data.success) {
+                if (res.ok && data.success) {
                     closeCheckoutModal();
                     document.getElementById('orderForm').reset();
-                    
-                    const orderIdStr = '#HB-' + (1000 + (data.orderId || 1));
-                    document.getElementById('successOrderInfo').innerText = `Order ID: ${orderIdStr} | Total: ${payload.price} (${payload.paymentMethod})`;
-                    
-                    const waText = encodeURIComponent(`Hello Habib Bhai, I placed Order ${orderIdStr} for ${payload.productName} (Qty: ${payload.quantity}, Total: ${payload.price}). Customer: ${payload.customerName}, Phone: ${payload.phone}, Delivery Address: ${payload.address}`);
+
+                    const orderIdStr = data.orderCode || ('HIF-' + (100000 + (data.orderId || 1)));
+                    const verifiedPriceStr = data.price || ('৳' + (Number(selectedProduct.price) * qty).toLocaleString());
+                    document.getElementById('successOrderInfo').innerText = `Order ID: ${orderIdStr} | Total: ${verifiedPriceStr} (${data.paymentMethod || 'Cash on Delivery'})`;
+
+                    const waText = encodeURIComponent(`Hello Habib Bhai, I placed Order ${orderIdStr} for ${data.productName || selectedProduct.name} (Qty: ${qty}, Total: ${verifiedPriceStr}, Cash on Delivery). Customer: ${payload.customerName}, Phone: ${payload.phone}, Delivery Address: ${payload.address}`);
                     document.getElementById('successWaBtn').href = `https://wa.me/8801868461577?text=${waText}`;
 
                     document.getElementById('successModal').style.display = 'flex';
                 } else {
-                    alert("Order submission error: " + (data.error || "Please try again."));
+                    if (res.status === 401) {
+                        const authBanner = document.getElementById('checkoutAuthBanner');
+                        if (authBanner) authBanner.classList.remove('hidden');
+                    }
+                    if (errBox) {
+                        errBox.innerText = data.error || 'Order submission failed. Please verify your details.';
+                        errBox.classList.remove('hidden');
+                    }
                 }
             } catch (err) {
-                alert("Network error. Please WhatsApp directly: 01868-461577");
+                if (errBox) {
+                    errBox.innerText = 'Network error. Please try again or WhatsApp: 01868-461577';
+                    errBox.classList.remove('hidden');
+                }
             } finally {
+                orderSubmitInFlight = false;
                 btn.disabled = false;
                 btn.innerHTML = 'Confirm Order &rarr;';
             }
@@ -672,8 +715,14 @@
             document.getElementById('topPromoBanner').style.display = 'none';
         }
 
+        window.addEventListener('habib-auth-state', () => {
+            if (document.getElementById('checkoutModal').style.display === 'flex') {
+                refreshCheckoutAuthState();
+            }
+        });
+
         document.addEventListener('DOMContentLoaded', () => {
-            renderProducts(products);
+            loadShopProducts();
         });
     </script>
     <script src="/js/ai-agent.js"></script>

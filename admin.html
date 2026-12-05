@@ -930,7 +930,7 @@
                             <span>Shop Products &amp; Full Catalog Control</span>
                             <span id="adminProductsCountBadge" class="bg-emerald-100 text-emerald-800 text-xs px-2.5 py-0.5 rounded-full font-mono-code font-bold">0 Items</span>
                         </h2>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Add, edit, customize pricing/specs/stock, or remove products displayed live on shop.html.</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Add, edit, customize pricing/specs/stock/images, or remove products displayed live on iFix.html.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
                         <div class="relative">
@@ -939,22 +939,59 @@
                         </div>
                         <select id="adminProductCatFilter" onchange="filterAdminProducts()" class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-1.5 text-xs text-slate-700 dark:text-slate-200 outline-none">
                             <option value="all">All Categories</option>
-                            <option value="displays">Displays &amp; Glass</option>
-                            <option value="batteries">Batteries</option>
-                            <option value="tools">Lab Tools</option>
-                            <option value="chips">IC &amp; Micro-Soldering</option>
-                            <option value="frp">FRP &amp; Dongles</option>
                         </select>
+                        <button onclick="openAdminBannerModal()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all cursor-pointer">
+                            <i class="fa-solid fa-images"></i> + Add Banner
+                        </button>
+                        <button onclick="openAdminCategoryModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all cursor-pointer">
+                            <i class="fa-solid fa-layer-group"></i> + New Category
+                        </button>
                         <button onclick="openAdminProductModal()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-2 shadow-sm transition-all cursor-pointer">
                             <i class="fa-solid fa-plus"></i> Add Product
                         </button>
-                        <button onclick="loadAdminProducts()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 font-bold text-xs cursor-pointer" title="Refresh">
+                        <button onclick="loadAdminBanners(); loadAdminCategories().then(() => loadAdminProducts())" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 font-bold text-xs cursor-pointer" title="Refresh">
                             <i class="fa-solid fa-rotate"></i>
                         </button>
-                        <a href="shop.html" target="_blank" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs flex items-center gap-2 shadow-sm transition-all">
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Public Shop
+                        <a href="iFix.html" target="_blank" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs flex items-center gap-2 shadow-sm transition-all">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> iFix Online Shop
                         </a>
                     </div>
+                </div>
+
+                <!-- Storefront Hero & Promotional Banners CMS -->
+                <div class="bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-3 shadow-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-2.5">
+                        <div>
+                            <h3 class="text-sm font-black text-slate-900 dark:text-white flex items-center gap-2">
+                                <i class="fa-solid fa-images text-rose-600"></i>
+                                <span>Hero &amp; Promotional Banners</span>
+                                <span id="adminBannersCountBadge" class="bg-rose-100 text-rose-800 text-[11px] px-2 py-0.5 rounded-full font-mono-code font-bold">0 Banners</span>
+                            </h3>
+                            <p class="text-[11px] text-slate-500">Manage editorial hero slides and mid-page promotional banners displayed on iFix.html.</p>
+                        </div>
+                        <button onclick="openAdminBannerModal()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-plus"></i> Add Banner
+                        </button>
+                    </div>
+                    <div id="nexoraBannersGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+                </div>
+
+                <!-- Storefront Categories CMS -->
+                <div class="bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-3 shadow-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-2.5">
+                        <div>
+                            <h3 class="text-sm font-black text-slate-900 dark:text-white flex items-center gap-2">
+                                <i class="fa-solid fa-layer-group text-blue-600"></i>
+                                <span>Store Categories &amp; Navigation</span>
+                                <span id="adminCatsCountBadge" class="bg-blue-100 text-blue-800 text-[11px] px-2 py-0.5 rounded-full font-mono-code font-bold">0 Categories</span>
+                            </h3>
+                            <p class="text-[11px] text-slate-500">Add, rename, upload category cover image, reorder or toggle categories shown in iFix Online Shop.</p>
+                        </div>
+                        <button onclick="openAdminCategoryModal()" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-plus"></i> Add Category
+                        </button>
+                    </div>
+                    <div id="nexoraCategoriesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="nexoraProductsGrid">
@@ -1417,20 +1454,16 @@
                     <div>
                         <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Category *</label>
                         <select id="prodCategory" onchange="syncProdCategoryLabelDefault()" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:border-emerald-500 outline-none">
-                            <option value="displays">displays (Displays &amp; Glass)</option>
-                            <option value="batteries">batteries (Batteries)</option>
-                            <option value="tools">tools (Lab Tools)</option>
-                            <option value="chips">chips (IC &amp; Micro-Soldering)</option>
-                            <option value="frp">frp (FRP &amp; Dongles)</option>
+                            <!-- Populated dynamically from /api/admin/categories -->
                         </select>
                     </div>
                     <div>
                         <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Badge / Label *</label>
-                        <input type="text" id="prodCatLabel" required placeholder="e.g. Original Display" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:border-emerald-500 outline-none">
+                        <input type="text" id="prodCatLabel" required placeholder="e.g. Charging & Power" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:border-emerald-500 outline-none">
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     <div>
                         <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Sale Price (৳) *</label>
                         <input type="number" id="prodPrice" min="1" required placeholder="1250" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-mono-code text-slate-900 dark:text-white focus:border-emerald-500 outline-none">
@@ -1440,22 +1473,42 @@
                         <input type="number" id="prodOldPrice" min="0" placeholder="1600" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-mono-code text-slate-900 dark:text-white focus:border-emerald-500 outline-none">
                     </div>
                     <div>
+                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Stock Count</label>
+                        <input type="number" id="prodStockCount" min="0" value="25" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-mono-code text-slate-900 dark:text-white focus:border-emerald-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Sort Order</label>
+                        <input type="number" id="prodSortOrder" min="1" value="99" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-mono-code text-slate-900 dark:text-white focus:border-emerald-500 outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                    <div class="sm:col-span-2">
+                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Available Colors (comma separated)</label>
+                        <input type="text" id="prodColors" placeholder="Black, White, Royal Blue" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:border-emerald-500 outline-none">
+                    </div>
+                    <div>
                         <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Rating (1-5)</label>
                         <input type="number" id="prodRating" min="1" max="5" step="0.1" value="4.9" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-mono-code text-slate-900 dark:text-white focus:border-emerald-500 outline-none">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Reviews</label>
-                        <input type="number" id="prodReviews" min="0" value="25" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-mono-code text-slate-900 dark:text-white focus:border-emerald-500 outline-none">
-                    </div>
-                    <div class="col-span-2 sm:col-span-1">
                         <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Call Order #</label>
                         <input type="text" id="prodCallPhone" value="01868-461577" placeholder="01868-461577" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-mono-code text-slate-900 dark:text-white focus:border-emerald-500 outline-none">
                     </div>
+                    <input type="hidden" id="prodReviews" value="25">
                 </div>
 
                 <div>
-                    <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Main Product Image URL</label>
-                    <input type="text" id="prodImage" placeholder="https://images.unsplash.com/..." class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-xs font-mono-code text-slate-900 dark:text-white focus:border-emerald-500 outline-none">
+                    <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Product Image URL or Upload Photo</label>
+                    <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+                        <img id="prodImagePreview" src="/public/assets/products/charger_adapter.jpg" alt="Preview" class="w-12 h-12 rounded-xl object-contain bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shrink-0 p-1">
+                        <input type="text" id="prodImage" oninput="updateAdminProductImagePreview()" placeholder="/public/assets/products/charger_adapter.jpg or https://..." class="flex-1 min-w-0 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-xs font-mono-code text-slate-900 dark:text-white focus:border-emerald-500 outline-none">
+                        <label class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer inline-flex items-center gap-1.5 shrink-0 transition-colors">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span id="adminProdUploadLabel">Upload</span>
+                            <input type="file" id="prodImageFile" accept="image/*" class="hidden" onchange="handleAdminProductImageUpload(event)">
+                        </label>
+                    </div>
                 </div>
 
                 <div>
@@ -1509,12 +1562,187 @@
         </div>
     </div>
 
+    <!-- Admin Category Modal -->
+    <div id="adminCategoryModal" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white dark:bg-[#111827] w-full max-w-lg p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3">
+                <div>
+                    <h3 id="adminCatModalTitle" class="font-extrabold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-blue-600"></i>
+                        <span>Add Store Category</span>
+                    </h3>
+                    <p class="text-xs text-slate-500">Create or customize product categories displayed across iFix Online Shop.</p>
+                </div>
+                <button onclick="closeAdminCategoryModal()" class="text-slate-400 hover:text-slate-900 dark:hover:text-white p-1 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div id="adminCatFormError" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold"></div>
+
+            <form id="adminCategoryForm" onsubmit="saveAdminCategory(event)" class="space-y-3 text-xs">
+                <input type="hidden" id="catEditKey" value="">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Category Slug (ID) *</label>
+                        <input type="text" id="catSlug" required placeholder="e.g. cables_pro" pattern="[a-z0-9_-]+" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-mono-code text-slate-900 dark:text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Badge Code</label>
+                        <input type="text" id="catShelfNumber" placeholder="CAT 10" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-mono-code text-slate-900 dark:text-white outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">English Name *</label>
+                        <input type="text" id="catName" required placeholder="e.g. Charging & Power" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Bangla Name</label>
+                        <input type="text" id="catNameBn" placeholder="e.g. চার্জিং ও পাওয়ার" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Subtitle</label>
+                    <input type="text" id="catSubtitle" placeholder="Adapters, Cables & Power Banks" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white outline-none">
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Sort Order</label>
+                        <input type="number" id="catSortOrder" min="1" value="1" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-mono-code text-slate-900 dark:text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Icon Class</label>
+                        <input type="text" id="catIcon" value="fa-box-open" placeholder="fa-bolt" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-mono-code text-slate-900 dark:text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Header Color</label>
+                        <input type="color" id="catAccentColor" value="#1d4ed8" class="w-full h-9 rounded-xl border border-slate-200 cursor-pointer bg-white p-0.5">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Category Cover Image (Upload or URL)</label>
+                    <div class="flex items-center gap-2">
+                        <input type="text" id="catBannerImage" placeholder="/public/assets/products/..." class="flex-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-mono-code text-slate-900 dark:text-white outline-none">
+                        <label class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold cursor-pointer inline-flex items-center gap-1 shrink-0">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span id="catBannerUploadLbl">Upload</span>
+                            <input type="file" id="catBannerFile" accept="image/*" class="hidden" onchange="handleAdminCategoryBannerUpload(event)">
+                        </label>
+                    </div>
+                </div>
+                <label class="flex items-center gap-2 p-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 cursor-pointer">
+                    <input type="checkbox" id="catActive" checked class="w-4 h-4 accent-blue-600">
+                    <span class="font-bold text-blue-900 dark:text-blue-200">Active (Show Category in iFix Online Shop)</span>
+                </label>
+                <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                    <button type="button" onclick="closeAdminCategoryModal()" class="px-4 py-2 text-xs font-bold text-slate-500 cursor-pointer">Cancel</button>
+                    <button type="submit" id="saveAdminCatBtn" class="bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-md cursor-pointer">
+                        <i class="fa-solid fa-check"></i> Save Category
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Banner Modal (Hero & Promotional Banners) -->
+    <div id="adminBannerModal" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white dark:bg-[#111827] w-full max-w-lg p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3">
+                <div>
+                    <h3 id="adminBannerModalTitle" class="font-extrabold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-images text-rose-600"></i>
+                        <span>Add Storefront Banner</span>
+                    </h3>
+                    <p class="text-xs text-slate-500">Customize hero showcase and promotional campaign banners for iFix.html.</p>
+                </div>
+                <button onclick="closeAdminBannerModal()" class="text-slate-400 hover:text-slate-900 dark:hover:text-white p-1 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div id="adminBannerFormError" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold"></div>
+
+            <form id="adminBannerForm" onsubmit="saveAdminBanner(event)" class="space-y-3 text-xs">
+                <input type="hidden" id="bannerEditId" value="">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Placement *</label>
+                        <select id="bannerPlacement" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white outline-none">
+                            <option value="hero">Hero Banner (Top Editorial)</option>
+                            <option value="promo">Promo Banner (Mid-Store Offer)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Sort Order</label>
+                        <input type="number" id="bannerSortOrder" min="1" max="1000" value="1" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-mono-code text-slate-900 dark:text-white outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Badge Eyebrow Text</label>
+                    <input type="text" id="bannerBadgeText" maxlength="60" placeholder="e.g. OFFICIAL HARDWARE & ACCESSORIES" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white outline-none">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Headline Title *</label>
+                    <input type="text" id="bannerTitle" required maxlength="140" placeholder="e.g. Next-Gen Mobile Accessories & Smart Gear" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white outline-none">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Subtitle / Description</label>
+                    <textarea id="bannerSubtitle" rows="2" maxlength="320" placeholder="Short promotional tagline..." class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white outline-none"></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Primary CTA Label</label>
+                        <input type="text" id="bannerCtaText" maxlength="40" value="Shop Now" placeholder="Shop Now" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Primary CTA Link</label>
+                        <input type="text" id="bannerCtaLink" maxlength="160" value="#catalogSection" placeholder="#catalogSection" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-mono-code text-slate-900 dark:text-white outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Secondary CTA Label</label>
+                        <input type="text" id="bannerSecondaryCtaText" maxlength="40" placeholder="View Offers" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Secondary CTA Link</label>
+                        <input type="text" id="bannerSecondaryCtaLink" maxlength="160" placeholder="#offersFilter" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-mono-code text-slate-900 dark:text-white outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Banner Image (Upload or URL)</label>
+                    <div class="flex items-center gap-2">
+                        <input type="text" id="bannerImage" placeholder="/public/assets/products/hero_editorial.jpg" class="flex-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-mono-code text-slate-900 dark:text-white outline-none">
+                        <label class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold cursor-pointer inline-flex items-center gap-1 shrink-0">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span id="bannerImageUploadLbl">Upload</span>
+                            <input type="file" id="bannerImageFile" accept="image/*" class="hidden" onchange="handleAdminBannerImageUpload(event)">
+                        </label>
+                    </div>
+                </div>
+                <label class="flex items-center gap-2 p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 cursor-pointer">
+                    <input type="checkbox" id="bannerActive" checked class="w-4 h-4 accent-rose-600">
+                    <span class="font-bold text-rose-900 dark:text-rose-200">Active (Show Banner on iFix Online Shop)</span>
+                </label>
+                <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                    <button type="button" onclick="closeAdminBannerModal()" class="px-4 py-2 text-xs font-bold text-slate-500 cursor-pointer">Cancel</button>
+                    <button type="submit" id="saveAdminBannerBtn" class="bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-md cursor-pointer">
+                        <i class="fa-solid fa-check"></i> Save Banner
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- Script to wire real data and authentication -->
     <script>
         const nexoraTabs = ['dashboard', 'analytics', 'orders', 'customers', 'products', 'courses', 'messages', 'finance', 'reports', 'sim-management', 'settings'];
         let cachedUsers = [];
         let cachedContacts = [];
         let cachedOrders = [];
+        let cachedCategories = [];
+        let cachedBanners = [];
         let cachedProducts = [];
         let cachedBookings = [];
         let cachedAuditLogs = [];
@@ -1552,7 +1780,7 @@
             if (activeTab === 'analytics') loadAdminStats();
             if (activeTab === 'orders') { loadAdminOrders(); loadAdminBookings(); }
             if (activeTab === 'customers') loadAdminUsers();
-            if (activeTab === 'products') loadAdminProducts();
+            if (activeTab === 'products') { loadAdminBanners(); loadAdminCategories().then(() => loadAdminProducts()); }
             if (activeTab === 'courses') loadAdminCourses();
             if (activeTab === 'messages') loadAdminContacts();
             if (activeTab === 'reports') loadAdminAuditLogs();
@@ -2521,12 +2749,511 @@
 
         // Products Catalog (Live Backend CRUD)
         const PRODUCT_CAT_DEFAULTS = {
+            charging: 'Charging & Power',
+            audio: 'Audio & Headphones',
+            protection: 'Protection & Cases',
+            stands: 'Stands & Holders',
+            storage: 'Storage & Memory',
+            gaming: 'Gaming Accessories',
+            converters: 'Converters & Adapters',
+            smartgadgets: 'Smart Gadgets',
+            misc: 'Essentials & Misc',
             displays: 'Original Display',
             batteries: 'Battery',
             tools: 'Lab Equipment',
             chips: 'Micro-Soldering IC',
             frp: 'FRP & Dongles'
         };
+
+        const ADMIN_LEGACY_SEED_CATEGORIES = new Set(['displays', 'batteries', 'tools', 'chips', 'frp']);
+        const ADMIN_LEGACY_CUTOFF_ISO = '2026-12-04T07:50:00.000Z';
+
+        function isLegacyUncustomizedAdminProduct(p) {
+            if (!p) return false;
+            const cat = String(p.category || '').trim().toLowerCase();
+            const id = Number(p.id);
+            const updated = String(p.updatedAt || '');
+            return id > 0 && id <= 12 && ADMIN_LEGACY_SEED_CATEGORIES.has(cat) && (!updated || updated < ADMIN_LEGACY_CUTOFF_ISO);
+        }
+
+        function updateAdminProductImagePreview() {
+            const val = (document.getElementById('prodImage')?.value || '').trim();
+            const prev = document.getElementById('prodImagePreview');
+            if (prev) {
+                prev.src = val || '/public/assets/products/charger_adapter.jpg';
+                prev.onerror = function() { this.src = '/public/assets/products/charger_adapter.jpg'; };
+            }
+        }
+
+        async function handleAdminProductImageUpload(event) {
+            const file = event && event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+            const errBox = document.getElementById('adminProductFormError');
+            const lbl = document.getElementById('adminProdUploadLabel');
+            if (errBox) errBox.classList.add('hidden');
+            if (lbl) lbl.textContent = 'Uploading...';
+
+            try {
+                const fd = new FormData();
+                fd.append('image', file);
+                const res = await adminFetch('/api/admin/products/upload', {
+                    method: 'POST',
+                    body: fd
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.success || !data.url) {
+                    throw new Error(data.error || 'Image upload failed.');
+                }
+                const imgInput = document.getElementById('prodImage');
+                if (imgInput) imgInput.value = data.url;
+                updateAdminProductImagePreview();
+            } catch (err) {
+                if (errBox) {
+                    errBox.innerText = err.message || 'Image upload failed.';
+                    errBox.classList.remove('hidden');
+                }
+            } finally {
+                if (lbl) lbl.textContent = 'Upload';
+                if (event && event.target) event.target.value = '';
+            }
+        }
+
+        async function loadAdminBanners() {
+            const grid = document.getElementById('nexoraBannersGrid');
+            try {
+                const res = await adminFetch('/api/admin/banners');
+                const data = await res.json().catch(() => ({}));
+                let list = Array.isArray(data.banners) ? data.banners : [];
+
+                const fsKit = await getAdminFirestoreKit();
+                if (fsKit) {
+                    try {
+                        const snap = await fsKit.getDocs(fsKit.collection(fsKit.db, 'banners'));
+                        if (!snap.empty) {
+                            const byId = new Map();
+                            list.forEach(b => {
+                                const bid = Number(b.id);
+                                if (Number.isFinite(bid) && bid > 0) byId.set(bid, b);
+                            });
+                            snap.forEach(d => {
+                                const bd = d.data();
+                                const bid = Number(bd && bd.id) || parseInt(d.id, 10);
+                                if (bd && bd.title && Number.isFinite(bid) && bid > 0) {
+                                    const ex = byId.get(bid);
+                                    if (!ex || (bd.updatedAt && (!ex.updatedAt || bd.updatedAt >= ex.updatedAt))) {
+                                        byId.set(bid, { ...bd, id: bid });
+                                    }
+                                }
+                            });
+                            list = Array.from(byId.values());
+                        }
+                    } catch (fsErr) {}
+                }
+
+                cachedBanners = list.sort((a, b) => (Number(a.sortOrder ?? 999) - Number(b.sortOrder ?? 999)) || (Number(a.id) - Number(b.id)));
+                const badge = document.getElementById('adminBannersCountBadge');
+                if (badge) badge.innerText = `${cachedBanners.length} Banners`;
+                renderAdminBannersGrid();
+            } catch (err) {
+                if (grid) grid.innerHTML = '<div class="col-span-full text-xs text-rose-600">Failed to load storefront banners.</div>';
+            }
+        }
+
+        function renderAdminBannersGrid() {
+            const grid = document.getElementById('nexoraBannersGrid');
+            if (!grid) return;
+            if (!cachedBanners.length) {
+                grid.innerHTML = '<p class="text-xs text-slate-400 col-span-full py-4 text-center">No banners configured. Click "+ Add Banner" to create one.</p>';
+                return;
+            }
+            grid.innerHTML = cachedBanners.map(b => {
+                const isPromo = b.placement === 'promo';
+                const placementBadge = isPromo
+                    ? '<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-bold text-[10px] uppercase">Promo</span>'
+                    : '<span class="px-2 py-0.5 rounded bg-blue-100 text-blue-700 font-bold text-[10px] uppercase">Hero</span>';
+                const statusBadge = b.active !== false
+                    ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold text-[10px]">Active</span>'
+                    : '<span class="px-2 py-0.5 rounded bg-slate-200 text-slate-600 font-bold text-[10px]">Hidden</span>';
+                return `
+                    <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <img src="${escapeHtml(b.image || '/public/assets/products/hero_editorial.jpg')}" alt="${escapeHtml(b.title)}" class="w-20 h-14 object-cover rounded-lg border border-slate-200 bg-white shrink-0">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5 mb-0.5">
+                                    ${placementBadge}
+                                    ${statusBadge}
+                                    <span class="text-[10px] font-mono-code text-slate-500">#${Number(b.sortOrder || 1)}</span>
+                                </div>
+                                <p class="text-xs font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(b.title || '')}</p>
+                                <p class="text-[10px] text-slate-500 truncate">${escapeHtml(b.badgeText || b.subtitle || '')}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" onclick="openAdminBannerModal(${Number(b.id)})" class="w-7 h-7 rounded-lg bg-white border border-blue-200 text-blue-700 hover:bg-blue-50 flex items-center justify-center text-[11px] cursor-pointer" title="Edit Banner">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+                            <button type="button" onclick="deleteAdminBanner(${Number(b.id)})" class="w-7 h-7 rounded-lg bg-white border border-rose-200 text-rose-700 hover:bg-rose-50 flex items-center justify-center text-[11px] cursor-pointer" title="Delete Banner">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openAdminBannerModal(bannerId = null) {
+            const modal = document.getElementById('adminBannerModal');
+            const errBox = document.getElementById('adminBannerFormError');
+            const titleEl = document.getElementById('adminBannerModalTitle');
+            if (errBox) { errBox.classList.add('hidden'); errBox.innerText = ''; }
+
+            if (bannerId) {
+                const b = cachedBanners.find(x => Number(x.id) === Number(bannerId));
+                if (!b) return;
+                document.getElementById('bannerEditId').value = String(b.id);
+                document.getElementById('bannerPlacement').value = b.placement === 'promo' ? 'promo' : 'hero';
+                document.getElementById('bannerSortOrder').value = Number(b.sortOrder ?? 1);
+                document.getElementById('bannerBadgeText').value = b.badgeText || '';
+                document.getElementById('bannerTitle').value = b.title || '';
+                document.getElementById('bannerSubtitle').value = b.subtitle || '';
+                document.getElementById('bannerCtaText').value = b.ctaText || 'Shop Now';
+                document.getElementById('bannerCtaLink').value = b.ctaLink || '#catalogSection';
+                document.getElementById('bannerSecondaryCtaText').value = b.secondaryCtaText || '';
+                document.getElementById('bannerSecondaryCtaLink').value = b.secondaryCtaLink || '';
+                document.getElementById('bannerImage').value = b.image || '';
+                document.getElementById('bannerActive').checked = b.active !== false;
+                if (titleEl) titleEl.innerHTML = '<i class="fa-solid fa-pen-to-square text-rose-600"></i><span>Edit Storefront Banner</span>';
+            } else {
+                document.getElementById('adminBannerForm').reset();
+                document.getElementById('bannerEditId').value = '';
+                document.getElementById('bannerPlacement').value = 'hero';
+                document.getElementById('bannerSortOrder').value = String(cachedBanners.length + 1);
+                document.getElementById('bannerCtaText').value = 'Shop Now';
+                document.getElementById('bannerCtaLink').value = '#catalogSection';
+                document.getElementById('bannerActive').checked = true;
+                if (titleEl) titleEl.innerHTML = '<i class="fa-solid fa-images text-rose-600"></i><span>Add Storefront Banner</span>';
+            }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAdminBannerModal() {
+            const modal = document.getElementById('adminBannerModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function handleAdminBannerImageUpload(event) {
+            const file = event && event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+            const lbl = document.getElementById('bannerImageUploadLbl');
+            if (lbl) lbl.textContent = 'Uploading...';
+            try {
+                const fd = new FormData();
+                fd.append('image', file);
+                const res = await adminFetch('/api/admin/products/upload', { method: 'POST', body: fd });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && data.success && data.url) {
+                    document.getElementById('bannerImage').value = data.url;
+                }
+            } finally {
+                if (lbl) lbl.textContent = 'Upload';
+                if (event && event.target) event.target.value = '';
+            }
+        }
+
+        async function saveAdminBanner(e) {
+            e.preventDefault();
+            const editId = document.getElementById('bannerEditId').value.trim();
+            const errBox = document.getElementById('adminBannerFormError');
+            const btn = document.getElementById('saveAdminBannerBtn');
+            if (errBox) errBox.classList.add('hidden');
+
+            const payload = {
+                placement: document.getElementById('bannerPlacement').value,
+                sortOrder: parseInt(document.getElementById('bannerSortOrder').value || '1', 10),
+                badgeText: document.getElementById('bannerBadgeText').value.trim(),
+                title: document.getElementById('bannerTitle').value.trim(),
+                subtitle: document.getElementById('bannerSubtitle').value.trim(),
+                ctaText: document.getElementById('bannerCtaText').value.trim(),
+                ctaLink: document.getElementById('bannerCtaLink').value.trim(),
+                secondaryCtaText: document.getElementById('bannerSecondaryCtaText').value.trim(),
+                secondaryCtaLink: document.getElementById('bannerSecondaryCtaLink').value.trim(),
+                image: document.getElementById('bannerImage').value.trim(),
+                active: document.getElementById('bannerActive').checked
+            };
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Saving...';
+            try {
+                const url = editId ? `/api/admin/banners/${encodeURIComponent(editId)}` : '/api/admin/banners';
+                const method = editId ? 'PATCH' : 'POST';
+                const res = await adminFetch(url, {
+                    method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && data.success && data.banner) {
+                    const fsKit = await getAdminFirestoreKit();
+                    if (fsKit) {
+                        await fsKit.setDoc(fsKit.doc(fsKit.db, 'banners', String(data.banner.id)), data.banner).catch(() => {});
+                    }
+                    closeAdminBannerModal();
+                    await loadAdminBanners();
+                    loadAdminAuditLogs();
+                } else if (errBox) {
+                    errBox.innerText = data.error || 'Could not save banner.';
+                    errBox.classList.remove('hidden');
+                }
+            } catch (err) {
+                if (errBox) {
+                    errBox.innerText = 'Network error saving banner.';
+                    errBox.classList.remove('hidden');
+                }
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Save Banner';
+            }
+        }
+
+        async function deleteAdminBanner(bannerId) {
+            if (!confirm(`Delete banner #${bannerId} from iFix Online Shop?`)) return;
+            const res = await adminFetch(`/api/admin/banners/${encodeURIComponent(bannerId)}`, { method: 'DELETE' });
+            if (res.ok) {
+                const fsKit = await getAdminFirestoreKit();
+                if (fsKit) {
+                    await fsKit.deleteDoc(fsKit.doc(fsKit.db, 'banners', String(bannerId))).catch(() => {});
+                }
+                await loadAdminBanners();
+            }
+        }
+
+        async function loadAdminCategories() {
+            const grid = document.getElementById('nexoraCategoriesGrid');
+            try {
+                const res = await adminFetch('/api/admin/categories');
+                const data = await res.json().catch(() => ({}));
+                let list = Array.isArray(data.categories) ? data.categories : [];
+
+                const fsKit = await getAdminFirestoreKit();
+                if (fsKit) {
+                    try {
+                        const snap = await fsKit.getDocs(fsKit.collection(fsKit.db, 'categories'));
+                        if (!snap.empty) {
+                            const bySlug = new Map();
+                            list.forEach(c => bySlug.set(String(c.slug).toLowerCase(), c));
+                            snap.forEach(d => {
+                                const cd = d.data();
+                                if (cd && cd.slug && cd.name) {
+                                    const sl = String(cd.slug).toLowerCase();
+                                    const ex = bySlug.get(sl);
+                                    if (!ex || (cd.updatedAt && (!ex.updatedAt || cd.updatedAt >= ex.updatedAt))) {
+                                        bySlug.set(sl, { ...cd, slug: sl });
+                                    }
+                                }
+                            });
+                            list = Array.from(bySlug.values());
+                        }
+                    } catch (fsErr) {}
+                }
+
+                cachedCategories = list.sort((a, b) => (Number(a.sortOrder ?? a.id) - Number(b.sortOrder ?? b.id)) || (Number(a.id) - Number(b.id)));
+                const badge = document.getElementById('adminCatsCountBadge');
+                if (badge) badge.innerText = `${cachedCategories.length} Categories`;
+
+                populateAdminCategorySelects();
+                renderAdminCategoriesGrid();
+            } catch (err) {
+                if (grid) grid.innerHTML = '<div class="col-span-full text-xs text-rose-600">Failed to load store categories.</div>';
+            }
+        }
+
+        function populateAdminCategorySelects() {
+            const filterSel = document.getElementById('adminProductCatFilter');
+            const modalSel = document.getElementById('prodCategory');
+            const optsHtml = cachedCategories.map((c, idx) =>
+                `<option value="${escapeHtml(c.slug)}">${idx + 1}. ${escapeHtml(c.name)} ${c.nameBn ? '(' + escapeHtml(c.nameBn) + ')' : ''}</option>`
+            ).join('');
+
+            if (filterSel) {
+                const cur = filterSel.value || 'all';
+                filterSel.innerHTML = `<option value="all">All Categories</option>` + optsHtml;
+                if (filterSel.querySelector(`option[value="${cur}"]`)) filterSel.value = cur;
+            }
+            if (modalSel) {
+                const curM = modalSel.value;
+                modalSel.innerHTML = optsHtml;
+                if (curM && modalSel.querySelector(`option[value="${curM}"]`)) modalSel.value = curM;
+            }
+        }
+
+        function renderAdminCategoriesGrid() {
+            const grid = document.getElementById('nexoraCategoriesGrid');
+            if (!grid) return;
+            if (!cachedCategories.length) {
+                grid.innerHTML = '<p class="text-xs text-slate-400 col-span-full py-4 text-center">No categories configured.</p>';
+                return;
+            }
+            grid.innerHTML = cachedCategories.map(c => {
+                const count = cachedProducts.filter(p => p.category === c.slug).length;
+                return `
+                    <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 flex items-center justify-between gap-2.5">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-8 h-8 rounded-lg text-white flex items-center justify-center shrink-0 text-xs" style="background:${escapeHtml(c.accentColor || '#1d4ed8')}">
+                                <i class="fa-solid ${escapeHtml(c.icon || 'fa-layer-group')}"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-[10px] font-mono-code font-bold text-blue-700">${escapeHtml(c.shelfNumber || 'CAT')}</span>
+                                    <span class="text-[10px] font-mono-code text-slate-500">(${count})</span>
+                                </div>
+                                <p class="text-xs font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(c.name)}</p>
+                                <p class="text-[10px] text-slate-500 truncate">${escapeHtml(c.nameBn || c.subtitle || '')}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" onclick="openAdminCategoryModal('${escapeHtml(c.slug)}')" class="w-7 h-7 rounded-lg bg-white border border-blue-200 text-blue-700 hover:bg-blue-50 flex items-center justify-center text-[11px] cursor-pointer" title="Edit Category">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+                            <button type="button" onclick="deleteAdminCategory('${escapeHtml(c.slug)}')" class="w-7 h-7 rounded-lg bg-white border border-rose-200 text-rose-700 hover:bg-rose-50 flex items-center justify-center text-[11px] cursor-pointer" title="Delete Category">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openAdminCategoryModal(slug = null) {
+            const modal = document.getElementById('adminCategoryModal');
+            const errBox = document.getElementById('adminCatFormError');
+            const titleEl = document.getElementById('adminCatModalTitle');
+            if (errBox) { errBox.classList.add('hidden'); errBox.innerText = ''; }
+
+            const slugInp = document.getElementById('catSlug');
+            if (slug) {
+                const cat = cachedCategories.find(c => c.slug === slug);
+                if (!cat) return;
+                document.getElementById('catEditKey').value = cat.slug;
+                slugInp.value = cat.slug;
+                slugInp.readOnly = true;
+                document.getElementById('catShelfNumber').value = cat.shelfNumber || '';
+                document.getElementById('catName').value = cat.name || '';
+                document.getElementById('catNameBn').value = cat.nameBn || '';
+                document.getElementById('catSubtitle').value = cat.subtitle || '';
+                document.getElementById('catSortOrder').value = Number(cat.sortOrder ?? cat.id ?? 1);
+                document.getElementById('catIcon').value = cat.icon || 'fa-layer-group';
+                document.getElementById('catAccentColor').value = cat.accentColor || '#1d4ed8';
+                document.getElementById('catBannerImage').value = cat.bannerImage || '';
+                document.getElementById('catActive').checked = cat.active !== false;
+                if (titleEl) titleEl.innerHTML = '<i class="fa-solid fa-pen-to-square text-blue-600"></i><span>Edit Store Category</span>';
+            } else {
+                document.getElementById('adminCategoryForm').reset();
+                document.getElementById('catEditKey').value = '';
+                slugInp.readOnly = false;
+                document.getElementById('catShelfNumber').value = `CAT ${String(cachedCategories.length + 1).padStart(2, '0')}`;
+                document.getElementById('catSortOrder').value = String(cachedCategories.length + 1);
+                document.getElementById('catIcon').value = 'fa-box-open';
+                document.getElementById('catAccentColor').value = '#1d4ed8';
+                document.getElementById('catActive').checked = true;
+                if (titleEl) titleEl.innerHTML = '<i class="fa-solid fa-layer-group text-blue-600"></i><span>Add Store Category</span>';
+            }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAdminCategoryModal() {
+            const modal = document.getElementById('adminCategoryModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function handleAdminCategoryBannerUpload(event) {
+            const file = event && event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+            const lbl = document.getElementById('catBannerUploadLbl');
+            if (lbl) lbl.textContent = 'Uploading...';
+            try {
+                const fd = new FormData();
+                fd.append('image', file);
+                const res = await adminFetch('/api/admin/products/upload', { method: 'POST', body: fd });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && data.success && data.url) {
+                    document.getElementById('catBannerImage').value = data.url;
+                }
+            } finally {
+                if (lbl) lbl.textContent = 'Upload';
+                if (event && event.target) event.target.value = '';
+            }
+        }
+
+        async function saveAdminCategory(e) {
+            e.preventDefault();
+            const editKey = document.getElementById('catEditKey').value.trim();
+            const errBox = document.getElementById('adminCatFormError');
+            const btn = document.getElementById('saveAdminCatBtn');
+            if (errBox) errBox.classList.add('hidden');
+
+            const payload = {
+                slug: document.getElementById('catSlug').value.trim().toLowerCase(),
+                shelfNumber: document.getElementById('catShelfNumber').value.trim(),
+                name: document.getElementById('catName').value.trim(),
+                nameBn: document.getElementById('catNameBn').value.trim(),
+                subtitle: document.getElementById('catSubtitle').value.trim(),
+                sortOrder: parseInt(document.getElementById('catSortOrder').value || '1', 10),
+                icon: document.getElementById('catIcon').value.trim() || 'fa-layer-group',
+                accentColor: document.getElementById('catAccentColor').value || '#1d4ed8',
+                bannerImage: document.getElementById('catBannerImage').value.trim(),
+                active: document.getElementById('catActive').checked
+            };
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Saving...';
+            try {
+                const url = editKey ? `/api/admin/categories/${encodeURIComponent(editKey)}` : '/api/admin/categories';
+                const method = editKey ? 'PATCH' : 'POST';
+                const res = await adminFetch(url, {
+                    method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && data.success && data.category) {
+                    const fsKit = await getAdminFirestoreKit();
+                    if (fsKit) {
+                        await fsKit.setDoc(fsKit.doc(fsKit.db, 'categories', String(data.category.slug)), data.category).catch(() => {});
+                    }
+                    closeAdminCategoryModal();
+                    await loadAdminCategories();
+                    loadAdminAuditLogs();
+                } else if (errBox) {
+                    errBox.innerText = data.error || 'Could not save category.';
+                    errBox.classList.remove('hidden');
+                }
+            } catch (err) {
+                if (errBox) {
+                    errBox.innerText = 'Network error saving category.';
+                    errBox.classList.remove('hidden');
+                }
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Save Category';
+            }
+        }
+
+        async function deleteAdminCategory(slug) {
+            if (!confirm(`Delete category "${slug}" from iFix Online Shop?`)) return;
+            const res = await adminFetch(`/api/admin/categories/${encodeURIComponent(slug)}`, { method: 'DELETE' });
+            if (res.ok) {
+                const fsKit = await getAdminFirestoreKit();
+                if (fsKit) {
+                    await fsKit.deleteDoc(fsKit.doc(fsKit.db, 'categories', String(slug))).catch(() => {});
+                }
+                await loadAdminCategories();
+                loadAdminProducts();
+            }
+        }
 
         async function loadAdminProducts() {
             const grid = document.getElementById('nexoraProductsGrid');
@@ -2544,12 +3271,19 @@
                         const snap = await fsKit.getDocs(fsKit.collection(fsKit.db, 'products'));
                         if (!snap.empty) {
                             const byId = new Map();
+                            list.forEach(p => {
+                                const pid = Number(p.id);
+                                if (Number.isFinite(pid) && pid > 0) byId.set(pid, p);
+                            });
                             snap.forEach(d => {
                                 const pd = d.data();
-                                if (pd && pd.name) {
+                                if (pd && pd.name && !isLegacyUncustomizedAdminProduct(pd)) {
                                     const nid = Number(pd.id) || parseInt(d.id, 10);
                                     if (Number.isFinite(nid) && nid > 0) {
-                                        byId.set(nid, { ...pd, id: nid });
+                                        const existing = byId.get(nid);
+                                        if (!existing || (pd.updatedAt && (!existing.updatedAt || pd.updatedAt >= existing.updatedAt))) {
+                                            byId.set(nid, { ...pd, id: nid });
+                                        }
                                     }
                                 }
                             });
@@ -2565,6 +3299,7 @@
                 cachedProducts = list;
                 const countBadge = document.getElementById('adminProductsCountBadge');
                 if (countBadge) countBadge.innerText = `${cachedProducts.length} Items`;
+                renderAdminCategoriesGrid();
                 filterAdminProducts();
             } catch (err) {
                 grid.innerHTML = '<div class="col-span-full py-10 text-center text-xs text-rose-600">Failed to load products catalog.</div>';
@@ -2600,14 +3335,15 @@
                 const oldPriceNum = Math.max(priceNum, Number(firstVar ? firstVar.oldPrice : p.oldPrice) || Number(p.oldPrice) || priceNum);
                 const inStock = p.inStock !== false;
                 const varCount = Array.isArray(p.variants) ? p.variants.length : 0;
+                const stockVal = Number.isFinite(Number(p.stockCount)) ? Number(p.stockCount) : (inStock ? 25 : 0);
                 return `
                     <div class="bg-white dark:bg-[#111827] rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800/80 shadow-xs flex flex-col justify-between">
                         <div>
-                            <div class="h-36 w-full bg-slate-100 relative overflow-hidden">
-                                <img src="${escapeHtml(p.image || 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=600&q=75')}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover">
+                            <div class="h-36 w-full bg-slate-50 relative overflow-hidden">
+                                <img src="${escapeHtml(p.image || '/public/assets/products/charger_adapter.jpg')}" alt="${escapeHtml(p.name)}" class="w-full h-full object-contain p-2">
                                 <span class="absolute top-2.5 left-2.5 text-[10px] font-bold uppercase text-blue-700 bg-white/95 px-2.5 py-0.5 rounded-full border border-blue-200 shadow-xs">${escapeHtml(p.catLabel || p.category)}</span>
                                 <span class="absolute top-2.5 right-2.5 text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-xs ${inStock ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
-                                    ${inStock ? 'In Stock' : 'Out of Stock'}
+                                    ${inStock ? ('In Stock (' + stockVal + ')') : 'Out of Stock'}
                                 </span>
                             </div>
                             <div class="p-4 space-y-2">
@@ -2644,7 +3380,8 @@
             const cat = document.getElementById('prodCategory').value;
             const labelEl = document.getElementById('prodCatLabel');
             if (!document.getElementById('prodEditId').value && labelEl) {
-                labelEl.value = PRODUCT_CAT_DEFAULTS[cat] || 'Repair Parts';
+                const catObj = cachedCategories.find(c => c.slug === cat);
+                labelEl.value = (catObj && catObj.name) || PRODUCT_CAT_DEFAULTS[cat] || 'Charging & Power';
             }
         }
 
@@ -2654,7 +3391,7 @@
             const row = document.createElement('div');
             row.className = 'admin-variant-row grid grid-cols-12 gap-2 items-center';
             row.innerHTML = `
-                <input type="text" placeholder="অপশন নাম (e.g. ১ কেজি)" value="${escapeHtml(label)}" class="col-span-5 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs outline-none adm-var-label">
+                <input type="text" placeholder="অপশন নাম (e.g. 65W GaN)" value="${escapeHtml(label)}" class="col-span-5 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs outline-none adm-var-label">
                 <input type="number" min="1" placeholder="Price" value="${escapeHtml(String(price || ''))}" class="col-span-3 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-mono-code outline-none adm-var-price">
                 <input type="number" min="0" placeholder="Old Price" value="${escapeHtml(String(oldPrice || ''))}" class="col-span-3 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-mono-code outline-none adm-var-old">
                 <button type="button" onclick="this.parentElement.remove()" class="col-span-1 h-8 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 flex items-center justify-center cursor-pointer" title="Remove">
@@ -2668,7 +3405,12 @@
             if (!fsKit) return;
             try {
                 const snap = await fsKit.getDocs(fsKit.collection(fsKit.db, 'products'));
-                if (snap.empty && cachedProducts.length > 0) {
+                let hasV2 = false;
+                snap.forEach(d => {
+                    const dt = d.data();
+                    if (dt && !isLegacyUncustomizedAdminProduct(dt)) hasV2 = true;
+                });
+                if (!hasV2 && cachedProducts.length > 0) {
                     await Promise.all(cachedProducts.map(item =>
                         fsKit.setDoc(fsKit.doc(fsKit.db, 'products', String(item.id)), {
                             ...item,
@@ -2681,6 +3423,7 @@
         }
 
         function openAdminProductModal(productId = null) {
+            populateAdminCategorySelects();
             const modal = document.getElementById('adminProductModal');
             const titleEl = document.getElementById('adminProductModalTitle');
             const errBox = document.getElementById('adminProductFormError');
@@ -2696,10 +3439,18 @@
                 if (!prod) return;
                 document.getElementById('prodEditId').value = prod.id;
                 document.getElementById('prodName').value = prod.name || '';
-                document.getElementById('prodCategory').value = prod.category || 'displays';
-                document.getElementById('prodCatLabel').value = prod.catLabel || PRODUCT_CAT_DEFAULTS[prod.category] || 'Original Display';
+                const catEl = document.getElementById('prodCategory');
+                if (catEl.querySelector(`option[value="${prod.category}"]`)) {
+                    catEl.value = prod.category;
+                } else if (catEl.options.length > 0) {
+                    catEl.selectedIndex = 0;
+                }
+                document.getElementById('prodCatLabel').value = prod.catLabel || PRODUCT_CAT_DEFAULTS[prod.category] || 'Charging & Power';
                 document.getElementById('prodPrice').value = Number(prod.price) || '';
                 document.getElementById('prodOldPrice').value = Number(prod.oldPrice) || Number(prod.price) || '';
+                document.getElementById('prodStockCount').value = Number(prod.stockCount ?? 25);
+                document.getElementById('prodSortOrder').value = Number(prod.sortOrder ?? prod.id ?? 99);
+                document.getElementById('prodColors').value = (Array.isArray(prod.colors) ? prod.colors : []).join(', ');
                 document.getElementById('prodRating').value = Number(prod.rating || 4.9);
                 document.getElementById('prodReviews').value = Number(prod.reviews || 0);
                 document.getElementById('prodCallPhone').value = prod.callPhone || '01868-461577';
@@ -2718,16 +3469,21 @@
             } else {
                 document.getElementById('adminProductForm').reset();
                 document.getElementById('prodEditId').value = '';
-                document.getElementById('prodCategory').value = 'displays';
-                document.getElementById('prodCatLabel').value = PRODUCT_CAT_DEFAULTS.displays;
+                const catEl = document.getElementById('prodCategory');
+                if (catEl && catEl.options.length > 0) catEl.selectedIndex = 0;
+                syncProdCategoryLabelDefault();
+                document.getElementById('prodStockCount').value = '25';
+                document.getElementById('prodSortOrder').value = String(cachedProducts.length + 1);
                 document.getElementById('prodRating').value = '4.9';
                 document.getElementById('prodReviews').value = '25';
                 document.getElementById('prodCallPhone').value = '01868-461577';
+                document.getElementById('prodImage').value = '/public/assets/products/charger_adapter.jpg';
                 document.getElementById('prodBenefitsTitle').value = 'কেন এই পণ্যটি বেছে নেবেন?';
                 document.getElementById('prodInStock').checked = true;
                 if (titleEl) titleEl.innerHTML = '<i class="fa-solid fa-box-open text-emerald-600"></i><span>Add New Shop Product</span>';
             }
 
+            updateAdminProductImagePreview();
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
@@ -2770,6 +3526,9 @@
                 catLabel: document.getElementById('prodCatLabel').value.trim(),
                 price: Number(document.getElementById('prodPrice').value),
                 oldPrice: Number(document.getElementById('prodOldPrice').value || document.getElementById('prodPrice').value),
+                stockCount: parseInt(document.getElementById('prodStockCount')?.value || '25', 10),
+                sortOrder: parseInt(document.getElementById('prodSortOrder')?.value || '99', 10),
+                colors: (document.getElementById('prodColors')?.value || '').split(',').map(s => s.trim()).filter(Boolean),
                 rating: Number(document.getElementById('prodRating').value || 4.9),
                 reviews: parseInt(document.getElementById('prodReviews').value || '0', 10),
                 callPhone: (document.getElementById('prodCallPhone')?.value || '').trim() || '01868-461577',

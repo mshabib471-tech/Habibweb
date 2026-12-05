@@ -69,7 +69,7 @@
         "oldPrice": { "type": "number" },
         "rating": { "type": "number" },
         "reviews": { "type": "integer" },
-        "image": { "type": "string", "maxLength": 1000 },
+        "image": { "type": "string", "maxLength": 80000 },
         "gallery": { "type": "array" },
         "variants": { "type": "array" },
         "specs": { "type": "string", "maxLength": 500 },
@@ -78,12 +78,38 @@
         "features": { "type": "array" },
         "callPhone": { "type": "string", "maxLength": 30 },
         "inStock": { "type": "boolean" },
+        "stockCount": { "type": "integer" },
+        "colors": { "type": "array" },
+        "sortOrder": { "type": "integer" },
+        "nameEn": { "type": "string", "maxLength": 160 },
+        "nameBn": { "type": "string", "maxLength": 160 },
         "badge": { "type": "string", "maxLength": 40 },
         "createdAt": { "type": "string", "maxLength": 64 },
         "updatedAt": { "type": "string", "maxLength": 64 },
         "updatedBy": { "type": "string", "maxLength": 150 }
       },
       "required": ["id", "name", "category", "price", "inStock"]
+    },
+    "category": {
+      "title": "Category",
+      "description": "A public e-commerce category customizable by admins",
+      "type": "object",
+      "properties": {
+        "id": { "type": "integer" },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "shelfNumber": { "type": "string", "maxLength": 16 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "nameBn": { "type": "string", "maxLength": 100 },
+        "subtitle": { "type": "string", "maxLength": 200 },
+        "icon": { "type": "string", "maxLength": 60 },
+        "bannerImage": { "type": "string", "maxLength": 80000 },
+        "accentColor": { "type": "string", "maxLength": 24 },
+        "sortOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "maxLength": 64 },
+        "updatedBy": { "type": "string", "maxLength": 150 }
+      },
+      "required": ["slug", "name", "sortOrder", "active"]
     },
     "order": {
       "title": "Order",
@@ -123,6 +149,28 @@
       },
       "required": ["name", "contact", "message"]
     },
+    "banner": {
+      "title": "Banner",
+      "description": "A public hero or promotional campaign banner customizable by admins",
+      "type": "object",
+      "properties": {
+        "id": { "type": "integer" },
+        "placement": { "type": "string", "enum": ["hero", "promo"] },
+        "badgeText": { "type": "string", "maxLength": 60 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "subtitle": { "type": "string", "maxLength": 320 },
+        "ctaText": { "type": "string", "maxLength": 40 },
+        "ctaLink": { "type": "string", "maxLength": 160 },
+        "secondaryCtaText": { "type": "string", "maxLength": 40 },
+        "secondaryCtaLink": { "type": "string", "maxLength": 160 },
+        "image": { "type": "string", "maxLength": 80000 },
+        "sortOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "maxLength": 64 },
+        "updatedBy": { "type": "string", "maxLength": 150 }
+      },
+      "required": ["id", "placement", "title", "sortOrder", "active"]
+    },
     "user": {
       "title": "User",
       "description": "Application user",
@@ -140,6 +188,8 @@
     "/blogs/{blogId}": { "schema": "blog", "description": "Blogs" },
     "/courses/{courseId}": { "schema": "course", "description": "Courses offered" },
     "/offers/{offerId}": { "schema": "offer", "description": "Promotional offers" },
+    "/categories/{categoryId}": { "schema": "category", "description": "Public e-commerce categories customizable by admins" },
+    "/banners/{bannerId}": { "schema": "banner", "description": "Public hero and promotional banners customizable by admins" },
     "/products/{productId}": { "schema": "product", "description": "Public e-commerce products catalog" },
     "/orders/{orderId}": { "schema": "order", "description": "Customer Cash on Delivery orders" },
     "/contacts/{contactId}": { "schema": "contact", "description": "Customer inquiries and support messages" },

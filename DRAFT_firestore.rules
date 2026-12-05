@@ -38,31 +38,81 @@ service cloud.firestore {
       return resource.data;
     }
 
+    function isValidCategory(data) {
+      return data.keys().hasAll(['slug', 'name', 'sortOrder', 'active']) &&
+        data.keys().hasOnly([
+          'id', 'slug', 'shelfNumber', 'name', 'nameBn', 'subtitle',
+          'icon', 'bannerImage', 'accentColor', 'sortOrder', 'active',
+          'updatedAt', 'updatedBy'
+        ]) &&
+        (!('id' in data) || (data.id is int && data.id > 0)) &&
+        data.slug is string && data.slug.size() >= 2 && data.slug.size() <= 40 && data.slug.matches('^[a-z0-9_\\-]+$') &&
+        (!('shelfNumber' in data) || (data.shelfNumber is string && data.shelfNumber.size() <= 16)) &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 100 &&
+        (!('nameBn' in data) || (data.nameBn is string && data.nameBn.size() <= 100)) &&
+        (!('subtitle' in data) || (data.subtitle is string && data.subtitle.size() <= 200)) &&
+        (!('icon' in data) || (data.icon is string && data.icon.size() <= 60)) &&
+        (!('bannerImage' in data) || (data.bannerImage is string && data.bannerImage.size() <= 80000)) &&
+        (!('accentColor' in data) || (data.accentColor is string && data.accentColor.size() <= 24)) &&
+        data.sortOrder is int && data.sortOrder >= 0 && data.sortOrder <= 1000 &&
+        data.active is bool &&
+        (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 64)) &&
+        (!('updatedBy' in data) || (data.updatedBy is string && data.updatedBy.size() <= 150));
+    }
+
+    function isValidBanner(data) {
+      return data.keys().hasAll(['id', 'placement', 'title', 'sortOrder', 'active']) &&
+        data.keys().hasOnly([
+          'id', 'placement', 'badgeText', 'title', 'subtitle',
+          'ctaText', 'ctaLink', 'secondaryCtaText', 'secondaryCtaLink',
+          'image', 'sortOrder', 'active', 'updatedAt', 'updatedBy'
+        ]) &&
+        data.id is int && data.id > 0 &&
+        data.placement is string && (data.placement == 'hero' || data.placement == 'promo') &&
+        (!('badgeText' in data) || (data.badgeText is string && data.badgeText.size() <= 60)) &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 140 &&
+        (!('subtitle' in data) || (data.subtitle is string && data.subtitle.size() <= 320)) &&
+        (!('ctaText' in data) || (data.ctaText is string && data.ctaText.size() <= 40)) &&
+        (!('ctaLink' in data) || (data.ctaLink is string && data.ctaLink.size() <= 160)) &&
+        (!('secondaryCtaText' in data) || (data.secondaryCtaText is string && data.secondaryCtaText.size() <= 40)) &&
+        (!('secondaryCtaLink' in data) || (data.secondaryCtaLink is string && data.secondaryCtaLink.size() <= 160)) &&
+        (!('image' in data) || (data.image is string && data.image.size() <= 80000)) &&
+        data.sortOrder is int && data.sortOrder >= 0 && data.sortOrder <= 1000 &&
+        data.active is bool &&
+        (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 64)) &&
+        (!('updatedBy' in data) || (data.updatedBy is string && data.updatedBy.size() <= 150));
+    }
+
     function isValidProduct(data) {
       return data.keys().hasAll(['id', 'name', 'category', 'price', 'inStock']) &&
         data.keys().hasOnly([
-          'id', 'name', 'category', 'catLabel', 'price', 'oldPrice',
-          'rating', 'reviews', 'image', 'gallery', 'variants', 'specs',
+          'id', 'name', 'nameEn', 'nameBn', 'category', 'catLabel', 'price', 'oldPrice',
+          'rating', 'reviews', 'image', 'gallery', 'variants', 'colors', 'specs',
           'description', 'benefitsTitle', 'features', 'callPhone',
-          'inStock', 'badge', 'createdAt', 'updatedAt', 'updatedBy'
+          'inStock', 'stockCount', 'sortOrder', 'badge', 'createdAt', 'updatedAt', 'updatedBy'
         ]) &&
         data.id is int && data.id > 0 &&
         data.name is string && data.name.size() >= 2 && data.name.size() <= 160 &&
+        (!('nameEn' in data) || (data.nameEn is string && data.nameEn.size() <= 160)) &&
+        (!('nameBn' in data) || (data.nameBn is string && data.nameBn.size() <= 160)) &&
         data.category is string && data.category.size() >= 2 && data.category.size() <= 40 &&
         (!('catLabel' in data) || (data.catLabel is string && data.catLabel.size() <= 60)) &&
         data.price is number && data.price > 0 && data.price <= 10000000 &&
         (!('oldPrice' in data) || (data.oldPrice is number && data.oldPrice >= 0 && data.oldPrice <= 10000000)) &&
         (!('rating' in data) || (data.rating is number && data.rating >= 0 && data.rating <= 5)) &&
         (!('reviews' in data) || (data.reviews is int && data.reviews >= 0)) &&
-        (!('image' in data) || (data.image is string && data.image.size() <= 1000)) &&
+        (!('image' in data) || (data.image is string && data.image.size() <= 80000)) &&
         (!('gallery' in data) || (data.gallery is list && data.gallery.size() <= 10 && (data.gallery.size() == 0 || data.gallery[0] is string))) &&
         (!('variants' in data) || (data.variants is list && data.variants.size() <= 20 && (data.variants.size() == 0 || data.variants[0] is map))) &&
+        (!('colors' in data) || (data.colors is list && data.colors.size() <= 12 && (data.colors.size() == 0 || data.colors[0] is string))) &&
         (!('specs' in data) || (data.specs is string && data.specs.size() <= 500)) &&
         (!('description' in data) || (data.description is string && data.description.size() <= 4000)) &&
         (!('benefitsTitle' in data) || (data.benefitsTitle is string && data.benefitsTitle.size() <= 160)) &&
         (!('features' in data) || (data.features is list && data.features.size() <= 25 && (data.features.size() == 0 || data.features[0] is string))) &&
         (!('callPhone' in data) || (data.callPhone is string && data.callPhone.size() <= 30)) &&
         data.inStock is bool &&
+        (!('stockCount' in data) || (data.stockCount is int && data.stockCount >= 0 && data.stockCount <= 1000000)) &&
+        (!('sortOrder' in data) || (data.sortOrder is int && data.sortOrder >= -10000 && data.sortOrder <= 1000000)) &&
         (!('badge' in data) || (data.badge is string && data.badge.size() <= 40)) &&
         (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 64)) &&
         (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 64)) &&
@@ -73,16 +123,17 @@ service cloud.firestore {
       return data.keys().hasAll(['customerName', 'phone', 'address']) &&
         data.keys().hasOnly([
           'id', 'orderCode', 'userId', 'userCode', 'customerName', 'phone',
-          'address', 'customerEmail', 'email', 'productId', 'productName',
+          'address', 'customerEmail', 'email', 'customerNote', 'productId', 'productName',
           'items', 'quantity', 'deliveryZone', 'deliveryZoneLabel',
           'deliveryCharge', 'subtotal', 'totalAmount', 'price',
-          'paymentMethod', 'status', 'createdAt', 'updatedAt', 'date'
+          'paymentMethod', 'status', 'sheetSync', 'createdAt', 'updatedAt', 'date'
         ]) &&
         data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 100 &&
         data.phone is string && data.phone.size() >= 8 && data.phone.size() <= 30 &&
         data.address is string && data.address.size() >= 4 && data.address.size() <= 300 &&
         (!('customerEmail' in data) || (data.customerEmail is string && data.customerEmail.size() <= 150)) &&
         (!('email' in data) || (data.email is string && data.email.size() <= 150)) &&
+        (!('customerNote' in data) || (data.customerNote is string && data.customerNote.size() <= 400)) &&
         (!('orderCode' in data) || (data.orderCode is string && data.orderCode.size() <= 40)) &&
         (!('productName' in data) || (data.productName is string && data.productName.size() <= 500)) &&
         (!('deliveryZone' in data) || (data.deliveryZone is string && data.deliveryZone.size() <= 40)) &&
@@ -174,7 +225,25 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin() && isValidId(blogId);
     }
 
-    // 8. Public Shop Products Catalog: Public read, Admin write with validation
+    // 8. Public Shop Categories: Public read, Admin write with validation
+    match /categories/{categoryId} {
+      allow get: if isValidId(categoryId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(categoryId) && isValidCategory(incoming());
+      allow update: if isAdmin() && isValidId(categoryId) && isValidCategory(incoming());
+      allow delete: if isAdmin() && isValidId(categoryId);
+    }
+
+    // 8b. Public Storefront Hero & Promotional Banners: Public read, Admin write with validation
+    match /banners/{bannerId} {
+      allow get: if isValidId(bannerId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(bannerId) && isValidBanner(incoming());
+      allow update: if isAdmin() && isValidId(bannerId) && isValidBanner(incoming());
+      allow delete: if isAdmin() && isValidId(bannerId);
+    }
+
+    // 9. Public Shop Products Catalog: Public read, Admin write with validation
     match /products/{productId} {
       allow get: if isValidId(productId);
       allow list: if true;
@@ -183,7 +252,7 @@ service cloud.firestore {
       allow delete: if isAdmin() && isValidId(productId);
     }
 
-    // 9. Repair Bookings: Users can create and read own bookings; Admin full control
+    // 10. Repair Bookings: Users can create and read own bookings; Admin full control
     match /bookings/{bookingId} {
       allow get: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
       allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
@@ -195,7 +264,7 @@ service cloud.firestore {
       allow update, delete: if isAdmin();
     }
 
-    // 10. Shop Orders: Guests/Users can create validated COD orders; Users read own, Admin full control
+    // 11. Shop Orders: Guests/Users can create validated COD orders; Users read own, Admin full control
     match /orders/{orderId} {
       allow get: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
       allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
@@ -205,14 +274,14 @@ service cloud.firestore {
       allow delete: if isAdmin() && isValidId(orderId);
     }
 
-    // 11. Contact Inquiries & Repair Tickets: Public create, Admin view/reply
+    // 12. Contact Inquiries & Repair Tickets: Public create, Admin view/reply
     match /contacts/{contactId} {
       allow get, list: if isAdmin();
       allow create: if isValidId(contactId) && isValidContact(incoming());
       allow update, delete: if isAdmin();
     }
 
-    // 12. Audit Logs: Strictly Admin access
+    // 13. Audit Logs: Strictly Admin access
     match /audit_logs/{logId} {
       allow read, write: if isAdmin();
     }

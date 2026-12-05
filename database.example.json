@@ -231,333 +231,4654 @@
   "products": [
     {
       "id": 1,
-      "name": "iPhone 14 / 15 Pro OLED Display Assembly (OEM Quality)",
-      "category": "displays",
-      "catLabel": "Original Display",
-      "price": 7500,
-      "oldPrice": 9500,
-      "rating": 4.9,
-      "reviews": 142,
-      "image": "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600&q=75",
+      "name": "Charger Adapter — চার্জার অ্যাডাপ্টার (স্ট্যান্ডার্ড)",
+      "nameEn": "Charger Adapter",
+      "nameBn": "চার্জার অ্যাডাপ্টার (স্ট্যান্ডার্ড)",
+      "category": "charging",
+      "catLabel": "Charging & Power",
+      "price": 320,
+      "oldPrice": 480,
+      "rating": 5,
+      "reviews": 35,
+      "image": "/public/assets/products/charger_adapter.jpg",
       "gallery": [
-        "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600&q=75",
-        "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=75"
+        "/public/assets/products/charger_adapter.jpg",
+        "/public/assets/products/charging_bundle.jpg"
       ],
       "variants": [
-        { "id": "oem-14pro", "label": "iPhone 14 Pro (OEM)", "price": 7500, "oldPrice": 9500 },
-        { "id": "oem-15pro", "label": "iPhone 15 Pro (120Hz)", "price": 9800, "oldPrice": 12200 }
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 320,
+          "oldPrice": 480
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 432,
+          "oldPrice": 648
+        }
       ],
-      "specs": "120Hz ProMotion Support, TrueTone Rewritable, Scratch-resistant Ceramic Shield.",
-      "description": "হাবিব আইফিক্স ল্যাবে প্রতিটি ডিসপ্লে ইন্সটলেশন ও ডেলিভারির আগে মাইক্রোস্কোপ ও কালার-টেস্টার দিয়ে শতভাগ পরীক্ষা করা হয়। TrueTone প্রোগ্রামিং ও 120Hz ProMotion স্মুথনেস সম্পূর্ণ অক্ষুণ্ণ থাকে।",
-      "benefitsTitle": "কেন হাবিব আইফিক্স অরিজিনাল ডিসপ্লে বেছে নেবেন?",
+      "colors": [
+        "White",
+        "Black"
+      ],
+      "specs": "Universal 5V/2.4A Smart IC Wall Charger Adapter with Surge Protection",
+      "description": "Universal 5V/2.4A Smart IC Wall Charger Adapter with Surge Protection. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
       "features": [
-        "১০০% অরিজিনাল কালার ও হাই ব্রাইটনেস আউটডোর ভিজিবিলিটি",
-        "TrueTone এবং Face ID ফ্লেক্স সম্পূর্ণ সাপোর্টেড",
-        "৩০ দিনের অফিসিয়াল রিপ্লেসমেন্ট ওয়ারেন্টি",
-        "সারাদেশে ২৪-৪৮ ঘণ্টায় ক্যাশ অন ডেলিভারি"
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
       ],
       "callPhone": "01868-461577",
-      "inStock": true
+      "inStock": true,
+      "stockCount": 42,
+      "sortOrder": 1,
+      "badge": "BEST SELLER"
     },
     {
       "id": 2,
-      "name": "Samsung Galaxy S22 / S23 Ultra Dynamic AMOLED 2X Panel",
-      "category": "displays",
-      "catLabel": "Original Display",
-      "price": 8800,
-      "oldPrice": 11000,
-      "rating": 5.0,
-      "reviews": 98,
-      "image": "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600&q=75",
+      "name": "Fast Charger 18W — ফাস্ট চার্জার ১৮ ওয়াট (QC 3.0)",
+      "nameEn": "Fast Charger 18W",
+      "nameBn": "ফাস্ট চার্জার ১৮ ওয়াট (QC 3.0)",
+      "category": "charging",
+      "catLabel": "Charging & Power",
+      "price": 450,
+      "oldPrice": 650,
+      "rating": 4.9,
+      "reviews": 52,
+      "image": "/public/assets/products/charger_adapter.jpg",
       "gallery": [
-        "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600&q=75",
-        "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600&q=75"
+        "/public/assets/products/charger_adapter.jpg",
+        "/public/assets/products/charging_bundle.jpg"
       ],
       "variants": [
-        { "id": "s22u", "label": "S22 Ultra (With Frame)", "price": 8800, "oldPrice": 11000 },
-        { "id": "s23u", "label": "S23 Ultra (Original Service Pack)", "price": 11500, "oldPrice": 14000 }
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 450,
+          "oldPrice": 650
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 608,
+          "oldPrice": 878
+        }
       ],
-      "specs": "Original Curved Edge, S-Pen Digitizer Responsive, Ultrasonic Fingerprint Active.",
-      "description": "স্যামসাং ফ্ল্যাগশিপ সিরিজের জন্য অরিজিনাল সার্ভিস প্যাক কার্ভড Dynamic AMOLED 2X প্যানেল। S-Pen ও ইন-ডিসপ্লে আল্ট্রাসনিক ফিঙ্গারপ্রিন্ট শতভাগ কাজ করে।",
-      "benefitsTitle": "এই ডিসপ্লের প্রধান সুবিধাসমূহ:",
+      "colors": [
+        "White",
+        "Black"
+      ],
+      "specs": "Qualcomm Quick Charge 3.0 18W Fast Wall Adapter",
+      "description": "Qualcomm Quick Charge 3.0 18W Fast Wall Adapter. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
       "features": [
-        "অরিজিনাল 120Hz অ্যাডাপ্টিভ রিফ্রেশ রেট ও HDR10+ সাপোর্ট",
-        "ইন-ডিসপ্লে ফিঙ্গারপ্রিন্ট ও S-Pen সম্পূর্ণ সক্রিয়",
-        "প্রি-ইনস্টল্ড অরিজিনাল ফ্রেম থাকায় ফিটিং নিখুঁত হয়"
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
       ],
       "callPhone": "01868-461577",
-      "inStock": true
+      "inStock": true,
+      "stockCount": 35,
+      "sortOrder": 2,
+      "badge": ""
     },
     {
       "id": 3,
-      "name": "Redmi Note 10 / 11 / 12 Pro AMOLED Display Assembly",
-      "category": "displays",
-      "catLabel": "Original Display",
-      "price": 3200,
-      "oldPrice": 4200,
-      "rating": 4.8,
-      "reviews": 215,
-      "image": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&q=75",
+      "name": "Fast Charger 20W — ফাস্ট চার্জার ২০ ওয়াট (PD Type-C)",
+      "nameEn": "Fast Charger 20W",
+      "nameBn": "ফাস্ট চার্জার ২০ ওয়াট (PD Type-C)",
+      "category": "charging",
+      "catLabel": "Charging & Power",
+      "price": 650,
+      "oldPrice": 950,
+      "rating": 4.9,
+      "reviews": 69,
+      "image": "/public/assets/products/charger_adapter.jpg",
       "gallery": [
-        "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&q=75"
+        "/public/assets/products/charger_adapter.jpg",
+        "/public/assets/products/charging_bundle.jpg"
       ],
       "variants": [
-        { "id": "rn10pro", "label": "Redmi Note 10 Pro", "price": 3200, "oldPrice": 4200 },
-        { "id": "rn12pro", "label": "Redmi Note 12 Pro", "price": 3600, "oldPrice": 4500 }
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 650,
+          "oldPrice": 950
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 878,
+          "oldPrice": 1283
+        }
       ],
-      "specs": "Vibrant Color Contrast, 120Hz Touch Refresh Rate, 100% Touch Accuracy.",
-      "description": "শাওমি ও রেডমি নোট সিরিজের অরিজিনাল AMOLED প্যানেল। গেমিং এবং দৈনন্দিন ব্যবহারে ল্যাগ-ফ্রি মাল্টি-টাচ রেসপন্স।",
-      "benefitsTitle": "কেন এই অ্যামোলেড প্যানেল নেবেন?",
+      "colors": [
+        "White"
+      ],
+      "specs": "20W Power Delivery USB-C Fast Charger for iPhone & Android",
+      "description": "20W Power Delivery USB-C Fast Charger for iPhone & Android. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
       "features": [
-        "১২০ হার্টজ টাচ রেসপন্স ও ডিপ ব্ল্যাক কনট্রাস্ট",
-        "কম ব্যাটারি খরচে দীর্ঘ সময় ব্যবহারের নিশ্চয়তা",
-        "সেফ শক-প্রুফ প্যাকেজিংয়ে হোম ডেলিভারি"
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
       ],
       "callPhone": "01868-461577",
-      "inStock": true
+      "inStock": true,
+      "stockCount": 38,
+      "sortOrder": 3,
+      "badge": "POPULAR"
     },
     {
       "id": 4,
-      "name": "iPhone 13 / 14 High-Capacity Extended Battery (BMS Ready)",
-      "category": "batteries",
-      "catLabel": "Battery",
-      "price": 1850,
-      "oldPrice": 2400,
-      "rating": 4.9,
-      "reviews": 184,
-      "image": "https://images.unsplash.com/photo-1609081219090-a6d81d3085bf?w=600&q=75",
+      "name": "Fast Charger 33W — ফাস্ট চার্জার ৩৩ ওয়াট (Turbo Charge)",
+      "nameEn": "Fast Charger 33W",
+      "nameBn": "ফাস্ট চার্জার ৩৩ ওয়াট (Turbo Charge)",
+      "category": "charging",
+      "catLabel": "Charging & Power",
+      "price": 850,
+      "oldPrice": 1190,
+      "rating": 5,
+      "reviews": 86,
+      "image": "/public/assets/products/charging_bundle.jpg",
       "gallery": [
-        "https://images.unsplash.com/photo-1609081219090-a6d81d3085bf?w=600&q=75"
+        "/public/assets/products/charging_bundle.jpg"
       ],
       "variants": [
-        { "id": "ip13", "label": "iPhone 13 (3227mAh)", "price": 1850, "oldPrice": 2400 },
-        { "id": "ip14pm", "label": "iPhone 14 Pro Max (4323mAh)", "price": 2350, "oldPrice": 2900 }
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 850,
+          "oldPrice": 1190
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 1148,
+          "oldPrice": 1607
+        }
       ],
-      "specs": "Pure Cobalt Cell, 0 Cycle Count, 6 Months Direct Replacement Warranty.",
-      "description": "আইফোনের জন্য জিরো-সাইকেল পিওর কোবাল্ট ব্যাটারি সেল। বিএমএস প্রোগ্রামিং সাপোর্টেড হওয়ায় ১০০% ব্যাটারি হেলথ বজায় থাকে।",
-      "benefitsTitle": "ব্যাটারির বিশেষ বৈশিষ্ট্য:",
+      "colors": [
+        "White",
+        "Black"
+      ],
+      "specs": "33W Sonic/Turbo Charge Adapter with Type-C Cable Support",
+      "description": "33W Sonic/Turbo Charge Adapter with Type-C Cable Support. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
       "features": [
-        "জিরো সাইকেল কাউন্ট — একদম নতুন সেল",
-        "৬ মাসের ডিরেক্ট রিপ্লেসমেন্ট গ্যারান্টি",
-        "ওভার-হিট ও শর্ট-সার্কিট প্রোটেকশন চিপ"
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
       ],
       "callPhone": "01868-461577",
-      "inStock": true
+      "inStock": true,
+      "stockCount": 28,
+      "sortOrder": 4,
+      "badge": "HOT"
     },
     {
       "id": 5,
-      "name": "Samsung 5000mAh Super Fast-Charge Original Battery Cell",
-      "category": "batteries",
-      "catLabel": "Battery",
-      "price": 1400,
-      "oldPrice": 1800,
-      "rating": 4.8,
-      "reviews": 160,
-      "image": "https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=600&q=75",
+      "name": "Fast Charger 65W — ফাস্ট চার্জার ৬৫ ওয়াট (SuperVOOC / PD)",
+      "nameEn": "Fast Charger 65W",
+      "nameBn": "ফাস্ট চার্জার ৬৫ ওয়াট (SuperVOOC / PD)",
+      "category": "charging",
+      "catLabel": "Charging & Power",
+      "price": 1450,
+      "oldPrice": 1890,
+      "rating": 4.9,
+      "reviews": 103,
+      "image": "/public/assets/products/studio_gan_charger.jpg",
       "gallery": [
-        "https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=600&q=75"
+        "/public/assets/products/studio_gan_charger.jpg",
+        "/public/assets/products/charger_adapter.jpg"
       ],
       "variants": [
-        { "id": "a52", "label": "4500mAh (A52 / A53)", "price": 1400, "oldPrice": 1800 },
-        { "id": "m51", "label": "5000mAh (A72 / M31 / F62)", "price": 1650, "oldPrice": 2100 }
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 1450,
+          "oldPrice": 1890
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 1958,
+          "oldPrice": 2552
+        }
       ],
-      "specs": "Compatible with A52/A72/M51/Note Series, Overheat & Surge Protection.",
-      "description": "স্যামসাং সুপার ফাস্ট চার্জিং সাপোর্টেড অরিজিনাল কোয়ালিটি লিথিয়াম পলিমার ব্যাটারি।",
-      "benefitsTitle": "কেন এই ব্যাটারি নেবেন?",
+      "colors": [
+        "White",
+        "Black"
+      ],
+      "specs": "65W High-Speed Multi-Protocol Phone & Laptop Fast Charger",
+      "description": "65W High-Speed Multi-Protocol Phone & Laptop Fast Charger. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
       "features": [
-        "25W / 45W সুপার ফাস্ট চার্জিং সাপোর্ট",
-        "সারাদিন নিশ্চিন্ত ব্যাকআপ ও ৬ মাসের ওয়ারেন্টি"
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
       ],
       "callPhone": "01868-461577",
-      "inStock": true
+      "inStock": true,
+      "stockCount": 19,
+      "sortOrder": 5,
+      "badge": ""
     },
     {
       "id": 6,
-      "name": "Quick 861DW 1000W Lead-Free Hot Air Rework Station",
-      "category": "tools",
-      "catLabel": "Lab Equipment",
-      "price": 18500,
-      "oldPrice": 22000,
-      "rating": 5.0,
-      "reviews": 73,
-      "image": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=600&q=75",
+      "name": "Fast Charger 120W — ফাস্ট চার্জার ১২০ ওয়াট (HyperCharge)",
+      "nameEn": "Fast Charger 120W",
+      "nameBn": "ফাস্ট চার্জার ১২০ ওয়াট (HyperCharge)",
+      "category": "charging",
+      "catLabel": "Charging & Power",
+      "price": 2250,
+      "oldPrice": 2950,
+      "rating": 4.9,
+      "reviews": 120,
+      "image": "/public/assets/products/charging_bundle.jpg",
       "gallery": [
-        "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=600&q=75"
+        "/public/assets/products/charging_bundle.jpg"
       ],
       "variants": [
-        { "id": "861dw-std", "label": "Quick 861DW (Full Box + 4 Nozzles)", "price": 18500, "oldPrice": 22000 }
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 2250,
+          "oldPrice": 2950
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 3038,
+          "oldPrice": 3983
+        }
       ],
-      "specs": "Digital Temperature Lock, 3 Preset Memory Channels, Auto Sleep Sensor Handle.",
-      "description": "মাদারবোর্ড ও সিপিইউ রিবলিংয়ের জন্য বিশ্বের সবচেয়ে জনপ্রিয় Quick 861DW অরিজিনাল ১০০০ ওয়াট হট এয়ার গান।",
-      "benefitsTitle": "টেকনিশিয়ানদের পছন্দের কারণ:",
+      "colors": [
+        "White"
+      ],
+      "specs": "120W HyperCharge Flagship Adapter for Xiaomi, Poco & Pro Devices",
+      "description": "120W HyperCharge Flagship Adapter for Xiaomi, Poco & Pro Devices. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
       "features": [
-        "তিনটি কাস্টম টেম্পারেচার ও এয়ারফ্লো চ্যানেল মেমোরি",
-        "ব্রাশলেস মোটর ও স্ট্যান্ডে রাখলে অটো স্লিপ ফিচার",
-        "৪টি অরিজিনাল স্ট্রেইট ও বেন্ট নজেল ফ্রি"
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
       ],
       "callPhone": "01868-461577",
-      "inStock": true
+      "inStock": true,
+      "stockCount": 12,
+      "sortOrder": 6,
+      "badge": "ULTRA FAST"
     },
     {
       "id": 7,
-      "name": "7X-45X Continuous Zoom Stereo Trinocular Microscope",
-      "category": "tools",
-      "catLabel": "Lab Equipment",
-      "price": 24000,
-      "oldPrice": 28500,
-      "rating": 5.0,
-      "reviews": 52,
-      "image": "https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=600&q=75",
+      "name": "GaN Charger — জিএএন (GaN) মাল্টি-পোর্ট চার্জার",
+      "nameEn": "GaN Charger",
+      "nameBn": "জিএএন (GaN) মাল্টি-পোর্ট চার্জার",
+      "category": "charging",
+      "catLabel": "Charging & Power",
+      "price": 1750,
+      "oldPrice": 2350,
+      "rating": 5,
+      "reviews": 137,
+      "image": "/public/assets/products/charger_adapter.jpg",
       "gallery": [
-        "https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=600&q=75"
+        "/public/assets/products/charger_adapter.jpg",
+        "/public/assets/products/charging_bundle.jpg"
       ],
       "variants": [
-        { "id": "scope-std", "label": "Microscope + LED Light", "price": 24000, "oldPrice": 28500 },
-        { "id": "scope-cam", "label": "With 4K HDMI Camera Kit", "price": 32500, "oldPrice": 37000 }
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 1750,
+          "oldPrice": 2350
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 2363,
+          "oldPrice": 3173
+        }
       ],
-      "specs": "High-definition optics for micro-soldering, LED ring light & 4K HDMI camera port.",
-      "description": "মাইক্রো-সোল্ডারিং, জাম্পারিং এবং বিজিএ কাজের জন্য সুপার ক্লিয়ার ওয়াইড-অ্যাঙ্গেল ট্রাইনোকুলার মাইক্রোস্কোপ।",
-      "benefitsTitle": "কেন এই মাইক্রোস্কোপটি সেরা?",
+      "colors": [
+        "Black",
+        "White",
+        "Royal Blue"
+      ],
+      "specs": "Compact 65W GaN Dual Type-C + USB-A Smart Fast Charger",
+      "description": "Compact 65W GaN Dual Type-C + USB-A Smart Fast Charger. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
       "features": [
-        "7X থেকে 45X কন্টিনিউয়াস জুম ও ওয়াইড ফিল্ড লেন্স",
-        "অ্যাডজাস্টেবল ১৪৪-এলইডি রিং লাইট অন্তর্ভুক্ত",
-        "বড় বেজ প্লেট ও দীর্ঘ ওয়ার্কিং ডিস্ট্যান্স"
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
       ],
       "callPhone": "01868-461577",
-      "inStock": true
+      "inStock": true,
+      "stockCount": 16,
+      "sortOrder": 7,
+      "badge": "PREMIUM"
     },
     {
       "id": 8,
-      "name": "PCB Short Cam II Infrared Thermal Imaging Camera",
-      "category": "tools",
-      "catLabel": "Lab Equipment",
-      "price": 36000,
-      "oldPrice": 42000,
+      "name": "iPhone PD Charger — আইফোন ২০ ওয়াট অরিজিনাল পিডি চার্জার",
+      "nameEn": "iPhone PD Charger",
+      "nameBn": "আইফোন ২০ ওয়াট অরিজিনাল পিডি চার্জার",
+      "category": "charging",
+      "catLabel": "Charging & Power",
+      "price": 890,
+      "oldPrice": 1290,
       "rating": 4.9,
-      "reviews": 31,
-      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=75",
+      "reviews": 154,
+      "image": "/public/assets/products/charger_adapter.jpg",
       "gallery": [
-        "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=75"
+        "/public/assets/products/charger_adapter.jpg",
+        "/public/assets/products/charging_bundle.jpg"
       ],
       "variants": [
-        { "id": "shortcam2", "label": "Standard Unit", "price": 36000, "oldPrice": 42000 }
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 890,
+          "oldPrice": 1290
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 1202,
+          "oldPrice": 1742
+        }
       ],
-      "specs": "Instant 1-second motherboard leak detection, high resolution thermal mapping.",
-      "description": "মাদারবোর্ডের শর্ট ক্যাপাসিটর ও লিকেজ আইসি মাত্র ১ সেকেন্ডে শনাক্ত করার ইনফ্রারেড থার্মাল ক্যামেরা।",
-      "benefitsTitle": "থার্মাল ক্যামেরার উপকারিতা:",
+      "colors": [
+        "White"
+      ],
+      "specs": "20W USB-C Power Delivery Adapter Safe for iPhone Battery Health",
+      "description": "20W USB-C Power Delivery Adapter Safe for iPhone Battery Health. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
       "features": [
-        "রজন ছাড়াই মাইক্রো-অ্যাম্পিয়ার লিকেজ দ্রুত শনাক্ত করে",
-        "PC সফটওয়্যারে রিয়েল-টাইম টেম্পারেচার কার্ভ"
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
       ],
       "callPhone": "01868-461577",
-      "inStock": true
+      "inStock": true,
+      "stockCount": 30,
+      "sortOrder": 8,
+      "badge": "APPLE PD"
     },
     {
       "id": 9,
-      "name": "PM7250 / PM8150 Qualcomm Original Power IC (PMIC)",
-      "category": "chips",
-      "catLabel": "Micro-Soldering IC",
-      "price": 650,
-      "oldPrice": 900,
-      "rating": 4.8,
-      "reviews": 89,
-      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=75",
+      "name": "Type-C Data Cable — টাইপ-সি ফাস্ট ডাটা ক্যাবল",
+      "nameEn": "Type-C Data Cable",
+      "nameBn": "টাইপ-সি ফাস্ট ডাটা ক্যাবল",
+      "category": "charging",
+      "catLabel": "Charging & Power",
+      "price": 220,
+      "oldPrice": 350,
+      "rating": 4.9,
+      "reviews": 171,
+      "image": "/public/assets/products/data_cable.jpg",
       "gallery": [
-        "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=75"
+        "/public/assets/products/data_cable.jpg",
+        "/public/assets/products/charging_bundle.jpg"
       ],
       "variants": [
-        { "id": "pm7250", "label": "PM7250 (1 Pc)", "price": 650, "oldPrice": 900 },
-        { "id": "pm8150", "label": "PM8150 + PM8150B Combo", "price": 1200, "oldPrice": 1600 }
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 220,
+          "oldPrice": 350
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 297,
+          "oldPrice": 473
+        }
       ],
-      "specs": "New with pre-balled leaded solder balls, ready for instant BGA installation.",
-      "description": "অরিজিনাল ফ্যাক্টরি প্রি-বল্ড কোয়ালকম পাওয়ার আইসি — সরাসরি মাদারবোর্ডে বসানোর জন্য প্রস্তুত।",
-      "benefitsTitle": "প্রধান সুবিধাসমূহ:",
+      "colors": [
+        "White",
+        "Black",
+        "Red"
+      ],
+      "specs": "6A 66W/100W Nylon Braided Type-C Fast Charging & Data Cable",
+      "description": "6A 66W/100W Nylon Braided Type-C Fast Charging & Data Cable. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
       "features": [
-        "১০০% ফ্রেশ ও অরিজিনাল চিপসেট",
-        "প্রি-বল্ড সোল্ডার বল থাকায় রিবলিংয়ের ঝামেলা নেই"
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
       ],
       "callPhone": "01868-461577",
-      "inStock": true
+      "inStock": true,
+      "stockCount": 65,
+      "sortOrder": 9,
+      "badge": ""
     },
     {
       "id": 10,
-      "name": "Relife High-Purity BGA No-Clean Solder Paste & Flux Kit",
-      "category": "chips",
-      "catLabel": "Soldering Consumables",
-      "price": 750,
-      "oldPrice": 1100,
-      "rating": 4.9,
-      "reviews": 240,
-      "image": "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=600&q=75",
+      "name": "Micro USB Cable — মাইক্রো ইউএসবি ডাটা ক্যাবল",
+      "nameEn": "Micro USB Cable",
+      "nameBn": "মাইক্রো ইউএসবি ডাটা ক্যাবল",
+      "category": "charging",
+      "catLabel": "Charging & Power",
+      "price": 160,
+      "oldPrice": 250,
+      "rating": 5,
+      "reviews": 188,
+      "image": "/public/assets/products/data_cable.jpg",
       "gallery": [
-        "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=600&q=75"
+        "/public/assets/products/data_cable.jpg",
+        "/public/assets/products/charging_bundle.jpg"
       ],
       "variants": [
-        { "id": "183c", "label": "183°C Paste + Flux", "price": 750, "oldPrice": 1100 },
-        { "id": "138c", "label": "138°C Low-Temp Combo", "price": 850, "oldPrice": 1200 }
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 160,
+          "oldPrice": 250
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 216,
+          "oldPrice": 338
+        }
       ],
-      "specs": "183°C melting point, ideal for CPU/RAM reballing, zero oxidation residue.",
-      "description": "CPU ও RAM রিবলিংয়ের জন্য রিলাইফ হাই-পিউরিটি সোল্ডার পেস্ট এবং অরিজিনাল নো-ক্লিন ফ্লাক্স কম্বো।",
-      "benefitsTitle": "কেন এটি টেকনিশিয়ানদের প্রথম পছন্দ?",
+      "colors": [
+        "Black",
+        "White"
+      ],
+      "specs": "Durable 2.4A Fast Charging Micro USB Reinforced Cable",
+      "description": "Durable 2.4A Fast Charging Micro USB Reinforced Cable. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
       "features": [
-        "একদম স্মুথ বল তৈরি হয় ও অক্সিডেশন হয় না",
-        "কম ধোঁয়া ও পরিষ্কার সার্কিট ফিনিশ"
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
       ],
       "callPhone": "01868-461577",
-      "inStock": true
+      "inStock": true,
+      "stockCount": 50,
+      "sortOrder": 10,
+      "badge": ""
     },
     {
       "id": 11,
-      "name": "Hydra / Chimera Multi-Brand Deep Flash EDL Cable 2026",
-      "category": "frp",
-      "catLabel": "FRP & Dongles",
-      "price": 850,
-      "oldPrice": 1200,
+      "name": "Lightning Cable — আইফোন লাইটনিং ডাটা ক্যাবল",
+      "nameEn": "Lightning Cable",
+      "nameBn": "আইফোন লাইটনিং ডাটা ক্যাবল",
+      "category": "charging",
+      "catLabel": "Charging & Power",
+      "price": 350,
+      "oldPrice": 550,
       "rating": 4.9,
-      "reviews": 135,
-      "image": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600&q=75",
+      "reviews": 205,
+      "image": "/public/assets/products/data_cable.jpg",
       "gallery": [
-        "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600&q=75"
+        "/public/assets/products/data_cable.jpg",
+        "/public/assets/products/charging_bundle.jpg"
       ],
       "variants": [
-        { "id": "v2-edl", "label": "2-in-1 Type-C & Micro", "price": 850, "oldPrice": 1200 }
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 350,
+          "oldPrice": 550
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 473,
+          "oldPrice": 743
+        }
       ],
-      "specs": "Hardware button for forcing Qualcomm 9008 EDL Mode without disassembling back cover.",
-      "description": "ব্যাকশেল না খুলেই কোয়ালকম 9008 EDL ও ফ্ল্যাশিং মোডে নেওয়ার প্রফেশনাল ডিপ-ফ্ল্যাশ ক্যাবল।",
-      "benefitsTitle": "মূল বৈশিষ্ট্য:",
+      "colors": [
+        "White",
+        "Black"
+      ],
+      "specs": "MFi Certified Chip Type-C to Lightning PD Fast Charge Cable",
+      "description": "MFi Certified Chip Type-C to Lightning PD Fast Charge Cable. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
       "features": [
-        "Type-C এবং Micro-USB ডুয়াল সাপোর্ট",
-        "Xiaomi, Vivo, Oppo, Realme টেস্টপয়েন্ট ছাড়াই EDL কানেকশন"
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
       ],
       "callPhone": "01868-461577",
-      "inStock": true
+      "inStock": true,
+      "stockCount": 44,
+      "sortOrder": 11,
+      "badge": ""
     },
     {
       "id": 12,
-      "name": "Universal OCA Optical Clear Adhesive Sheets (50 Pcs Pack)",
-      "category": "chips",
-      "catLabel": "OCA Refurbishment",
-      "price": 950,
-      "oldPrice": 1400,
-      "rating": 4.8,
-      "reviews": 112,
-      "image": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&q=75",
+      "name": "3-in-1 Cable — ৩-ইন-১ অল ইন ওয়ান ক্যাবল",
+      "nameEn": "3-in-1 Cable",
+      "nameBn": "৩-ইন-১ অল ইন ওয়ান ক্যাবল",
+      "category": "charging",
+      "catLabel": "Charging & Power",
+      "price": 390,
+      "oldPrice": 580,
+      "rating": 4.9,
+      "reviews": 222,
+      "image": "/public/assets/products/data_cable.jpg",
       "gallery": [
-        "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&q=75"
+        "/public/assets/products/data_cable.jpg",
+        "/public/assets/products/charging_bundle.jpg"
       ],
       "variants": [
-        { "id": "oca-50", "label": "50 Pcs Pack (250um)", "price": 950, "oldPrice": 1400 },
-        { "id": "oca-100", "label": "100 Pcs Master Pack", "price": 1750, "oldPrice": 2500 }
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 390,
+          "oldPrice": 580
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 527,
+          "oldPrice": 783
+        }
       ],
-      "specs": "Bubble-free 250um thickness, high optical transmittance, Mitsubishi raw material.",
-      "description": "অরিজিনাল মিতসুবিশি র-মেটেরিয়াল দিয়ে তৈরি ২৫০ মাইক্রন বাবল-ফ্রি ওকা (OCA) শীট।",
-      "benefitsTitle": "OCA শীটের সুবিধাসমূহ:",
+      "colors": [
+        "Red",
+        "Black",
+        "Royal Blue"
+      ],
+      "specs": "Type-C + Lightning + Micro USB Triple Head Retractable/Braided Cable",
+      "description": "Type-C + Lightning + Micro USB Triple Head Retractable/Braided Cable. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
       "features": [
-        "৯৯.৯% অপটিক্যাল স্বচ্ছতা ও বাবল-ফ্রি ল্যামিনেশন",
-        "সব ৬.৭ ইঞ্চি পর্যন্ত AMOLED ও IPS ডিসপ্লের জন্য উপযোগী"
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
       ],
       "callPhone": "01868-461577",
-      "inStock": true
+      "inStock": true,
+      "stockCount": 33,
+      "sortOrder": 12,
+      "badge": ""
+    },
+    {
+      "id": 13,
+      "name": "Power Bank 5000mAh — পাওয়ার ব্যাংক ৫,০০০mAh (Slim Pocket)",
+      "nameEn": "Power Bank 5000mAh",
+      "nameBn": "পাওয়ার ব্যাংক ৫,০০০mAh (Slim Pocket)",
+      "category": "charging",
+      "catLabel": "Charging & Power",
+      "price": 950,
+      "oldPrice": 1300,
+      "rating": 5,
+      "reviews": 49,
+      "image": "/public/assets/products/power_bank.jpg",
+      "gallery": [
+        "/public/assets/products/power_bank.jpg",
+        "/public/assets/products/charging_bundle.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 950,
+          "oldPrice": 1300
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 1283,
+          "oldPrice": 1755
+        }
+      ],
+      "colors": [
+        "Black",
+        "White",
+        "Royal Blue"
+      ],
+      "specs": "Ultra-Slim Pocket 5000mAh Magnetic & Wired Fast Power Bank",
+      "description": "Ultra-Slim Pocket 5000mAh Magnetic & Wired Fast Power Bank. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 21,
+      "sortOrder": 13,
+      "badge": ""
+    },
+    {
+      "id": 14,
+      "name": "Power Bank 10000mAh — পাওয়ার ব্যাংক ১০,০০০mAh (22.5W PD)",
+      "nameEn": "Power Bank 10000mAh",
+      "nameBn": "পাওয়ার ব্যাংক ১০,০০০mAh (22.5W PD)",
+      "category": "charging",
+      "catLabel": "Charging & Power",
+      "price": 1490,
+      "oldPrice": 1950,
+      "rating": 4.9,
+      "reviews": 66,
+      "image": "/public/assets/products/studio_powerbank.jpg",
+      "gallery": [
+        "/public/assets/products/studio_powerbank.jpg",
+        "/public/assets/products/power_bank.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 1490,
+          "oldPrice": 1950
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 2012,
+          "oldPrice": 2633
+        }
+      ],
+      "colors": [
+        "Black",
+        "White"
+      ],
+      "specs": "22.5W Two-Way Fast Charge 10000mAh Digital Display Power Bank",
+      "description": "22.5W Two-Way Fast Charge 10000mAh Digital Display Power Bank. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 27,
+      "sortOrder": 14,
+      "badge": "BEST SELLER"
+    },
+    {
+      "id": 15,
+      "name": "Power Bank 20000mAh — পাওয়ার ব্যাংক ২০,০০০mAh (Heavy Duty)",
+      "nameEn": "Power Bank 20000mAh",
+      "nameBn": "পাওয়ার ব্যাংক ২০,০০০mAh (Heavy Duty)",
+      "category": "charging",
+      "catLabel": "Charging & Power",
+      "price": 2250,
+      "oldPrice": 2900,
+      "rating": 4.9,
+      "reviews": 83,
+      "image": "/public/assets/products/power_bank.jpg",
+      "gallery": [
+        "/public/assets/products/power_bank.jpg",
+        "/public/assets/products/charging_bundle.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 2250,
+          "oldPrice": 2900
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 3038,
+          "oldPrice": 3915
+        }
+      ],
+      "colors": [
+        "Black",
+        "Royal Blue"
+      ],
+      "specs": "20000mAh Multi-Port 22.5W/PD Travel Power Bank with LED Screen",
+      "description": "20000mAh Multi-Port 22.5W/PD Travel Power Bank with LED Screen. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 18,
+      "sortOrder": 15,
+      "badge": ""
+    },
+    {
+      "id": 16,
+      "name": "MagSafe Wireless Charger — ম্যাগসেফ ওয়্যারলেস ম্যাগনেটিক চার্জার",
+      "nameEn": "MagSafe Wireless Charger",
+      "nameBn": "ম্যাগসেফ ওয়্যারলেস ম্যাগনেটিক চার্জার",
+      "category": "charging",
+      "catLabel": "Charging & Power",
+      "price": 850,
+      "oldPrice": 1250,
+      "rating": 5,
+      "reviews": 100,
+      "image": "/public/assets/products/charging_bundle.jpg",
+      "gallery": [
+        "/public/assets/products/charging_bundle.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 850,
+          "oldPrice": 1250
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 1148,
+          "oldPrice": 1688
+        }
+      ],
+      "colors": [
+        "White",
+        "Black"
+      ],
+      "specs": "15W Strong Magnetic Snap-On Wireless Charger for iPhone & MagSafe",
+      "description": "15W Strong Magnetic Snap-On Wireless Charger for iPhone & MagSafe. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 24,
+      "sortOrder": 16,
+      "badge": "MAGSAFE"
+    },
+    {
+      "id": 17,
+      "name": "Wireless Charging Pad — ওয়্যারলেস চার্জিং প্যাড (Qi 15W)",
+      "nameEn": "Wireless Charging Pad",
+      "nameBn": "ওয়্যারলেস চার্জিং প্যাড (Qi 15W)",
+      "category": "charging",
+      "catLabel": "Charging & Power",
+      "price": 790,
+      "oldPrice": 1150,
+      "rating": 4.9,
+      "reviews": 117,
+      "image": "/public/assets/products/charging_bundle.jpg",
+      "gallery": [
+        "/public/assets/products/charging_bundle.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 790,
+          "oldPrice": 1150
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 1067,
+          "oldPrice": 1553
+        }
+      ],
+      "colors": [
+        "Black",
+        "White"
+      ],
+      "specs": "Universal 15W Slim Qi Wireless Charging Pad with LED Ring",
+      "description": "Universal 15W Slim Qi Wireless Charging Pad with LED Ring. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 20,
+      "sortOrder": 17,
+      "badge": ""
+    },
+    {
+      "id": 18,
+      "name": "Car Charger — ফাস্ট কার চার্জার (Dual PD+QC)",
+      "nameEn": "Car Charger",
+      "nameBn": "ফাস্ট কার চার্জার (Dual PD+QC)",
+      "category": "charging",
+      "catLabel": "Charging & Power",
+      "price": 480,
+      "oldPrice": 720,
+      "rating": 4.9,
+      "reviews": 134,
+      "image": "/public/assets/products/car_charger.jpg",
+      "gallery": [
+        "/public/assets/products/car_charger.jpg",
+        "/public/assets/products/charging_bundle.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 480,
+          "oldPrice": 720
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 648,
+          "oldPrice": 972
+        }
+      ],
+      "colors": [
+        "Black",
+        "Silver"
+      ],
+      "specs": "45W Metal Alloy Dual-Port USB+Type-C Car Fast Charger",
+      "description": "45W Metal Alloy Dual-Port USB+Type-C Car Fast Charger. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 31,
+      "sortOrder": 18,
+      "badge": ""
+    },
+    {
+      "id": 19,
+      "name": "TWS Earbuds — টিডব্লিউএস ওয়্যারলেস ইয়ারবাডস",
+      "nameEn": "TWS Earbuds",
+      "nameBn": "টিডব্লিউএস ওয়্যারলেস ইয়ারবাডস",
+      "category": "audio",
+      "catLabel": "Audio & Headphones",
+      "price": 990,
+      "oldPrice": 1490,
+      "rating": 5,
+      "reviews": 151,
+      "image": "/public/assets/products/tws_earbuds.jpg",
+      "gallery": [
+        "/public/assets/products/tws_earbuds.jpg",
+        "/public/assets/products/audio_bundle.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 990,
+          "oldPrice": 1490
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 1337,
+          "oldPrice": 2012
+        }
+      ],
+      "colors": [
+        "Black",
+        "White",
+        "Royal Blue"
+      ],
+      "specs": "Bluetooth 5.3 Deep Bass TWS Earbuds with 30H Charging Case",
+      "description": "Bluetooth 5.3 Deep Bass TWS Earbuds with 30H Charging Case. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 34,
+      "sortOrder": 19,
+      "badge": "TRENDING"
+    },
+    {
+      "id": 20,
+      "name": "ANC Earbuds — এএনসি (ANC) নয়েজ ক্যান্সেলিং ইয়ারবাডস",
+      "nameEn": "ANC Earbuds",
+      "nameBn": "এএনসি (ANC) নয়েজ ক্যান্সেলিং ইয়ারবাডস",
+      "category": "audio",
+      "catLabel": "Audio & Headphones",
+      "price": 1850,
+      "oldPrice": 2490,
+      "rating": 4.9,
+      "reviews": 168,
+      "image": "/public/assets/products/studio_anc_earbuds.jpg",
+      "gallery": [
+        "/public/assets/products/studio_anc_earbuds.jpg",
+        "/public/assets/products/tws_earbuds.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 1850,
+          "oldPrice": 2490
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 2498,
+          "oldPrice": 3362
+        }
+      ],
+      "colors": [
+        "White",
+        "Black"
+      ],
+      "specs": "Active Noise Cancellation + Transparency Mode Spatial Audio TWS",
+      "description": "Active Noise Cancellation + Transparency Mode Spatial Audio TWS. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 18,
+      "sortOrder": 20,
+      "badge": "ANC PRO"
+    },
+    {
+      "id": 21,
+      "name": "Bluetooth Neckband — ব্লুটুথ নেকব্যান্ড ইয়ারফোন",
+      "nameEn": "Bluetooth Neckband",
+      "nameBn": "ব্লুটুথ নেকব্যান্ড ইয়ারফোন",
+      "category": "audio",
+      "catLabel": "Audio & Headphones",
+      "price": 750,
+      "oldPrice": 1100,
+      "rating": 4.9,
+      "reviews": 185,
+      "image": "/public/assets/products/audio_bundle.jpg",
+      "gallery": [
+        "/public/assets/products/audio_bundle.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 750,
+          "oldPrice": 1100
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 1013,
+          "oldPrice": 1485
+        }
+      ],
+      "colors": [
+        "Black",
+        "Red",
+        "Royal Blue"
+      ],
+      "specs": "40 Hours Battery Magnetic Switch ENC Calling Neckband",
+      "description": "40 Hours Battery Magnetic Switch ENC Calling Neckband. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 40,
+      "sortOrder": 21,
+      "badge": "POPULAR"
+    },
+    {
+      "id": 22,
+      "name": "Sports Neckband — স্পোর্টস ওয়াটারপ্রুফ নেকব্যান্ড",
+      "nameEn": "Sports Neckband",
+      "nameBn": "স্পোর্টস ওয়াটারপ্রুফ নেকব্যান্ড",
+      "category": "audio",
+      "catLabel": "Audio & Headphones",
+      "price": 890,
+      "oldPrice": 1290,
+      "rating": 5,
+      "reviews": 202,
+      "image": "/public/assets/products/audio_bundle.jpg",
+      "gallery": [
+        "/public/assets/products/audio_bundle.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 890,
+          "oldPrice": 1290
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 1202,
+          "oldPrice": 1742
+        }
+      ],
+      "colors": [
+        "Black",
+        "Red"
+      ],
+      "specs": "IPX5 Sweatproof Silicone Wingtip Sports Bluetooth Neckband",
+      "description": "IPX5 Sweatproof Silicone Wingtip Sports Bluetooth Neckband. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 26,
+      "sortOrder": 22,
+      "badge": ""
+    },
+    {
+      "id": 23,
+      "name": "Wired 3.5mm Earphones — ৩.৫মিমি অরিজিনাল তারযুক্ত ইয়ারফোন",
+      "nameEn": "Wired 3.5mm Earphones",
+      "nameBn": "৩.৫মিমি অরিজিনাল তারযুক্ত ইয়ারফোন",
+      "category": "audio",
+      "catLabel": "Audio & Headphones",
+      "price": 280,
+      "oldPrice": 420,
+      "rating": 4.9,
+      "reviews": 219,
+      "image": "/public/assets/products/audio_bundle.jpg",
+      "gallery": [
+        "/public/assets/products/audio_bundle.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 280,
+          "oldPrice": 420
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 378,
+          "oldPrice": 567
+        }
+      ],
+      "colors": [
+        "Black",
+        "White"
+      ],
+      "specs": "Hi-Fi Clear Vocal & Bass 3.5mm Aux In-Ear Wired Earphones with Mic",
+      "description": "Hi-Fi Clear Vocal & Bass 3.5mm Aux In-Ear Wired Earphones with Mic. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 55,
+      "sortOrder": 23,
+      "badge": ""
+    },
+    {
+      "id": 24,
+      "name": "Type-C Earphones — টাইপ-সি ডিজিটাল DAC ইয়ারফোন",
+      "nameEn": "Type-C Earphones",
+      "nameBn": "টাইপ-সি ডিজিটাল DAC ইয়ারফোন",
+      "category": "audio",
+      "catLabel": "Audio & Headphones",
+      "price": 450,
+      "oldPrice": 690,
+      "rating": 4.9,
+      "reviews": 46,
+      "image": "/public/assets/products/audio_bundle.jpg",
+      "gallery": [
+        "/public/assets/products/audio_bundle.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 450,
+          "oldPrice": 690
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 608,
+          "oldPrice": 932
+        }
+      ],
+      "colors": [
+        "White",
+        "Black"
+      ],
+      "specs": "Built-in DAC Chip Type-C Wired Earphones for Samsung, iPhone 15/16 & Pixel",
+      "description": "Built-in DAC Chip Type-C Wired Earphones for Samsung, iPhone 15/16 & Pixel. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 37,
+      "sortOrder": 24,
+      "badge": ""
+    },
+    {
+      "id": 25,
+      "name": "Bluetooth Headphones — ব্লুটুথ ওভার-ইয়ার হেডফোন",
+      "nameEn": "Bluetooth Headphones",
+      "nameBn": "ব্লুটুথ ওভার-ইয়ার হেডফোন",
+      "category": "audio",
+      "catLabel": "Audio & Headphones",
+      "price": 1350,
+      "oldPrice": 1890,
+      "rating": 5,
+      "reviews": 63,
+      "image": "/public/assets/products/headphones.jpg",
+      "gallery": [
+        "/public/assets/products/headphones.jpg",
+        "/public/assets/products/audio_bundle.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 1350,
+          "oldPrice": 1890
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 1823,
+          "oldPrice": 2552
+        }
+      ],
+      "colors": [
+        "Black",
+        "Royal Blue",
+        "White"
+      ],
+      "specs": "Foldable Soft Memory-Foam Over-Ear Wireless Bluetooth Headphones",
+      "description": "Foldable Soft Memory-Foam Over-Ear Wireless Bluetooth Headphones. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 22,
+      "sortOrder": 25,
+      "badge": ""
+    },
+    {
+      "id": 26,
+      "name": "Gaming Headphones — আরজিবি গেমিং হেডসেট ও মাইক",
+      "nameEn": "Gaming Headphones",
+      "nameBn": "আরজিবি গেমিং হেডসেট ও মাইক",
+      "category": "audio",
+      "catLabel": "Audio & Headphones",
+      "price": 1550,
+      "oldPrice": 2150,
+      "rating": 4.9,
+      "reviews": 80,
+      "image": "/public/assets/products/headphones.jpg",
+      "gallery": [
+        "/public/assets/products/headphones.jpg",
+        "/public/assets/products/audio_bundle.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 1550,
+          "oldPrice": 2150
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 2093,
+          "oldPrice": 2903
+        }
+      ],
+      "colors": [
+        "Black",
+        "Red"
+      ],
+      "specs": "Low-Latency Surround Gaming Headset with Detachable Noise-Cancel Mic",
+      "description": "Low-Latency Surround Gaming Headset with Detachable Noise-Cancel Mic. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 19,
+      "sortOrder": 26,
+      "badge": "GAMING"
+    },
+    {
+      "id": 27,
+      "name": "Bluetooth Speakers — ব্লুটুথ ওয়্যারলেস স্পিকার",
+      "nameEn": "Bluetooth Speakers",
+      "nameBn": "ব্লুটুথ ওয়্যারলেস স্পিকার",
+      "category": "audio",
+      "catLabel": "Audio & Headphones",
+      "price": 1290,
+      "oldPrice": 1790,
+      "rating": 4.9,
+      "reviews": 97,
+      "image": "/public/assets/products/bluetooth_speaker.jpg",
+      "gallery": [
+        "/public/assets/products/bluetooth_speaker.jpg",
+        "/public/assets/products/audio_bundle.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 1290,
+          "oldPrice": 1790
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 1742,
+          "oldPrice": 2417
+        }
+      ],
+      "colors": [
+        "Black",
+        "Royal Blue",
+        "Red"
+      ],
+      "specs": "10W Heavy Bass Stereo Bluetooth Speaker with FM, TF Card & Aux",
+      "description": "10W Heavy Bass Stereo Bluetooth Speaker with FM, TF Card & Aux. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 24,
+      "sortOrder": 27,
+      "badge": ""
+    },
+    {
+      "id": 28,
+      "name": "Portable Mini Speakers — পোর্টেবল মিনি পকেট স্পিকার",
+      "nameEn": "Portable Mini Speakers",
+      "nameBn": "পোর্টেবল মিনি পকেট স্পিকার",
+      "category": "audio",
+      "catLabel": "Audio & Headphones",
+      "price": 690,
+      "oldPrice": 990,
+      "rating": 5,
+      "reviews": 114,
+      "image": "/public/assets/products/bluetooth_speaker.jpg",
+      "gallery": [
+        "/public/assets/products/bluetooth_speaker.jpg",
+        "/public/assets/products/audio_bundle.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 690,
+          "oldPrice": 990
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 932,
+          "oldPrice": 1337
+        }
+      ],
+      "colors": [
+        "Black",
+        "Red",
+        "Royal Blue"
+      ],
+      "specs": "Compact Metal/Fabric Travel Mini Speaker with Strap & Clear Bass",
+      "description": "Compact Metal/Fabric Travel Mini Speaker with Strap & Clear Bass. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 32,
+      "sortOrder": 28,
+      "badge": ""
+    },
+    {
+      "id": 29,
+      "name": "Party Speakers — পার্টি আরজিবি বুস্ট স্পিকার",
+      "nameEn": "Party Speakers",
+      "nameBn": "পার্টি আরজিবি বুস্ট স্পিকার",
+      "category": "audio",
+      "catLabel": "Audio & Headphones",
+      "price": 2950,
+      "oldPrice": 3850,
+      "rating": 4.9,
+      "reviews": 131,
+      "image": "/public/assets/products/bluetooth_speaker.jpg",
+      "gallery": [
+        "/public/assets/products/bluetooth_speaker.jpg",
+        "/public/assets/products/audio_bundle.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 2950,
+          "oldPrice": 3850
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 3983,
+          "oldPrice": 5198
+        }
+      ],
+      "colors": [
+        "Black"
+      ],
+      "specs": "High-Power RGB LED Party Speaker with Mic Input & Dual Sub-Drivers",
+      "description": "High-Power RGB LED Party Speaker with Mic Input & Dual Sub-Drivers. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 11,
+      "sortOrder": 29,
+      "badge": "MEGA BASS"
+    },
+    {
+      "id": 30,
+      "name": "Silicone Back Cover — সফট সিলিকন মাইক্রোফাইবার ব্যাক কভার",
+      "nameEn": "Silicone Back Cover",
+      "nameBn": "সফট সিলিকন মাইক্রোফাইবার ব্যাক কভার",
+      "category": "protection",
+      "catLabel": "Protection & Cases",
+      "price": 280,
+      "oldPrice": 420,
+      "rating": 4.9,
+      "reviews": 148,
+      "image": "/public/assets/products/back_cover.jpg",
+      "gallery": [
+        "/public/assets/products/back_cover.jpg",
+        "/public/assets/products/protection_bundle.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 280,
+          "oldPrice": 420
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 378,
+          "oldPrice": 567
+        }
+      ],
+      "colors": [
+        "Black",
+        "Royal Blue",
+        "Red",
+        "White"
+      ],
+      "specs": "Anti-Fingerprint Liquid Silicone Case with Soft Microfiber Lining",
+      "description": "Anti-Fingerprint Liquid Silicone Case with Soft Microfiber Lining. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 75,
+      "sortOrder": 30,
+      "badge": ""
+    },
+    {
+      "id": 31,
+      "name": "Transparent Back Cover — ক্রিস্টাল ক্লিয়ার অ্যান্টি-ইয়েলো কভার",
+      "nameEn": "Transparent Back Cover",
+      "nameBn": "ক্রিস্টাল ক্লিয়ার অ্যান্টি-ইয়েলো কভার",
+      "category": "protection",
+      "catLabel": "Protection & Cases",
+      "price": 220,
+      "oldPrice": 350,
+      "rating": 5,
+      "reviews": 165,
+      "image": "/public/assets/products/back_cover.jpg",
+      "gallery": [
+        "/public/assets/products/back_cover.jpg",
+        "/public/assets/products/protection_bundle.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 220,
+          "oldPrice": 350
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 297,
+          "oldPrice": 473
+        }
+      ],
+      "colors": [
+        "Clear"
+      ],
+      "specs": "Non-Yellowing Hard Acrylic + Shock-Absorbing Clear TPU Back Cover",
+      "description": "Non-Yellowing Hard Acrylic + Shock-Absorbing Clear TPU Back Cover. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 80,
+      "sortOrder": 31,
+      "badge": ""
+    },
+    {
+      "id": 32,
+      "name": "Leather Back Cover — প্রিমিয়াম পিইউ লেদার ব্যাক কভার",
+      "nameEn": "Leather Back Cover",
+      "nameBn": "প্রিমিয়াম পিইউ লেদার ব্যাক কভার",
+      "category": "protection",
+      "catLabel": "Protection & Cases",
+      "price": 450,
+      "oldPrice": 680,
+      "rating": 4.9,
+      "reviews": 182,
+      "image": "/public/assets/products/back_cover.jpg",
+      "gallery": [
+        "/public/assets/products/back_cover.jpg",
+        "/public/assets/products/protection_bundle.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 450,
+          "oldPrice": 680
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 608,
+          "oldPrice": 918
+        }
+      ],
+      "colors": [
+        "Black",
+        "Brown",
+        "Royal Blue"
+      ],
+      "specs": "Luxury Textured Leather Case with Metallic Camera Bezel & Buttons",
+      "description": "Luxury Textured Leather Case with Metallic Camera Bezel & Buttons. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 30,
+      "sortOrder": 32,
+      "badge": ""
+    },
+    {
+      "id": 33,
+      "name": "Shockproof Case — শকপ্রুফ এয়ারব্যাগ কর্নার কেস",
+      "nameEn": "Shockproof Case",
+      "nameBn": "শকপ্রুফ এয়ারব্যাগ কর্নার কেস",
+      "category": "protection",
+      "catLabel": "Protection & Cases",
+      "price": 350,
+      "oldPrice": 520,
+      "rating": 4.9,
+      "reviews": 199,
+      "image": "/public/assets/products/protection_bundle.jpg",
+      "gallery": [
+        "/public/assets/products/protection_bundle.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 350,
+          "oldPrice": 520
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 473,
+          "oldPrice": 702
+        }
+      ],
+      "colors": [
+        "Black",
+        "Clear",
+        "Royal Blue"
+      ],
+      "specs": "Military-Grade 4-Corner Drop-Protection Bumper Case",
+      "description": "Military-Grade 4-Corner Drop-Protection Bumper Case. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 46,
+      "sortOrder": 33,
+      "badge": ""
+    },
+    {
+      "id": 34,
+      "name": "Armor Case — রাগেড আর্মার হেভি-ডিউটি রিং কেস",
+      "nameEn": "Armor Case",
+      "nameBn": "রাগেড আর্মার হেভি-ডিউটি রিং কেস",
+      "category": "protection",
+      "catLabel": "Protection & Cases",
+      "price": 420,
+      "oldPrice": 620,
+      "rating": 5,
+      "reviews": 216,
+      "image": "/public/assets/products/back_cover.jpg",
+      "gallery": [
+        "/public/assets/products/back_cover.jpg",
+        "/public/assets/products/protection_bundle.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 420,
+          "oldPrice": 620
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 567,
+          "oldPrice": 837
+        }
+      ],
+      "colors": [
+        "Black",
+        "Red",
+        "Royal Blue"
+      ],
+      "specs": "Heavy-Duty Kickstand Magnetic Ring Armor Protection Case",
+      "description": "Heavy-Duty Kickstand Magnetic Ring Armor Protection Case. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 39,
+      "sortOrder": 34,
+      "badge": "RUGGED"
+    },
+    {
+      "id": 35,
+      "name": "MagSafe Case — ম্যাগসেফ ম্যাগনেটিক রিং কেস",
+      "nameEn": "MagSafe Case",
+      "nameBn": "ম্যাগসেফ ম্যাগনেটিক রিং কেস",
+      "category": "protection",
+      "catLabel": "Protection & Cases",
+      "price": 490,
+      "oldPrice": 750,
+      "rating": 4.9,
+      "reviews": 43,
+      "image": "/public/assets/products/back_cover.jpg",
+      "gallery": [
+        "/public/assets/products/back_cover.jpg",
+        "/public/assets/products/protection_bundle.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 490,
+          "oldPrice": 750
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 662,
+          "oldPrice": 1013
+        }
+      ],
+      "colors": [
+        "Clear",
+        "Black",
+        "Royal Blue"
+      ],
+      "specs": "Strong N52 Magnetic Wireless Charging Case with Lens Rim",
+      "description": "Strong N52 Magnetic Wireless Charging Case with Lens Rim. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 42,
+      "sortOrder": 35,
+      "badge": "MAGSAFE"
+    },
+    {
+      "id": 36,
+      "name": "Designer Phone Case — ডিজাইনার ট্রেন্ডি প্রিন্টেড কভার",
+      "nameEn": "Designer Phone Case",
+      "nameBn": "ডিজাইনার ট্রেন্ডি প্রিন্টেড কভার",
+      "category": "protection",
+      "catLabel": "Protection & Cases",
+      "price": 320,
+      "oldPrice": 480,
+      "rating": 4.9,
+      "reviews": 60,
+      "image": "/public/assets/products/back_cover.jpg",
+      "gallery": [
+        "/public/assets/products/back_cover.jpg",
+        "/public/assets/products/protection_bundle.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 320,
+          "oldPrice": 480
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 432,
+          "oldPrice": 648
+        }
+      ],
+      "colors": [
+        "Multi",
+        "Royal Blue",
+        "Red"
+      ],
+      "specs": "Artistic Matte Printed Fashion Phone Cover (All Popular Models)",
+      "description": "Artistic Matte Printed Fashion Phone Cover (All Popular Models). হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 48,
+      "sortOrder": 36,
+      "badge": ""
+    },
+    {
+      "id": 37,
+      "name": "HD Tempered Glass — এইচডি ফুল-গ্লু টেম্পার্ড গ্লাস",
+      "nameEn": "HD Tempered Glass",
+      "nameBn": "এইচডি ফুল-গ্লু টেম্পার্ড গ্লাস",
+      "category": "protection",
+      "catLabel": "Protection & Cases",
+      "price": 180,
+      "oldPrice": 290,
+      "rating": 5,
+      "reviews": 77,
+      "image": "/public/assets/products/tempered_glass.jpg",
+      "gallery": [
+        "/public/assets/products/tempered_glass.jpg",
+        "/public/assets/products/protection_bundle.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 180,
+          "oldPrice": 290
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 243,
+          "oldPrice": 392
+        }
+      ],
+      "colors": [
+        "Clear"
+      ],
+      "specs": "9H 2.5D Edge-to-Edge Clear HD Tempered Screen Protector",
+      "description": "9H 2.5D Edge-to-Edge Clear HD Tempered Screen Protector. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 95,
+      "sortOrder": 37,
+      "badge": "TOP PICK"
+    },
+    {
+      "id": 38,
+      "name": "Matte Screen Protector — ম্যাট অ্যান্টি-গ্লেয়ার গেমিং গ্লাস",
+      "nameEn": "Matte Screen Protector",
+      "nameBn": "ম্যাট অ্যান্টি-গ্লেয়ার গেমিং গ্লাস",
+      "category": "protection",
+      "catLabel": "Protection & Cases",
+      "price": 220,
+      "oldPrice": 340,
+      "rating": 4.9,
+      "reviews": 94,
+      "image": "/public/assets/products/tempered_glass.jpg",
+      "gallery": [
+        "/public/assets/products/tempered_glass.jpg",
+        "/public/assets/products/protection_bundle.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 220,
+          "oldPrice": 340
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 297,
+          "oldPrice": 459
+        }
+      ],
+      "colors": [
+        "Matte"
+      ],
+      "specs": "Zero-Fingerprint Silky Smooth Matte Tempered Glass for Gaming",
+      "description": "Zero-Fingerprint Silky Smooth Matte Tempered Glass for Gaming. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 52,
+      "sortOrder": 38,
+      "badge": "GAMING GLASS"
+    },
+    {
+      "id": 39,
+      "name": "Privacy Glass — প্রাইভেসি অ্যান্টি-স্পাই গ্লাস",
+      "nameEn": "Privacy Glass",
+      "nameBn": "প্রাইভেসি অ্যান্টি-স্পাই গ্লাস",
+      "category": "protection",
+      "catLabel": "Protection & Cases",
+      "price": 280,
+      "oldPrice": 450,
+      "rating": 4.9,
+      "reviews": 111,
+      "image": "/public/assets/products/tempered_glass.jpg",
+      "gallery": [
+        "/public/assets/products/tempered_glass.jpg",
+        "/public/assets/products/protection_bundle.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 280,
+          "oldPrice": 450
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 378,
+          "oldPrice": 608
+        }
+      ],
+      "colors": [
+        "Black Tint"
+      ],
+      "specs": "28-Degree Anti-Peep Side Privacy Protection Tempered Glass",
+      "description": "28-Degree Anti-Peep Side Privacy Protection Tempered Glass. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 47,
+      "sortOrder": 39,
+      "badge": "PRIVACY"
+    },
+    {
+      "id": 40,
+      "name": "UV Curved Glass — ইউভি (UV) কার্ভড এজ ফুল গ্লাস",
+      "nameEn": "UV Curved Glass",
+      "nameBn": "ইউভি (UV) কার্ভড এজ ফুল গ্লাস",
+      "category": "protection",
+      "catLabel": "Protection & Cases",
+      "price": 390,
+      "oldPrice": 580,
+      "rating": 5,
+      "reviews": 128,
+      "image": "/public/assets/products/tempered_glass.jpg",
+      "gallery": [
+        "/public/assets/products/tempered_glass.jpg",
+        "/public/assets/products/protection_bundle.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 390,
+          "oldPrice": 580
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 527,
+          "oldPrice": 783
+        }
+      ],
+      "colors": [
+        "Clear"
+      ],
+      "specs": "Curved OLED Screen Full Liquid UV Glass with UV Curing Lamp Included",
+      "description": "Curved OLED Screen Full Liquid UV Glass with UV Curing Lamp Included. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 29,
+      "sortOrder": 40,
+      "badge": ""
+    },
+    {
+      "id": 41,
+      "name": "Hydrogel Film — হাইড্রোজেল ফ্লেক্সিবল সেফটি ফিল্ম",
+      "nameEn": "Hydrogel Film",
+      "nameBn": "হাইড্রোজেল ফ্লেক্সিবল সেফটি ফিল্ম",
+      "category": "protection",
+      "catLabel": "Protection & Cases",
+      "price": 240,
+      "oldPrice": 380,
+      "rating": 4.9,
+      "reviews": 145,
+      "image": "/public/assets/products/protection_bundle.jpg",
+      "gallery": [
+        "/public/assets/products/protection_bundle.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 240,
+          "oldPrice": 380
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 324,
+          "oldPrice": 513
+        }
+      ],
+      "colors": [
+        "Clear",
+        "Matte"
+      ],
+      "specs": "Self-Healing Shatterproof TPU Hydrogel Membrane with Ultrasonic Touch",
+      "description": "Self-Healing Shatterproof TPU Hydrogel Membrane with Ultrasonic Touch. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 54,
+      "sortOrder": 41,
+      "badge": ""
+    },
+    {
+      "id": 42,
+      "name": "Camera Lens Protector — সফায়ার ক্যামেরা লেন্স প্রোটেক্টর",
+      "nameEn": "Camera Lens Protector",
+      "nameBn": "সফায়ার ক্যামেরা লেন্স প্রোটেক্টর",
+      "category": "protection",
+      "catLabel": "Protection & Cases",
+      "price": 190,
+      "oldPrice": 300,
+      "rating": 4.9,
+      "reviews": 162,
+      "image": "/public/assets/products/camera_lens.jpg",
+      "gallery": [
+        "/public/assets/products/camera_lens.jpg",
+        "/public/assets/products/protection_bundle.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 190,
+          "oldPrice": 300
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 257,
+          "oldPrice": 405
+        }
+      ],
+      "colors": [
+        "Black",
+        "Clear",
+        "Royal Blue"
+      ],
+      "specs": "9H Scratch-Proof Metal-Ring Individual Camera Lens Shield Set",
+      "description": "9H Scratch-Proof Metal-Ring Individual Camera Lens Shield Set. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 60,
+      "sortOrder": 42,
+      "badge": ""
+    },
+    {
+      "id": 43,
+      "name": "Back Skin — ৩এম টেক্সচার্ড ব্যাক স্কিন র‍্যাপ",
+      "nameEn": "Back Skin",
+      "nameBn": "৩এম টেক্সচার্ড ব্যাক স্কিন র‍্যাপ",
+      "category": "protection",
+      "catLabel": "Protection & Cases",
+      "price": 180,
+      "oldPrice": 280,
+      "rating": 5,
+      "reviews": 179,
+      "image": "/public/assets/products/protection_bundle.jpg",
+      "gallery": [
+        "/public/assets/products/protection_bundle.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 180,
+          "oldPrice": 280
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 243,
+          "oldPrice": 378
+        }
+      ],
+      "colors": [
+        "Carbon Black",
+        "Red",
+        "Royal Blue"
+      ],
+      "specs": "Zero-Residue 3M Carbon & Matte Back Body Wrap Sticker",
+      "description": "Zero-Residue 3M Carbon & Matte Back Body Wrap Sticker. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 50,
+      "sortOrder": 43,
+      "badge": ""
+    },
+    {
+      "id": 44,
+      "name": "Back Poly — ক্লিয়ার/ম্যাট ব্যাক প্রোটেক্টিভ পলি",
+      "nameEn": "Back Poly",
+      "nameBn": "ক্লিয়ার/ম্যাট ব্যাক প্রোটেক্টিভ পলি",
+      "category": "protection",
+      "catLabel": "Protection & Cases",
+      "price": 120,
+      "oldPrice": 200,
+      "rating": 4.9,
+      "reviews": 196,
+      "image": "/public/assets/products/protection_bundle.jpg",
+      "gallery": [
+        "/public/assets/products/protection_bundle.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 120,
+          "oldPrice": 200
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 162,
+          "oldPrice": 270
+        }
+      ],
+      "colors": [
+        "Clear",
+        "Matte"
+      ],
+      "specs": "Ultra-Thin Anti-Scratch Back Film Guard for Glass-Back Phones",
+      "description": "Ultra-Thin Anti-Scratch Back Film Guard for Glass-Back Phones. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 90,
+      "sortOrder": 44,
+      "badge": ""
+    },
+    {
+      "id": 45,
+      "name": "Desktop Phone Stand — ডেস্কটপ অ্যাডজাস্টেবল ফোন স্ট্যান্ড",
+      "nameEn": "Desktop Phone Stand",
+      "nameBn": "ডেস্কটপ অ্যাডজাস্টেবল ফোন স্ট্যান্ড",
+      "category": "stands",
+      "catLabel": "Stands & Holders",
+      "price": 290,
+      "oldPrice": 450,
+      "rating": 4.9,
+      "reviews": 213,
+      "image": "/public/assets/products/phone_stand.jpg",
+      "gallery": [
+        "/public/assets/products/phone_stand.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 290,
+          "oldPrice": 450
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 392,
+          "oldPrice": 608
+        }
+      ],
+      "colors": [
+        "Black",
+        "White"
+      ],
+      "specs": "Height & Angle Adjustable Non-Slip Desktop Mobile Stand",
+      "description": "Height & Angle Adjustable Non-Slip Desktop Mobile Stand. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 36,
+      "sortOrder": 45,
+      "badge": ""
+    },
+    {
+      "id": 46,
+      "name": "Foldable Phone Stand — পকেট ফোল্ডেবল স্ট্যান্ড",
+      "nameEn": "Foldable Phone Stand",
+      "nameBn": "পকেট ফোল্ডেবল স্ট্যান্ড",
+      "category": "stands",
+      "catLabel": "Stands & Holders",
+      "price": 220,
+      "oldPrice": 340,
+      "rating": 5,
+      "reviews": 40,
+      "image": "/public/assets/products/phone_stand.jpg",
+      "gallery": [
+        "/public/assets/products/phone_stand.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 220,
+          "oldPrice": 340
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 297,
+          "oldPrice": 459
+        }
+      ],
+      "colors": [
+        "Black",
+        "White",
+        "Royal Blue"
+      ],
+      "specs": "Lightweight Pocket-Size Foldable Stand for Study & Travel",
+      "description": "Lightweight Pocket-Size Foldable Stand for Study & Travel. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 48,
+      "sortOrder": 46,
+      "badge": ""
+    },
+    {
+      "id": 47,
+      "name": "Aluminum Phone Stand — অ্যালুমিনিয়াম মেটাল রোটেটিং স্ট্যান্ড",
+      "nameEn": "Aluminum Phone Stand",
+      "nameBn": "অ্যালুমিনিয়াম মেটাল রোটেটিং স্ট্যান্ড",
+      "category": "stands",
+      "catLabel": "Stands & Holders",
+      "price": 590,
+      "oldPrice": 850,
+      "rating": 4.9,
+      "reviews": 57,
+      "image": "/public/assets/products/phone_stand.jpg",
+      "gallery": [
+        "/public/assets/products/phone_stand.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 590,
+          "oldPrice": 850
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 797,
+          "oldPrice": 1148
+        }
+      ],
+      "colors": [
+        "Silver",
+        "Space Gray"
+      ],
+      "specs": "360° Rotating Solid CNC Aluminum Phone & Tablet Desk Stand",
+      "description": "360° Rotating Solid CNC Aluminum Phone & Tablet Desk Stand. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 25,
+      "sortOrder": 47,
+      "badge": "METAL PRO"
+    },
+    {
+      "id": 48,
+      "name": "Bike Phone Holder — বাইক ও সাইকেল মেটাল মোবাইল হোল্ডার",
+      "nameEn": "Bike Phone Holder",
+      "nameBn": "বাইক ও সাইকেল মেটাল মোবাইল হোল্ডার",
+      "category": "stands",
+      "catLabel": "Stands & Holders",
+      "price": 450,
+      "oldPrice": 680,
+      "rating": 4.9,
+      "reviews": 74,
+      "image": "/public/assets/products/phone_stand.jpg",
+      "gallery": [
+        "/public/assets/products/phone_stand.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 450,
+          "oldPrice": 680
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 608,
+          "oldPrice": 918
+        }
+      ],
+      "colors": [
+        "Black",
+        "Red"
+      ],
+      "specs": "Vibration-Free 4-Claw Lock Bike Handlebar Phone Mount",
+      "description": "Vibration-Free 4-Claw Lock Bike Handlebar Phone Mount. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 31,
+      "sortOrder": 48,
+      "badge": "RIDER PICK"
+    },
+    {
+      "id": 49,
+      "name": "Waterproof Bike Mount — ওয়াটারপ্রুফ রেইন-প্রুফ বাইক পাউচ মাউন্ট",
+      "nameEn": "Waterproof Bike Mount",
+      "nameBn": "ওয়াটারপ্রুফ রেইন-প্রুফ বাইক পাউচ মাউন্ট",
+      "category": "stands",
+      "catLabel": "Stands & Holders",
+      "price": 550,
+      "oldPrice": 790,
+      "rating": 5,
+      "reviews": 91,
+      "image": "/public/assets/products/waterproof_pouch.jpg",
+      "gallery": [
+        "/public/assets/products/waterproof_pouch.jpg",
+        "/public/assets/products/phone_stand.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 550,
+          "oldPrice": 790
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 743,
+          "oldPrice": 1067
+        }
+      ],
+      "colors": [
+        "Black"
+      ],
+      "specs": "Touch-Sensitive Zipper Rainproof Helmet/Handlebar Bike Case Mount",
+      "description": "Touch-Sensitive Zipper Rainproof Helmet/Handlebar Bike Case Mount. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 23,
+      "sortOrder": 49,
+      "badge": ""
+    },
+    {
+      "id": 50,
+      "name": "Car Phone Holder — ড্যাশবোর্ড ও উইন্ডশিল্ড কার হোল্ডার",
+      "nameEn": "Car Phone Holder",
+      "nameBn": "ড্যাশবোর্ড ও উইন্ডশিল্ড কার হোল্ডার",
+      "category": "stands",
+      "catLabel": "Stands & Holders",
+      "price": 420,
+      "oldPrice": 650,
+      "rating": 4.9,
+      "reviews": 108,
+      "image": "/public/assets/products/car_charger.jpg",
+      "gallery": [
+        "/public/assets/products/car_charger.jpg",
+        "/public/assets/products/phone_stand.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 420,
+          "oldPrice": 650
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 567,
+          "oldPrice": 878
+        }
+      ],
+      "colors": [
+        "Black"
+      ],
+      "specs": "360° Vacuum Suction Cup + Air Vent Clamp Car Phone Holder",
+      "description": "360° Vacuum Suction Cup + Air Vent Clamp Car Phone Holder. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 29,
+      "sortOrder": 50,
+      "badge": ""
+    },
+    {
+      "id": 51,
+      "name": "Pop Socket — ৩ডি স্টাইলিশ পপ সকেট গ্রিপ",
+      "nameEn": "Pop Socket",
+      "nameBn": "৩ডি স্টাইলিশ পপ সকেট গ্রিপ",
+      "category": "stands",
+      "catLabel": "Stands & Holders",
+      "price": 110,
+      "oldPrice": 180,
+      "rating": 4.9,
+      "reviews": 125,
+      "image": "/public/assets/products/phone_stand.jpg",
+      "gallery": [
+        "/public/assets/products/phone_stand.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 110,
+          "oldPrice": 180
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 149,
+          "oldPrice": 243
+        }
+      ],
+      "colors": [
+        "Black",
+        "Royal Blue",
+        "Red"
+      ],
+      "specs": "Expandable One-Hand Grip & Mini Kickstand Pop Socket",
+      "description": "Expandable One-Hand Grip & Mini Kickstand Pop Socket. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 70,
+      "sortOrder": 51,
+      "badge": ""
+    },
+    {
+      "id": 52,
+      "name": "Ring Holder — ৩৬০° ম্যাগনেটিক ফিঙ্গার রিং হোল্ডার",
+      "nameEn": "Ring Holder",
+      "nameBn": "৩৬০° ম্যাগনেটিক ফিঙ্গার রিং হোল্ডার",
+      "category": "stands",
+      "catLabel": "Stands & Holders",
+      "price": 160,
+      "oldPrice": 260,
+      "rating": 5,
+      "reviews": 142,
+      "image": "/public/assets/products/phone_stand.jpg",
+      "gallery": [
+        "/public/assets/products/phone_stand.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 160,
+          "oldPrice": 260
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 216,
+          "oldPrice": 351
+        }
+      ],
+      "colors": [
+        "Black",
+        "Royal Blue",
+        "Red"
+      ],
+      "specs": "Ultra-Thin Metal Finger Ring Kickstand Compatible with Car Mounts",
+      "description": "Ultra-Thin Metal Finger Ring Kickstand Compatible with Car Mounts. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 55,
+      "sortOrder": 52,
+      "badge": ""
+    },
+    {
+      "id": 53,
+      "name": "Mini Tripod — মিনি টেবিলটপ ও হ্যান্ডহেল্ড ট্রাইপড",
+      "nameEn": "Mini Tripod",
+      "nameBn": "মিনি টেবিলটপ ও হ্যান্ডহেল্ড ট্রাইপড",
+      "category": "stands",
+      "catLabel": "Stands & Holders",
+      "price": 320,
+      "oldPrice": 480,
+      "rating": 4.9,
+      "reviews": 159,
+      "image": "/public/assets/products/phone_stand.jpg",
+      "gallery": [
+        "/public/assets/products/phone_stand.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 320,
+          "oldPrice": 480
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 432,
+          "oldPrice": 648
+        }
+      ],
+      "colors": [
+        "Black"
+      ],
+      "specs": "Compact 3-Leg Desk Tripod + 360 Ball Head & Phone Clip",
+      "description": "Compact 3-Leg Desk Tripod + 360 Ball Head & Phone Clip. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 34,
+      "sortOrder": 53,
+      "badge": ""
+    },
+    {
+      "id": 54,
+      "name": "Gorilla Pod — অক্টোপাস ফ্লেক্সিবল গরিলা পড ট্রাইপড",
+      "nameEn": "Gorilla Pod",
+      "nameBn": "অক্টোপাস ফ্লেক্সিবল গরিলা পড ট্রাইপড",
+      "category": "stands",
+      "catLabel": "Stands & Holders",
+      "price": 380,
+      "oldPrice": 560,
+      "rating": 4.9,
+      "reviews": 176,
+      "image": "/public/assets/products/phone_stand.jpg",
+      "gallery": [
+        "/public/assets/products/phone_stand.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 380,
+          "oldPrice": 560
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 513,
+          "oldPrice": 756
+        }
+      ],
+      "colors": [
+        "Black",
+        "Red"
+      ],
+      "specs": "Bendable Grip-Anywhere Sponge/ABS GorillaPod Tripod Stand",
+      "description": "Bendable Grip-Anywhere Sponge/ABS GorillaPod Tripod Stand. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 28,
+      "sortOrder": 54,
+      "badge": ""
+    },
+    {
+      "id": 55,
+      "name": "Bluetooth Selfie Stick — ব্লুটুথ সেলফি স্টিক + রিমোট ট্রাইপড",
+      "nameEn": "Bluetooth Selfie Stick",
+      "nameBn": "ব্লুটুথ সেলফি স্টিক + রিমোট ট্রাইপড",
+      "category": "stands",
+      "catLabel": "Stands & Holders",
+      "price": 490,
+      "oldPrice": 720,
+      "rating": 5,
+      "reviews": 193,
+      "image": "/public/assets/products/phone_stand.jpg",
+      "gallery": [
+        "/public/assets/products/phone_stand.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 490,
+          "oldPrice": 720
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 662,
+          "oldPrice": 972
+        }
+      ],
+      "colors": [
+        "Black",
+        "White"
+      ],
+      "specs": "Extendable Aluminum Selfie Stick with Integrated Tripod & Wireless Shutter",
+      "description": "Extendable Aluminum Selfie Stick with Integrated Tripod & Wireless Shutter. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 32,
+      "sortOrder": 55,
+      "badge": "2-IN-1"
+    },
+    {
+      "id": 56,
+      "name": "Ring Light — এলইডি স্টুডিও রিং লাইট (10\" / 12\")",
+      "nameEn": "Ring Light",
+      "nameBn": "এলইডি স্টুডিও রিং লাইট (10\" / 12\")",
+      "category": "stands",
+      "catLabel": "Stands & Holders",
+      "price": 890,
+      "oldPrice": 1290,
+      "rating": 4.9,
+      "reviews": 210,
+      "image": "/public/assets/products/phone_stand.jpg",
+      "gallery": [
+        "/public/assets/products/phone_stand.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 890,
+          "oldPrice": 1290
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 1202,
+          "oldPrice": 1742
+        }
+      ],
+      "colors": [
+        "White/Black"
+      ],
+      "specs": "3-Color Temperature Dimmable LED Ring Light with Floor Tripod Stand",
+      "description": "3-Color Temperature Dimmable LED Ring Light with Floor Tripod Stand. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 17,
+      "sortOrder": 56,
+      "badge": "CREATOR"
+    },
+    {
+      "id": 57,
+      "name": "MicroSD 16GB — মাইক্রোএসডি মেমোরি কার্ড ১৬ জিবি",
+      "nameEn": "MicroSD 16GB",
+      "nameBn": "মাইক্রোএসডি মেমোরি কার্ড ১৬ জিবি",
+      "category": "storage",
+      "catLabel": "Storage & Memory",
+      "price": 350,
+      "oldPrice": 480,
+      "rating": 4.9,
+      "reviews": 37,
+      "image": "/public/assets/products/microsd_otg.jpg",
+      "gallery": [
+        "/public/assets/products/microsd_otg.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 350,
+          "oldPrice": 480
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 473,
+          "oldPrice": 648
+        }
+      ],
+      "colors": [
+        "Original"
+      ],
+      "specs": "Class 10 UHS-I Genuine 16GB High-Speed MicroSD Card",
+      "description": "Class 10 UHS-I Genuine 16GB High-Speed MicroSD Card. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 45,
+      "sortOrder": 57,
+      "badge": ""
+    },
+    {
+      "id": 58,
+      "name": "MicroSD 32GB — মাইক্রোএসডি মেমোরি কার্ড ৩২ জিবি",
+      "nameEn": "MicroSD 32GB",
+      "nameBn": "মাইক্রোএসডি মেমোরি কার্ড ৩২ জিবি",
+      "category": "storage",
+      "catLabel": "Storage & Memory",
+      "price": 450,
+      "oldPrice": 620,
+      "rating": 5,
+      "reviews": 54,
+      "image": "/public/assets/products/microsd_otg.jpg",
+      "gallery": [
+        "/public/assets/products/microsd_otg.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 450,
+          "oldPrice": 620
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 608,
+          "oldPrice": 837
+        }
+      ],
+      "colors": [
+        "Original"
+      ],
+      "specs": "Class 10 UHS-I 100MB/s 32GB MicroSDHC Card with Warranty",
+      "description": "Class 10 UHS-I 100MB/s 32GB MicroSDHC Card with Warranty. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 52,
+      "sortOrder": 58,
+      "badge": ""
+    },
+    {
+      "id": 59,
+      "name": "MicroSD 64GB — মাইক্রোএসডি মেমোরি কার্ড ৬৪ জিবি (4K)",
+      "nameEn": "MicroSD 64GB",
+      "nameBn": "মাইক্রোএসডি মেমোরি কার্ড ৬৪ জিবি (4K)",
+      "category": "storage",
+      "catLabel": "Storage & Memory",
+      "price": 680,
+      "oldPrice": 920,
+      "rating": 4.9,
+      "reviews": 71,
+      "image": "/public/assets/products/microsd_otg.jpg",
+      "gallery": [
+        "/public/assets/products/microsd_otg.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 680,
+          "oldPrice": 920
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 918,
+          "oldPrice": 1242
+        }
+      ],
+      "colors": [
+        "Original"
+      ],
+      "specs": "U3 A1 V30 64GB High-Speed MicroSDXC Card for Phones & CC Cameras",
+      "description": "U3 A1 V30 64GB High-Speed MicroSDXC Card for Phones & CC Cameras. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 46,
+      "sortOrder": 59,
+      "badge": "BEST VALUE"
+    },
+    {
+      "id": 60,
+      "name": "MicroSD 128GB — মাইক্রোএসডি মেমোরি কার্ড ১২৮ জিবি (Pro)",
+      "nameEn": "MicroSD 128GB",
+      "nameBn": "মাইক্রোএসডি মেমোরি কার্ড ১২৮ জিবি (Pro)",
+      "category": "storage",
+      "catLabel": "Storage & Memory",
+      "price": 1150,
+      "oldPrice": 1490,
+      "rating": 4.9,
+      "reviews": 88,
+      "image": "/public/assets/products/microsd_otg.jpg",
+      "gallery": [
+        "/public/assets/products/microsd_otg.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 1150,
+          "oldPrice": 1490
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 1553,
+          "oldPrice": 2012
+        }
+      ],
+      "colors": [
+        "Original"
+      ],
+      "specs": "128GB High-Endurance U3 A2 Memory Card for 4K Video & Gaming",
+      "description": "128GB High-Endurance U3 A2 Memory Card for 4K Video & Gaming. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 31,
+      "sortOrder": 60,
+      "badge": "POPULAR"
+    },
+    {
+      "id": 61,
+      "name": "MicroSD 256GB — মাইক্রোএসডি মেমোরি কার্ড ২৫৬ জিবি (Ultra)",
+      "nameEn": "MicroSD 256GB",
+      "nameBn": "মাইক্রোএসডি মেমোরি কার্ড ২৫৬ জিবি (Ultra)",
+      "category": "storage",
+      "catLabel": "Storage & Memory",
+      "price": 2150,
+      "oldPrice": 2750,
+      "rating": 5,
+      "reviews": 105,
+      "image": "/public/assets/products/microsd_otg.jpg",
+      "gallery": [
+        "/public/assets/products/microsd_otg.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 2150,
+          "oldPrice": 2750
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 2903,
+          "oldPrice": 3713
+        }
+      ],
+      "colors": [
+        "Original"
+      ],
+      "specs": "256GB Extreme Speed MicroSDXC Card (Up to 150MB/s Read)",
+      "description": "256GB Extreme Speed MicroSDXC Card (Up to 150MB/s Read). হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 16,
+      "sortOrder": 61,
+      "badge": "ULTRA"
+    },
+    {
+      "id": 62,
+      "name": "USB Pen Drive — ইউএসবি ৩.২ হাই-স্পিড পেন ড্রাইভ (32GB/64GB)",
+      "nameEn": "USB Pen Drive",
+      "nameBn": "ইউএসবি ৩.২ হাই-স্পিড পেন ড্রাইভ (32GB/64GB)",
+      "category": "storage",
+      "catLabel": "Storage & Memory",
+      "price": 520,
+      "oldPrice": 750,
+      "rating": 4.9,
+      "reviews": 122,
+      "image": "/public/assets/products/microsd_otg.jpg",
+      "gallery": [
+        "/public/assets/products/microsd_otg.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 520,
+          "oldPrice": 750
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 702,
+          "oldPrice": 1013
+        }
+      ],
+      "colors": [
+        "Silver",
+        "Black"
+      ],
+      "specs": "Waterproof Metal Body USB 3.2 Gen 1 High-Speed Pen Drive",
+      "description": "Waterproof Metal Body USB 3.2 Gen 1 High-Speed Pen Drive. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 38,
+      "sortOrder": 62,
+      "badge": ""
+    },
+    {
+      "id": 63,
+      "name": "Type-C OTG Pen Drive — টাইপ-সি ওটিজি পেন ড্রাইভ (64GB/128GB)",
+      "nameEn": "Type-C OTG Pen Drive",
+      "nameBn": "টাইপ-সি ওটিজি পেন ড্রাইভ (64GB/128GB)",
+      "category": "storage",
+      "catLabel": "Storage & Memory",
+      "price": 790,
+      "oldPrice": 1090,
+      "rating": 4.9,
+      "reviews": 139,
+      "image": "/public/assets/products/microsd_otg.jpg",
+      "gallery": [
+        "/public/assets/products/microsd_otg.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 790,
+          "oldPrice": 1090
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 1067,
+          "oldPrice": 1472
+        }
+      ],
+      "colors": [
+        "Silver",
+        "Black"
+      ],
+      "specs": "Dual-Connector USB-C & USB-A High-Speed Phone/PC Pen Drive",
+      "description": "Dual-Connector USB-C & USB-A High-Speed Phone/PC Pen Drive. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 29,
+      "sortOrder": 63,
+      "badge": "PHONE READY"
+    },
+    {
+      "id": 64,
+      "name": "Dual USB Pen Drive — ডুয়াল ইউএসবি স্মার্টফোন ফ্ল্যাশ ড্রাইভ",
+      "nameEn": "Dual USB Pen Drive",
+      "nameBn": "ডুয়াল ইউএসবি স্মার্টফোন ফ্ল্যাশ ড্রাইভ",
+      "category": "storage",
+      "catLabel": "Storage & Memory",
+      "price": 690,
+      "oldPrice": 950,
+      "rating": 5,
+      "reviews": 156,
+      "image": "/public/assets/products/microsd_otg.jpg",
+      "gallery": [
+        "/public/assets/products/microsd_otg.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 690,
+          "oldPrice": 950
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 932,
+          "oldPrice": 1283
+        }
+      ],
+      "colors": [
+        "Black",
+        "Silver"
+      ],
+      "specs": "360° Swivel Dual Drive for Direct Phone Photo & File Backup",
+      "description": "360° Swivel Dual Drive for Direct Phone Photo & File Backup. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 26,
+      "sortOrder": 64,
+      "badge": ""
+    },
+    {
+      "id": 65,
+      "name": "Card Reader — অল-ইন-ওয়ান মেমোরি কার্ড রিডার",
+      "nameEn": "Card Reader",
+      "nameBn": "অল-ইন-ওয়ান মেমোরি কার্ড রিডার",
+      "category": "storage",
+      "catLabel": "Storage & Memory",
+      "price": 180,
+      "oldPrice": 280,
+      "rating": 4.9,
+      "reviews": 173,
+      "image": "/public/assets/products/converter_adapter.jpg",
+      "gallery": [
+        "/public/assets/products/converter_adapter.jpg",
+        "/public/assets/products/microsd_otg.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 180,
+          "oldPrice": 280
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 243,
+          "oldPrice": 378
+        }
+      ],
+      "colors": [
+        "Black",
+        "White"
+      ],
+      "specs": "High-Speed USB 3.0 MicroSD/SD Compact Card Reader",
+      "description": "High-Speed USB 3.0 MicroSD/SD Compact Card Reader. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 55,
+      "sortOrder": 65,
+      "badge": ""
+    },
+    {
+      "id": 66,
+      "name": "Multi-Port Card Reader — মাল্টি-পোর্ট টাইপ-সি ও ইউএসবি কার্ড রিডার হাব",
+      "nameEn": "Multi-Port Card Reader",
+      "nameBn": "মাল্টি-পোর্ট টাইপ-সি ও ইউএসবি কার্ড রিডার হাব",
+      "category": "storage",
+      "catLabel": "Storage & Memory",
+      "price": 490,
+      "oldPrice": 720,
+      "rating": 4.9,
+      "reviews": 190,
+      "image": "/public/assets/products/converter_adapter.jpg",
+      "gallery": [
+        "/public/assets/products/converter_adapter.jpg",
+        "/public/assets/products/microsd_otg.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 490,
+          "oldPrice": 720
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 662,
+          "oldPrice": 972
+        }
+      ],
+      "colors": [
+        "Space Gray"
+      ],
+      "specs": "SD + TF + USB 3.0 3-in-1 Type-C & USB-A Universal Card Reader",
+      "description": "SD + TF + USB 3.0 3-in-1 Type-C & USB-A Universal Card Reader. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 24,
+      "sortOrder": 66,
+      "badge": ""
+    },
+    {
+      "id": 67,
+      "name": "Gaming Finger Sleeves — সুপার-সিলভার প্রো গেমিং ফিঙ্গার স্লিভস",
+      "nameEn": "Gaming Finger Sleeves",
+      "nameBn": "সুপার-সিলভার প্রো গেমিং ফিঙ্গার স্লিভস",
+      "category": "gaming",
+      "catLabel": "Gaming Accessories",
+      "price": 110,
+      "oldPrice": 180,
+      "rating": 5,
+      "reviews": 207,
+      "image": "/public/assets/products/phone_cooler.jpg",
+      "gallery": [
+        "/public/assets/products/phone_cooler.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 110,
+          "oldPrice": 180
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 149,
+          "oldPrice": 243
+        }
+      ],
+      "colors": [
+        "Black/Blue",
+        "Black/Red"
+      ],
+      "specs": "24-Needle Superconductive Silver Fiber Ultra-Sensitive Finger Sleeves (Pair)",
+      "description": "24-Needle Superconductive Silver Fiber Ultra-Sensitive Finger Sleeves (Pair). হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 90,
+      "sortOrder": 67,
+      "badge": "SWEAT PROOF"
+    },
+    {
+      "id": 68,
+      "name": "PUBG Finger Sleeves — পাবজি মোবাইল প্রো অ্যান্টি-সোয়েট থাম্ব স্লিভস",
+      "nameEn": "PUBG Finger Sleeves",
+      "nameBn": "পাবজি মোবাইল প্রো অ্যান্টি-সোয়েট থাম্ব স্লিভস",
+      "category": "gaming",
+      "catLabel": "Gaming Accessories",
+      "price": 140,
+      "oldPrice": 220,
+      "rating": 4.9,
+      "reviews": 224,
+      "image": "/public/assets/products/phone_cooler.jpg",
+      "gallery": [
+        "/public/assets/products/phone_cooler.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 140,
+          "oldPrice": 220
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 189,
+          "oldPrice": 297
+        }
+      ],
+      "colors": [
+        "Yellow/Black",
+        "Blue/Black"
+      ],
+      "specs": "Zero-Friction Seamless Esports Thumb Sleeves for PUBG Mobile",
+      "description": "Zero-Friction Seamless Esports Thumb Sleeves for PUBG Mobile. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 78,
+      "sortOrder": 68,
+      "badge": "ESPORTS"
+    },
+    {
+      "id": 69,
+      "name": "Free Fire Finger Sleeves — ফ্রি ফায়ার হেডশট প্রিসিশন ফিঙ্গার স্লিভস",
+      "nameEn": "Free Fire Finger Sleeves",
+      "nameBn": "ফ্রি ফায়ার হেডশট প্রিসিশন ফিঙ্গার স্লিভস",
+      "category": "gaming",
+      "catLabel": "Gaming Accessories",
+      "price": 130,
+      "oldPrice": 210,
+      "rating": 4.9,
+      "reviews": 51,
+      "image": "/public/assets/products/phone_cooler.jpg",
+      "gallery": [
+        "/public/assets/products/phone_cooler.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 130,
+          "oldPrice": 210
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 176,
+          "oldPrice": 284
+        }
+      ],
+      "colors": [
+        "Red/Black",
+        "White/Red"
+      ],
+      "specs": "Ultra-Thin 0.15mm High-Response Finger Sleeves for Fast Drag Headshots",
+      "description": "Ultra-Thin 0.15mm High-Response Finger Sleeves for Fast Drag Headshots. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 82,
+      "sortOrder": 69,
+      "badge": "HEADSHOT"
+    },
+    {
+      "id": 70,
+      "name": "Mobile Cooling Fan — হাই-স্পিড আরজিবি মোবাইল কুলিং ফ্যান",
+      "nameEn": "Mobile Cooling Fan",
+      "nameBn": "হাই-স্পিড আরজিবি মোবাইল কুলিং ফ্যান",
+      "category": "gaming",
+      "catLabel": "Gaming Accessories",
+      "price": 550,
+      "oldPrice": 820,
+      "rating": 5,
+      "reviews": 68,
+      "image": "/public/assets/products/phone_cooler.jpg",
+      "gallery": [
+        "/public/assets/products/phone_cooler.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 550,
+          "oldPrice": 820
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 743,
+          "oldPrice": 1107
+        }
+      ],
+      "colors": [
+        "Black",
+        "White"
+      ],
+      "specs": "Clip-On Quiet 7-Blade RGB Gaming Cooling Fan with USB Power",
+      "description": "Clip-On Quiet 7-Blade RGB Gaming Cooling Fan with USB Power. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 30,
+      "sortOrder": 70,
+      "badge": ""
+    },
+    {
+      "id": 71,
+      "name": "Semiconductor Phone Cooler — পেল্টিয়ার সেমিকন্ডাক্টর ফ্রিজিং ফোন কুলার",
+      "nameEn": "Semiconductor Phone Cooler",
+      "nameBn": "পেল্টিয়ার সেমিকন্ডাক্টর ফ্রিজিং ফোন কুলার",
+      "category": "gaming",
+      "catLabel": "Gaming Accessories",
+      "price": 1190,
+      "oldPrice": 1650,
+      "rating": 4.9,
+      "reviews": 85,
+      "image": "/public/assets/products/phone_cooler.jpg",
+      "gallery": [
+        "/public/assets/products/phone_cooler.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 1190,
+          "oldPrice": 1650
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 1607,
+          "oldPrice": 2228
+        }
+      ],
+      "colors": [
+        "Black",
+        "Silver"
+      ],
+      "specs": "Tec Peltier Chip Instant Ice-Cold Phone Radiator with Temperature LED",
+      "description": "Tec Peltier Chip Instant Ice-Cold Phone Radiator with Temperature LED. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 22,
+      "sortOrder": 71,
+      "badge": "ICE FREEZE"
+    },
+    {
+      "id": 72,
+      "name": "Gaming Triggers — L1 R1 মেকানিক্যাল ৪-ফিঙ্গার গেমিং ট্রিগার",
+      "nameEn": "Gaming Triggers",
+      "nameBn": "L1 R1 মেকানিক্যাল ৪-ফিঙ্গার গেমিং ট্রিগার",
+      "category": "gaming",
+      "catLabel": "Gaming Accessories",
+      "price": 290,
+      "oldPrice": 450,
+      "rating": 4.9,
+      "reviews": 102,
+      "image": "/public/assets/products/phone_cooler.jpg",
+      "gallery": [
+        "/public/assets/products/phone_cooler.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 290,
+          "oldPrice": 450
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 392,
+          "oldPrice": 608
+        }
+      ],
+      "colors": [
+        "Black",
+        "Red"
+      ],
+      "specs": "Clicky Mouse-Switch Alloy Mechanical Gaming Triggers (Pair)",
+      "description": "Clicky Mouse-Switch Alloy Mechanical Gaming Triggers (Pair). হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 41,
+      "sortOrder": 72,
+      "badge": "ZERO DELAY"
+    },
+    {
+      "id": 73,
+      "name": "Mobile Gaming Controller — ওয়্যারলেস/ডাইরেক্ট মোবাইল গেমিং কন্ট্রোলার",
+      "nameEn": "Mobile Gaming Controller",
+      "nameBn": "ওয়্যারলেস/ডাইরেক্ট মোবাইল গেমিং কন্ট্রোলার",
+      "category": "gaming",
+      "catLabel": "Gaming Accessories",
+      "price": 1650,
+      "oldPrice": 2290,
+      "rating": 5,
+      "reviews": 119,
+      "image": "/public/assets/products/phone_cooler.jpg",
+      "gallery": [
+        "/public/assets/products/phone_cooler.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 1650,
+          "oldPrice": 2290
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 2228,
+          "oldPrice": 3092
+        }
+      ],
+      "colors": [
+        "Black",
+        "Red/Blue"
+      ],
+      "specs": "Ergonomic Telescopic Bluetooth/Type-C Smartphone Gamepad Controller",
+      "description": "Ergonomic Telescopic Bluetooth/Type-C Smartphone Gamepad Controller. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 14,
+      "sortOrder": 73,
+      "badge": "PRO PAD"
+    },
+    {
+      "id": 74,
+      "name": "Type-C to USB Adapter — টাইপ-সি টু ইউএসবি ৩.০ ওটিজি অ্যাডাপ্টার",
+      "nameEn": "Type-C to USB Adapter",
+      "nameBn": "টাইপ-সি টু ইউএসবি ৩.০ ওটিজি অ্যাডাপ্টার",
+      "category": "converters",
+      "catLabel": "Converters & Adapters",
+      "price": 180,
+      "oldPrice": 280,
+      "rating": 4.9,
+      "reviews": 136,
+      "image": "/public/assets/products/converter_adapter.jpg",
+      "gallery": [
+        "/public/assets/products/converter_adapter.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 180,
+          "oldPrice": 280
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 243,
+          "oldPrice": 378
+        }
+      ],
+      "colors": [
+        "Silver",
+        "Black"
+      ],
+      "specs": "5Gbps Aluminum Type-C Male to USB-A Female Data & Mouse/Keyboard Adapter",
+      "description": "5Gbps Aluminum Type-C Male to USB-A Female Data & Mouse/Keyboard Adapter. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 60,
+      "sortOrder": 74,
+      "badge": ""
+    },
+    {
+      "id": 75,
+      "name": "Micro USB to Type-C Adapter — মাইক্রো ইউএসবি টু টাইপ-সি কনভার্টার",
+      "nameEn": "Micro USB to Type-C Adapter",
+      "nameBn": "মাইক্রো ইউএসবি টু টাইপ-সি কনভার্টার",
+      "category": "converters",
+      "catLabel": "Converters & Adapters",
+      "price": 120,
+      "oldPrice": 200,
+      "rating": 4.9,
+      "reviews": 153,
+      "image": "/public/assets/products/converter_adapter.jpg",
+      "gallery": [
+        "/public/assets/products/converter_adapter.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 120,
+          "oldPrice": 200
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 162,
+          "oldPrice": 270
+        }
+      ],
+      "colors": [
+        "Black",
+        "White"
+      ],
+      "specs": "Compact Adapter to Use Old Micro-USB Chargers on Type-C Phones",
+      "description": "Compact Adapter to Use Old Micro-USB Chargers on Type-C Phones. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 65,
+      "sortOrder": 75,
+      "badge": ""
+    },
+    {
+      "id": 76,
+      "name": "Lightning to USB Adapter — আইফোন লাইটনিং টু ইউএসবি ক্যামেরা/ওটিজি অ্যাডাপ্টার",
+      "nameEn": "Lightning to USB Adapter",
+      "nameBn": "আইফোন লাইটনিং টু ইউএসবি ক্যামেরা/ওটিজি অ্যাডাপ্টার",
+      "category": "converters",
+      "catLabel": "Converters & Adapters",
+      "price": 450,
+      "oldPrice": 680,
+      "rating": 5,
+      "reviews": 170,
+      "image": "/public/assets/products/converter_adapter.jpg",
+      "gallery": [
+        "/public/assets/products/converter_adapter.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 450,
+          "oldPrice": 680
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 608,
+          "oldPrice": 918
+        }
+      ],
+      "colors": [
+        "White"
+      ],
+      "specs": "Plug Pen Drive, Mic & Keyboard directly into iPhone Lightning Port",
+      "description": "Plug Pen Drive, Mic & Keyboard directly into iPhone Lightning Port. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 32,
+      "sortOrder": 76,
+      "badge": ""
+    },
+    {
+      "id": 77,
+      "name": "Type-C to 3.5mm Converter — টাইপ-সি টু ৩.৫মিমি অরিজিনাল DAC অডিও কনভার্টার",
+      "nameEn": "Type-C to 3.5mm Converter",
+      "nameBn": "টাইপ-সি টু ৩.৫মিমি অরিজিনাল DAC অডিও কনভার্টার",
+      "category": "converters",
+      "catLabel": "Converters & Adapters",
+      "price": 350,
+      "oldPrice": 520,
+      "rating": 4.9,
+      "reviews": 187,
+      "image": "/public/assets/products/converter_adapter.jpg",
+      "gallery": [
+        "/public/assets/products/converter_adapter.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 350,
+          "oldPrice": 520
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 473,
+          "oldPrice": 702
+        }
+      ],
+      "colors": [
+        "White",
+        "Black"
+      ],
+      "specs": "Hi-Res DAC Chip Supported Audio Adapter for Samsung, iPhone 15/16, Xiaomi & Pixel",
+      "description": "Hi-Res DAC Chip Supported Audio Adapter for Samsung, iPhone 15/16, Xiaomi & Pixel. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 49,
+      "sortOrder": 77,
+      "badge": "DAC CHIP"
+    },
+    {
+      "id": 78,
+      "name": "Lightning to 3.5mm Converter — আইফোন লাইটনিং টু ৩.৫মিমি অডিও অ্যাডাপ্টার",
+      "nameEn": "Lightning to 3.5mm Converter",
+      "nameBn": "আইফোন লাইটনিং টু ৩.৫মিমি অডিও অ্যাডাপ্টার",
+      "category": "converters",
+      "catLabel": "Converters & Adapters",
+      "price": 380,
+      "oldPrice": 560,
+      "rating": 4.9,
+      "reviews": 204,
+      "image": "/public/assets/products/converter_adapter.jpg",
+      "gallery": [
+        "/public/assets/products/converter_adapter.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 380,
+          "oldPrice": 560
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 513,
+          "oldPrice": 756
+        }
+      ],
+      "colors": [
+        "White"
+      ],
+      "specs": "Original Quality Earphone Jack Converter for iPhone 7 to 14 Pro Max",
+      "description": "Original Quality Earphone Jack Converter for iPhone 7 to 14 Pro Max. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 43,
+      "sortOrder": 78,
+      "badge": ""
+    },
+    {
+      "id": 79,
+      "name": "Audio Splitter — ডুয়াল ৩.৫মিমি হেডফোন ও মাইক অডিও স্প্লিটার",
+      "nameEn": "Audio Splitter",
+      "nameBn": "ডুয়াল ৩.৫মিমি হেডফোন ও মাইক অডিও স্প্লিটার",
+      "category": "converters",
+      "catLabel": "Converters & Adapters",
+      "price": 220,
+      "oldPrice": 350,
+      "rating": 5,
+      "reviews": 221,
+      "image": "/public/assets/products/converter_adapter.jpg",
+      "gallery": [
+        "/public/assets/products/converter_adapter.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 220,
+          "oldPrice": 350
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 297,
+          "oldPrice": 473
+        }
+      ],
+      "colors": [
+        "Black",
+        "Red"
+      ],
+      "specs": "Gold-Plated 2-Way Aux Audio/Mic Splitter for Sharing or Gaming Headset",
+      "description": "Gold-Plated 2-Way Aux Audio/Mic Splitter for Sharing or Gaming Headset. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 38,
+      "sortOrder": 79,
+      "badge": ""
+    },
+    {
+      "id": 80,
+      "name": "Charging + Audio Dual Adapter — ২-ইন-১ ফাস্ট চার্জিং + হেডফোন অডিও অ্যাডাপ্টার",
+      "nameEn": "Charging + Audio Dual Adapter",
+      "nameBn": "২-ইন-১ ফাস্ট চার্জিং + হেডফোন অডিও অ্যাডাপ্টার",
+      "category": "converters",
+      "catLabel": "Converters & Adapters",
+      "price": 550,
+      "oldPrice": 820,
+      "rating": 4.9,
+      "reviews": 48,
+      "image": "/public/assets/products/converter_adapter.jpg",
+      "gallery": [
+        "/public/assets/products/converter_adapter.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 550,
+          "oldPrice": 820
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 743,
+          "oldPrice": 1107
+        }
+      ],
+      "colors": [
+        "Black",
+        "White"
+      ],
+      "specs": "Play PUBG with Wired Earphones While Fast Charging Simultaneously (PD 60W)",
+      "description": "Play PUBG with Wired Earphones While Fast Charging Simultaneously (PD 60W). হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 27,
+      "sortOrder": 80,
+      "badge": "GAMER MUST"
+    },
+    {
+      "id": 81,
+      "name": "OTG Adapter — মিনি ওটিজি (OTG) হাই-স্পিড কানেক্টর",
+      "nameEn": "OTG Adapter",
+      "nameBn": "মিনি ওটিজি (OTG) হাই-স্পিড কানেক্টর",
+      "category": "converters",
+      "catLabel": "Converters & Adapters",
+      "price": 150,
+      "oldPrice": 240,
+      "rating": 4.9,
+      "reviews": 65,
+      "image": "/public/assets/products/microsd_otg.jpg",
+      "gallery": [
+        "/public/assets/products/microsd_otg.jpg",
+        "/public/assets/products/converter_adapter.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 150,
+          "oldPrice": 240
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 203,
+          "oldPrice": 324
+        }
+      ],
+      "colors": [
+        "Silver",
+        "Black"
+      ],
+      "specs": "Plug & Play Pen Drive/Mouse/Gamepad Mini Keychain OTG Connector",
+      "description": "Plug & Play Pen Drive/Mouse/Gamepad Mini Keychain OTG Connector. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 70,
+      "sortOrder": 81,
+      "badge": ""
+    },
+    {
+      "id": 82,
+      "name": "Bluetooth Calling Smartwatch — ব্লুটুথ কলিং অ্যামোলেড স্মার্টওয়াচ",
+      "nameEn": "Bluetooth Calling Smartwatch",
+      "nameBn": "ব্লুটুথ কলিং অ্যামোলেড স্মার্টওয়াচ",
+      "category": "smartgadgets",
+      "catLabel": "Smart Gadgets & Wearables",
+      "price": 1850,
+      "oldPrice": 2550,
+      "rating": 5,
+      "reviews": 82,
+      "image": "/public/assets/products/studio_smartwatch.jpg",
+      "gallery": [
+        "/public/assets/products/studio_smartwatch.jpg",
+        "/public/assets/products/smartwatch.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 1850,
+          "oldPrice": 2550
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 2498,
+          "oldPrice": 3443
+        }
+      ],
+      "colors": [
+        "Black",
+        "Royal Blue",
+        "Orange"
+      ],
+      "specs": "HD/AMOLED Always-On Display, Bluetooth Calling, Heart Rate & Bangla Alerts",
+      "description": "HD/AMOLED Always-On Display, Bluetooth Calling, Heart Rate & Bangla Alerts. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 24,
+      "sortOrder": 82,
+      "badge": "FEATURED"
+    },
+    {
+      "id": 83,
+      "name": "Fitness Band — স্মার্ট ফিটনেস ও হেলথ ট্র্যাকার ব্যান্ড",
+      "nameEn": "Fitness Band",
+      "nameBn": "স্মার্ট ফিটনেস ও হেলথ ট্র্যাকার ব্যান্ড",
+      "category": "smartgadgets",
+      "catLabel": "Smart Gadgets & Wearables",
+      "price": 950,
+      "oldPrice": 1390,
+      "rating": 4.9,
+      "reviews": 99,
+      "image": "/public/assets/products/smartwatch.jpg",
+      "gallery": [
+        "/public/assets/products/smartwatch.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 950,
+          "oldPrice": 1390
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 1283,
+          "oldPrice": 1877
+        }
+      ],
+      "colors": [
+        "Black",
+        "Royal Blue"
+      ],
+      "specs": "Lightweight Step Counter, Sleep Monitor, SpO2 & 10-Day Battery Band",
+      "description": "Lightweight Step Counter, Sleep Monitor, SpO2 & 10-Day Battery Band. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 30,
+      "sortOrder": 83,
+      "badge": ""
+    },
+    {
+      "id": 84,
+      "name": "Smartwatch Straps — আল্ট্রা/সিঁড়ি স্মার্টওয়াচ প্রিমিয়াম বেল্ট",
+      "nameEn": "Smartwatch Straps",
+      "nameBn": "আল্ট্রা/সিঁড়ি স্মার্টওয়াচ প্রিমিয়াম বেল্ট",
+      "category": "smartgadgets",
+      "catLabel": "Smart Gadgets & Wearables",
+      "price": 250,
+      "oldPrice": 390,
+      "rating": 4.9,
+      "reviews": 116,
+      "image": "/public/assets/products/smartwatch.jpg",
+      "gallery": [
+        "/public/assets/products/smartwatch.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 250,
+          "oldPrice": 390
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 338,
+          "oldPrice": 527
+        }
+      ],
+      "colors": [
+        "Black",
+        "Red",
+        "Royal Blue",
+        "Orange"
+      ],
+      "specs": "Alpine Loop, Ocean & Liquid Silicone 42/44/45/49mm Watch Straps",
+      "description": "Alpine Loop, Ocean & Liquid Silicone 42/44/45/49mm Watch Straps. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 58,
+      "sortOrder": 84,
+      "badge": ""
+    },
+    {
+      "id": 85,
+      "name": "Smartwatch Charging Cable — স্মার্টওয়াচ ম্যাগনেটিক ও ওয়্যারলেস চার্জার",
+      "nameEn": "Smartwatch Charging Cable",
+      "nameBn": "স্মার্টওয়াচ ম্যাগনেটিক ও ওয়্যারলেস চার্জার",
+      "category": "smartgadgets",
+      "catLabel": "Smart Gadgets & Wearables",
+      "price": 320,
+      "oldPrice": 480,
+      "rating": 5,
+      "reviews": 133,
+      "image": "/public/assets/products/smartwatch.jpg",
+      "gallery": [
+        "/public/assets/products/smartwatch.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 320,
+          "oldPrice": 480
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 432,
+          "oldPrice": 648
+        }
+      ],
+      "colors": [
+        "White",
+        "Black"
+      ],
+      "specs": "Universal 2-Pin / Wireless Magnetic Smartwatch Replacement Charger",
+      "description": "Universal 2-Pin / Wireless Magnetic Smartwatch Replacement Charger. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 40,
+      "sortOrder": 85,
+      "badge": ""
+    },
+    {
+      "id": 86,
+      "name": "Smartwatch Screen Protector — স্মার্টওয়াচ ৩ডি বাম্পার কেস ও গ্লাস গার্ড",
+      "nameEn": "Smartwatch Screen Protector",
+      "nameBn": "স্মার্টওয়াচ ৩ডি বাম্পার কেস ও গ্লাস গার্ড",
+      "category": "smartgadgets",
+      "catLabel": "Smart Gadgets & Wearables",
+      "price": 220,
+      "oldPrice": 340,
+      "rating": 4.9,
+      "reviews": 150,
+      "image": "/public/assets/products/smartwatch.jpg",
+      "gallery": [
+        "/public/assets/products/smartwatch.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 220,
+          "oldPrice": 340
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 297,
+          "oldPrice": 459
+        }
+      ],
+      "colors": [
+        "Black",
+        "Clear"
+      ],
+      "specs": "Full Edge-to-Edge Protective Glass Case for Ultra & Standard Smartwatches",
+      "description": "Full Edge-to-Edge Protective Glass Case for Ultra & Standard Smartwatches. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 45,
+      "sortOrder": 86,
+      "badge": ""
+    },
+    {
+      "id": 87,
+      "name": "Wired Lavalier Microphone — তারযুক্ত কলার ক্লিপ ল্যাভালিয়ার মাইক্রোফোন",
+      "nameEn": "Wired Lavalier Microphone",
+      "nameBn": "তারযুক্ত কলার ক্লিপ ল্যাভালিয়ার মাইক্রোফোন",
+      "category": "smartgadgets",
+      "catLabel": "Smart Gadgets & Wearables",
+      "price": 290,
+      "oldPrice": 450,
+      "rating": 4.9,
+      "reviews": 167,
+      "image": "/public/assets/products/wireless_mic.jpg",
+      "gallery": [
+        "/public/assets/products/wireless_mic.jpg",
+        "/public/assets/products/smartwatch.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 290,
+          "oldPrice": 450
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 392,
+          "oldPrice": 608
+        }
+      ],
+      "colors": [
+        "Black"
+      ],
+      "specs": "Clear Voice Omnidirectional 1.5m/3m Clip Collar Mic for Study & Reels",
+      "description": "Clear Voice Omnidirectional 1.5m/3m Clip Collar Mic for Study & Reels. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 44,
+      "sortOrder": 87,
+      "badge": ""
+    },
+    {
+      "id": 88,
+      "name": "Wireless K8 Microphone — K8 ওয়্যারলেস কলার মাইক্রোফোন (Single)",
+      "nameEn": "Wireless K8 Microphone",
+      "nameBn": "K8 ওয়্যারলেস কলার মাইক্রোফোন (Single)",
+      "category": "smartgadgets",
+      "catLabel": "Smart Gadgets & Wearables",
+      "price": 680,
+      "oldPrice": 990,
+      "rating": 5,
+      "reviews": 184,
+      "image": "/public/assets/products/wireless_mic.jpg",
+      "gallery": [
+        "/public/assets/products/wireless_mic.jpg",
+        "/public/assets/products/smartwatch.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 680,
+          "oldPrice": 990
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 918,
+          "oldPrice": 1337
+        }
+      ],
+      "colors": [
+        "Black"
+      ],
+      "specs": "20m Range Noise-Reduction K8 Wireless Plug & Play Mic (Type-C / Lightning)",
+      "description": "20m Range Noise-Reduction K8 Wireless Plug & Play Mic (Type-C / Lightning). হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 33,
+      "sortOrder": 88,
+      "badge": "CREATOR PICK"
+    },
+    {
+      "id": 89,
+      "name": "Wireless K9 Microphone — K9 ডুয়াল ইন্টারভিউ ওয়্যারলেস মাইক সেট",
+      "nameEn": "Wireless K9 Microphone",
+      "nameBn": "K9 ডুয়াল ইন্টারভিউ ওয়্যারলেস মাইক সেট",
+      "category": "smartgadgets",
+      "catLabel": "Smart Gadgets & Wearables",
+      "price": 980,
+      "oldPrice": 1390,
+      "rating": 4.9,
+      "reviews": 201,
+      "image": "/public/assets/products/wireless_mic.jpg",
+      "gallery": [
+        "/public/assets/products/wireless_mic.jpg",
+        "/public/assets/products/smartwatch.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 980,
+          "oldPrice": 1390
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 1323,
+          "oldPrice": 1877
+        }
+      ],
+      "colors": [
+        "Black"
+      ],
+      "specs": "2 Transmitters + 1 Receiver K9 Dual Wireless Mic for Podcasts & Interviews",
+      "description": "2 Transmitters + 1 Receiver K9 Dual Wireless Mic for Podcasts & Interviews. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 27,
+      "sortOrder": 89,
+      "badge": "DUAL MIC"
+    },
+    {
+      "id": 90,
+      "name": "Vlogging Microphone — প্রফেশনাল শটগান/স্টুডিও ভ্লগিং মাইক",
+      "nameEn": "Vlogging Microphone",
+      "nameBn": "প্রফেশনাল শটগান/স্টুডিও ভ্লগিং মাইক",
+      "category": "smartgadgets",
+      "catLabel": "Smart Gadgets & Wearables",
+      "price": 1290,
+      "oldPrice": 1790,
+      "rating": 4.9,
+      "reviews": 218,
+      "image": "/public/assets/products/wireless_mic.jpg",
+      "gallery": [
+        "/public/assets/products/wireless_mic.jpg",
+        "/public/assets/products/smartwatch.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 1290,
+          "oldPrice": 1790
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 1742,
+          "oldPrice": 2417
+        }
+      ],
+      "colors": [
+        "Black"
+      ],
+      "specs": "Windscreen Deadcat + Shock Mount Directional Vlogging Mic for Phone & DSLR",
+      "description": "Windscreen Deadcat + Shock Mount Directional Vlogging Mic for Phone & DSLR. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 19,
+      "sortOrder": 90,
+      "badge": "PRO AUDIO"
+    },
+    {
+      "id": 91,
+      "name": "SIM Ejector Pin — স্টেইনলেস সিম ইজেক্টর পিন (Pack + Keyring)",
+      "nameEn": "SIM Ejector Pin",
+      "nameBn": "স্টেইনলেস সিম ইজেক্টর পিন (Pack + Keyring)",
+      "category": "misc",
+      "catLabel": "Essentials & Misc",
+      "price": 90,
+      "oldPrice": 150,
+      "rating": 5,
+      "reviews": 45,
+      "image": "/public/assets/products/screen_cleaner.jpg",
+      "gallery": [
+        "/public/assets/products/screen_cleaner.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 90,
+          "oldPrice": 150
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 122,
+          "oldPrice": 203
+        }
+      ],
+      "colors": [
+        "Silver"
+      ],
+      "specs": "Anti-Rust 304 Stainless SIM Tray Removal Pins with Silicone Keyring Case",
+      "description": "Anti-Rust 304 Stainless SIM Tray Removal Pins with Silicone Keyring Case. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 95,
+      "sortOrder": 91,
+      "badge": ""
+    },
+    {
+      "id": 92,
+      "name": "SIM Adapter — ৪-ইন-১ সিম অ্যাডাপ্টার ও পিন কিট",
+      "nameEn": "SIM Adapter",
+      "nameBn": "৪-ইন-১ সিম অ্যাডাপ্টার ও পিন কিট",
+      "category": "misc",
+      "catLabel": "Essentials & Misc",
+      "price": 100,
+      "oldPrice": 160,
+      "rating": 4.9,
+      "reviews": 62,
+      "image": "/public/assets/products/screen_cleaner.jpg",
+      "gallery": [
+        "/public/assets/products/screen_cleaner.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 100,
+          "oldPrice": 160
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 135,
+          "oldPrice": 216
+        }
+      ],
+      "colors": [
+        "Black",
+        "White"
+      ],
+      "specs": "Nano to Micro, Micro to Standard & Nano to Standard Precision Converters",
+      "description": "Nano to Micro, Micro to Standard & Nano to Standard Precision Converters. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 85,
+      "sortOrder": 92,
+      "badge": ""
+    },
+    {
+      "id": 93,
+      "name": "Cable Protector — স্পাইরাল চার্জার ও ইয়ারফোন ক্যাবল প্রোটেক্টর",
+      "nameEn": "Cable Protector",
+      "nameBn": "স্পাইরাল চার্জার ও ইয়ারফোন ক্যাবল প্রোটেক্টর",
+      "category": "misc",
+      "catLabel": "Essentials & Misc",
+      "price": 110,
+      "oldPrice": 180,
+      "rating": 4.9,
+      "reviews": 79,
+      "image": "/public/assets/products/data_cable.jpg",
+      "gallery": [
+        "/public/assets/products/data_cable.jpg",
+        "/public/assets/products/screen_cleaner.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 110,
+          "oldPrice": 180
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 149,
+          "oldPrice": 243
+        }
+      ],
+      "colors": [
+        "Multi",
+        "Black",
+        "Royal Blue"
+      ],
+      "specs": "4-Piece Flexible Cable End Saver Stops Wire Bending & Breaking",
+      "description": "4-Piece Flexible Cable End Saver Stops Wire Bending & Breaking. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 88,
+      "sortOrder": 93,
+      "badge": ""
+    },
+    {
+      "id": 94,
+      "name": "Waterproof Mobile Pouch — আইপিএক্স৮ ওয়াটারপ্রুফ রেইন/সুইমিং মোবাইল পাউচ",
+      "nameEn": "Waterproof Mobile Pouch",
+      "nameBn": "আইপিএক্স৮ ওয়াটারপ্রুফ রেইন/সুইমিং মোবাইল পাউচ",
+      "category": "misc",
+      "catLabel": "Essentials & Misc",
+      "price": 190,
+      "oldPrice": 300,
+      "rating": 5,
+      "reviews": 96,
+      "image": "/public/assets/products/waterproof_pouch.jpg",
+      "gallery": [
+        "/public/assets/products/waterproof_pouch.jpg",
+        "/public/assets/products/screen_cleaner.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 190,
+          "oldPrice": 300
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 257,
+          "oldPrice": 405
+        }
+      ],
+      "colors": [
+        "Clear",
+        "Black",
+        "Royal Blue"
+      ],
+      "specs": "IPX8 Sealed Dual-Lock Underwater Touch & Camera Waterproof Phone Pouch",
+      "description": "IPX8 Sealed Dual-Lock Underwater Touch & Camera Waterproof Phone Pouch. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 62,
+      "sortOrder": 94,
+      "badge": "MONSOON MUST"
+    },
+    {
+      "id": 95,
+      "name": "Screen Cleaning Kit — ২-ইন-১ স্ক্রিন ক্লিনার স্প্রে ও ওয়াইপ কিট",
+      "nameEn": "Screen Cleaning Kit",
+      "nameBn": "২-ইন-১ স্ক্রিন ক্লিনার স্প্রে ও ওয়াইপ কিট",
+      "category": "misc",
+      "catLabel": "Essentials & Misc",
+      "price": 180,
+      "oldPrice": 280,
+      "rating": 4.9,
+      "reviews": 113,
+      "image": "/public/assets/products/screen_cleaner.jpg",
+      "gallery": [
+        "/public/assets/products/screen_cleaner.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 180,
+          "oldPrice": 280
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 243,
+          "oldPrice": 378
+        }
+      ],
+      "colors": [
+        "Royal Blue",
+        "Black",
+        "Red"
+      ],
+      "specs": "Alcohol-Free Anti-Static Display Cleaner Spray Bottle + Velvet Microfiber",
+      "description": "Alcohol-Free Anti-Static Display Cleaner Spray Bottle + Velvet Microfiber. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 56,
+      "sortOrder": 95,
+      "badge": ""
+    },
+    {
+      "id": 96,
+      "name": "Microfiber Cleaning Cloth — প্রিমিয়াম সফট মাইক্রোফাইবার ক্লিনিং ক্লথ",
+      "nameEn": "Microfiber Cleaning Cloth",
+      "nameBn": "প্রিমিয়াম সফট মাইক্রোফাইবার ক্লিনিং ক্লথ",
+      "category": "misc",
+      "catLabel": "Essentials & Misc",
+      "price": 95,
+      "oldPrice": 160,
+      "rating": 4.9,
+      "reviews": 130,
+      "image": "/public/assets/products/screen_cleaner.jpg",
+      "gallery": [
+        "/public/assets/products/screen_cleaner.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 95,
+          "oldPrice": 160
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 128,
+          "oldPrice": 216
+        }
+      ],
+      "colors": [
+        "Royal Blue",
+        "White"
+      ],
+      "specs": "Lint-Free High-Density Microfiber Cloth for Screens, Camera Lenses & Glasses",
+      "description": "Lint-Free High-Density Microfiber Cloth for Screens, Camera Lenses & Glasses. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 90,
+      "sortOrder": 96,
+      "badge": ""
+    },
+    {
+      "id": 97,
+      "name": "Dust Plug — টাইপ-সি ও লাইটনিং অ্যান্টি-ডাস্ট সিলিকন প্লাগ",
+      "nameEn": "Dust Plug",
+      "nameBn": "টাইপ-সি ও লাইটনিং অ্যান্টি-ডাস্ট সিলিকন প্লাগ",
+      "category": "misc",
+      "catLabel": "Essentials & Misc",
+      "price": 120,
+      "oldPrice": 190,
+      "rating": 5,
+      "reviews": 147,
+      "image": "/public/assets/products/screen_cleaner.jpg",
+      "gallery": [
+        "/public/assets/products/screen_cleaner.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 120,
+          "oldPrice": 190
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 162,
+          "oldPrice": 257
+        }
+      ],
+      "colors": [
+        "Black",
+        "Clear"
+      ],
+      "specs": "Stops Pocket Lint & Moisture From Blocking Your Charging Port (4 Pack)",
+      "description": "Stops Pocket Lint & Moisture From Blocking Your Charging Port (4 Pack). হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 72,
+      "sortOrder": 97,
+      "badge": ""
+    },
+    {
+      "id": 98,
+      "name": "Speaker Dust Protection Mesh — অ্যান্টি-ডাস্ট স্পিকার নেট মেশ স্টিকার সেট",
+      "nameEn": "Speaker Dust Protection Mesh",
+      "nameBn": "অ্যান্টি-ডাস্ট স্পিকার নেট মেশ স্টিকার সেট",
+      "category": "misc",
+      "catLabel": "Essentials & Misc",
+      "price": 130,
+      "oldPrice": 220,
+      "rating": 4.9,
+      "reviews": 164,
+      "image": "/public/assets/products/screen_cleaner.jpg",
+      "gallery": [
+        "/public/assets/products/screen_cleaner.jpg"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard Edition (Best Price)",
+          "price": 130,
+          "oldPrice": 220
+        },
+        {
+          "id": "pro-combo",
+          "label": "Pro Warranty Pack (+Gift)",
+          "price": 176,
+          "oldPrice": 297
+        }
+      ],
+      "colors": [
+        "Black",
+        "Silver"
+      ],
+      "specs": "10-Piece Ultra-Fine Breathable Metal Mesh Stickers + Port Brush",
+      "description": "10-Piece Ultra-Fine Breathable Metal Mesh Stickers + Port Brush. হাবিব আইফিক্স ল্যাব ভেরিফায়েড কোয়ালিটি — সারাদেশে দ্রুত ক্যাশ অন ডেলিভারিতে অর্ডার করুন।",
+      "benefitsTitle": "কেন এই পণ্যটি বেছে নেবেন?",
+      "features": [
+        "১০০% টেস্টেড জেনুইন কোয়ালিটি (Habib iFix Verified)",
+        "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা",
+        "ফোন মডেল অনুযায়ী সঠিক ফিটিং ও পারফরম্যান্স গ্যারান্টি"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 68,
+      "sortOrder": 98,
+      "badge": ""
     }
   ],
   "deletedProductIds": [],
@@ -570,8 +4891,162 @@
   "nextAiMsgId": 1,
   "nextOrderId": 1,
   "nextOrderSeq": 100001,
-  "nextProductId": 13,
+  "nextProductId": 99,
   "nextUserId": 1,
   "nextOfferId": 6,
-  "auditLogs": []
+  "auditLogs": [],
+  "productsCatalogVersion": 3,
+  "categories": [
+    {
+      "id": 1,
+      "slug": "charging",
+      "shelfNumber": "SHELF 01",
+      "name": "Charging & Power",
+      "nameBn": "চার্জিং ও পাওয়ার",
+      "subtitle": "Chargers, Fast Adapters, GaN, Data Cables, Power Banks, Wireless & Car Chargers",
+      "icon": "fa-bolt",
+      "bannerImage": "/public/assets/products/charging_bundle.jpg",
+      "accentColor": "#1d4ed8",
+      "sortOrder": 1,
+      "active": true
+    },
+    {
+      "id": 2,
+      "slug": "audio",
+      "shelfNumber": "SHELF 02",
+      "name": "Audio & Headphones",
+      "nameBn": "অডিও ও হেডফোন",
+      "subtitle": "TWS Earbuds, ANC Earbuds, Neckbands, Wired Earphones, Headphones & Speakers",
+      "icon": "fa-headphones",
+      "bannerImage": "/public/assets/products/audio_bundle.jpg",
+      "accentColor": "#1d4ed8",
+      "sortOrder": 2,
+      "active": true
+    },
+    {
+      "id": 3,
+      "slug": "protection",
+      "shelfNumber": "SHELF 03",
+      "name": "Protection & Cases",
+      "nameBn": "ফোন প্রোটেকশন ও কভার",
+      "subtitle": "Silicone, Clear, Leather, MagSafe, Armor Cases, Tempered Glass, UV & Lens Guards",
+      "icon": "fa-shield-halved",
+      "bannerImage": "/public/assets/products/protection_bundle.jpg",
+      "accentColor": "#1d4ed8",
+      "sortOrder": 3,
+      "active": true
+    },
+    {
+      "id": 4,
+      "slug": "stands",
+      "shelfNumber": "SHELF 04",
+      "name": "Stands & Holders",
+      "nameBn": "স্ট্যান্ড ও হোল্ডার",
+      "subtitle": "Desktop, Foldable & Aluminum Stands, Bike Mounts, Car Holders, Tripods & Ring Lights",
+      "icon": "fa-mobile-screen",
+      "bannerImage": "/public/assets/products/phone_stand.jpg",
+      "accentColor": "#1d4ed8",
+      "sortOrder": 4,
+      "active": true
+    },
+    {
+      "id": 5,
+      "slug": "storage",
+      "shelfNumber": "SHELF 05",
+      "name": "Storage & Memory",
+      "nameBn": "মেমোরি ও স্টোরেজ",
+      "subtitle": "MicroSD 16GB–256GB, USB & Type-C OTG Pen Drives, Card Readers",
+      "icon": "fa-sd-card",
+      "bannerImage": "/public/assets/products/microsd_otg.jpg",
+      "accentColor": "#1d4ed8",
+      "sortOrder": 5,
+      "active": true
+    },
+    {
+      "id": 6,
+      "slug": "gaming",
+      "shelfNumber": "SHELF 06",
+      "name": "Gaming Accessories",
+      "nameBn": "গেমিং এক্সেসরিজ",
+      "subtitle": "PUBG/Free Fire Finger Sleeves, Semiconductor Coolers, Triggers & Controllers",
+      "icon": "fa-gamepad",
+      "bannerImage": "/public/assets/products/phone_cooler.jpg",
+      "accentColor": "#dc2626",
+      "sortOrder": 6,
+      "active": true
+    },
+    {
+      "id": 7,
+      "slug": "converters",
+      "shelfNumber": "SHELF 07",
+      "name": "Converters & Adapters",
+      "nameBn": "কনভার্টার ও অ্যাডাপ্টার",
+      "subtitle": "Type-C, Micro USB, Lightning, 3.5mm Audio Converters, Splitters & OTG Adapters",
+      "icon": "fa-plug",
+      "bannerImage": "/public/assets/products/converter_adapter.jpg",
+      "accentColor": "#1d4ed8",
+      "sortOrder": 7,
+      "active": true
+    },
+    {
+      "id": 8,
+      "slug": "smartgadgets",
+      "shelfNumber": "SHELF 08",
+      "name": "Smart Gadgets & Wearables",
+      "nameBn": "স্মার্ট গ্যাজেটস ও ওয়াচ",
+      "subtitle": "Calling Smartwatches, Fitness Bands, Straps, K8/K9 Wireless & Vlogging Mics",
+      "icon": "fa-clock",
+      "bannerImage": "/public/assets/products/smartwatch.jpg",
+      "accentColor": "#1d4ed8",
+      "sortOrder": 8,
+      "active": true
+    },
+    {
+      "id": 9,
+      "slug": "misc",
+      "shelfNumber": "CAT 09",
+      "name": "Miscellaneous",
+      "nameBn": "অন্যান্য প্রয়োজনীয় আইটেম",
+      "subtitle": "SIM Pins & Adapters, Cable Protectors, Waterproof Pouches, Cleaning Kits & Mesh",
+      "icon": "fa-toolbox",
+      "bannerImage": "/public/assets/products/screen_cleaner.jpg",
+      "accentColor": "#1d4ed8",
+      "sortOrder": 9,
+      "active": true
+    }
+  ],
+  "deletedCategoryIds": [],
+  "nextCategoryId": 10,
+  "banners": [
+    {
+      "id": 1,
+      "placement": "hero",
+      "badgeText": "2026 FLAGSHIP COLLECTION",
+      "title": "Smart Gear Built for Everyday Power & Style",
+      "subtitle": "Discover genuine GaN fast chargers, ANC wireless earbuds, sleek protective cases & AMOLED smartwatches — lab-verified with nationwide Cash on Delivery.",
+      "ctaText": "Shop Now",
+      "ctaLink": "#catalogSection",
+      "secondaryCtaText": "View Offers",
+      "secondaryCtaLink": "#offersFilter",
+      "image": "/public/assets/products/hero_editorial.jpg",
+      "sortOrder": 1,
+      "active": true
+    },
+    {
+      "id": 2,
+      "placement": "promo",
+      "badgeText": "FEATURED CAMPAIGN • UP TO 35% OFF",
+      "title": "Studio Audio, Magnetic Power & Precision Stands",
+      "subtitle": "Upgrade your desk, commute, and sound setup with Habib iFix lab-tested accessories at exclusive online pricing.",
+      "ctaText": "View Discount Deals",
+      "ctaLink": "#offersFilter",
+      "secondaryCtaText": "Audio Collection",
+      "secondaryCtaLink": "#cat-audio",
+      "image": "/public/assets/products/promo_editorial.jpg",
+      "sortOrder": 2,
+      "active": true
+    }
+  ],
+  "deletedBannerIds": [],
+  "nextBannerId": 3
 }

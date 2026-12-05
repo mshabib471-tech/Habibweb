@@ -13,6 +13,15 @@ try {
   console.warn('[GenAI Load Notice]:', genaiLoadErr.message);
 }
 
+let multer = null;
+let sharp = null;
+try {
+  multer = require('multer');
+  sharp = require('sharp');
+} catch (uploadLibErr) {
+  console.warn('[Media Upload Load Notice]:', uploadLibErr.message);
+}
+
 let fbClientApp = null;
 let fbClientDb = null;
 let fbFsFns = null;
@@ -166,165 +175,35 @@ app.get('/api/health', (req, res) => {
 });
 
 const EXAMPLE_DB_FILE = path.join(__dirname, 'database.example.json');
+const CATALOG_VERSION_STAMP = 4;
+const LEGACY_SEED_CUTOFF_ISO = '2026-12-04T08:30:00.000Z';
+const LEGACY_SEED_CATEGORIES = new Set(['displays', 'batteries', 'tools', 'chips', 'frp']);
 
-let DEFAULT_SHOP_PRODUCTS = [
-  {
-    id: 1,
-    name: "iPhone 14 / 15 Pro OLED Display Assembly (OEM Quality)",
-    category: "displays",
-    catLabel: "Original Display",
-    price: 7500,
-    oldPrice: 9500,
-    rating: 4.9,
-    reviews: 142,
-    image: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600&q=75",
-    specs: "120Hz ProMotion Support, TrueTone Rewritable, Scratch-resistant Ceramic Shield.",
-    inStock: true
-  },
-  {
-    id: 2,
-    name: "Samsung Galaxy S22 / S23 Ultra Dynamic AMOLED 2X Panel",
-    category: "displays",
-    catLabel: "Original Display",
-    price: 8800,
-    oldPrice: 11000,
-    rating: 5.0,
-    reviews: 98,
-    image: "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600&q=75",
-    specs: "Original Curved Edge, S-Pen Digitizer Responsive, Ultrasonic Fingerprint Active.",
-    inStock: true
-  },
-  {
-    id: 3,
-    name: "Redmi Note 10 / 11 / 12 Pro AMOLED Display Assembly",
-    category: "displays",
-    catLabel: "Original Display",
-    price: 3200,
-    oldPrice: 4200,
-    rating: 4.8,
-    reviews: 215,
-    image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&q=75",
-    specs: "Vibrant Color Contrast, 120Hz Touch Refresh Rate, 100% Touch Accuracy.",
-    inStock: true
-  },
-  {
-    id: 4,
-    name: "iPhone 13 / 14 High-Capacity Extended Battery (BMS Ready)",
-    category: "batteries",
-    catLabel: "Battery",
-    price: 1850,
-    oldPrice: 2400,
-    rating: 4.9,
-    reviews: 184,
-    image: "https://images.unsplash.com/photo-1609081219090-a6d81d3085bf?w=600&q=75",
-    specs: "Pure Cobalt Cell, 0 Cycle Count, 6 Months Direct Replacement Warranty.",
-    inStock: true
-  },
-  {
-    id: 5,
-    name: "Samsung 5000mAh Super Fast-Charge Original Battery Cell",
-    category: "batteries",
-    catLabel: "Battery",
-    price: 1400,
-    oldPrice: 1800,
-    rating: 4.8,
-    reviews: 160,
-    image: "https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=600&q=75",
-    specs: "Compatible with A52/A72/M51/Note Series, Overheat & Surge Protection.",
-    inStock: true
-  },
-  {
-    id: 6,
-    name: "Quick 861DW 1000W Lead-Free Hot Air Rework Station",
-    category: "tools",
-    catLabel: "Lab Equipment",
-    price: 18500,
-    oldPrice: 22000,
-    rating: 5.0,
-    reviews: 73,
-    image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=600&q=75",
-    specs: "Digital Temperature Lock, 3 Preset Memory Channels, Auto Sleep Sensor Handle.",
-    inStock: true
-  },
-  {
-    id: 7,
-    name: "7X-45X Continuous Zoom Stereo Trinocular Microscope",
-    category: "tools",
-    catLabel: "Lab Equipment",
-    price: 24000,
-    oldPrice: 28500,
-    rating: 5.0,
-    reviews: 52,
-    image: "https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=600&q=75",
-    specs: "High-definition optics for micro-soldering, LED ring light & 4K HDMI camera port.",
-    inStock: true
-  },
-  {
-    id: 8,
-    name: "PCB Short Cam II Infrared Thermal Imaging Camera",
-    category: "tools",
-    catLabel: "Lab Equipment",
-    price: 36000,
-    oldPrice: 42000,
-    rating: 4.9,
-    reviews: 31,
-    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=75",
-    specs: "Instant 1-second motherboard leak detection, high resolution thermal mapping.",
-    inStock: true
-  },
-  {
-    id: 9,
-    name: "PM7250 / PM8150 Qualcomm Original Power IC (PMIC)",
-    category: "chips",
-    catLabel: "Micro-Soldering IC",
-    price: 650,
-    oldPrice: 900,
-    rating: 4.8,
-    reviews: 89,
-    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=75",
-    specs: "New with pre-balled leaded solder balls, ready for instant BGA installation.",
-    inStock: true
-  },
-  {
-    id: 10,
-    name: "Relife High-Purity BGA No-Clean Solder Paste & Flux Kit",
-    category: "chips",
-    catLabel: "Soldering Consumables",
-    price: 750,
-    oldPrice: 1100,
-    rating: 4.9,
-    reviews: 240,
-    image: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=600&q=75",
-    specs: "183°C melting point, ideal for CPU/RAM reballing, zero oxidation residue.",
-    inStock: true
-  },
-  {
-    id: 11,
-    name: "Hydra / Chimera Multi-Brand Deep Flash EDL Cable 2026",
-    category: "frp",
-    catLabel: "FRP & Dongles",
-    price: 850,
-    oldPrice: 1200,
-    rating: 4.9,
-    reviews: 135,
-    image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600&q=75",
-    specs: "Hardware button for forcing Qualcomm 9008 EDL Mode without disassembling back cover.",
-    inStock: true
-  },
-  {
-    id: 12,
-    name: "Universal OCA Optical Clear Adhesive Sheets (50 Pcs Pack)",
-    category: "chips",
-    catLabel: "OCA Refurbishment",
-    price: 950,
-    oldPrice: 1400,
-    rating: 4.8,
-    reviews: 112,
-    image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&q=75",
-    specs: "Bubble-free 250um thickness, high optical transmittance, Mitsubishi raw material.",
-    inStock: true
-  }
-];
+let DEFAULT_SHOP_CATEGORIES = [];
+let DEFAULT_SHOP_PRODUCTS = [];
+if (fs.existsSync(EXAMPLE_DB_FILE)) {
+  try {
+    const _seedJson = JSON.parse(fs.readFileSync(EXAMPLE_DB_FILE, 'utf8'));
+    if (Array.isArray(_seedJson.categories) && _seedJson.categories.length > 0) {
+      DEFAULT_SHOP_CATEGORIES = _seedJson.categories;
+    }
+    if (Array.isArray(_seedJson.products) && _seedJson.products.length > 0) {
+      DEFAULT_SHOP_PRODUCTS = _seedJson.products;
+    }
+  } catch (e) {}
+}
+
+function getDefaultCategoriesList() {
+  try {
+    if (fs.existsSync(EXAMPLE_DB_FILE)) {
+      const parsed = JSON.parse(fs.readFileSync(EXAMPLE_DB_FILE, 'utf8'));
+      if (Array.isArray(parsed.categories) && parsed.categories.length > 0) {
+        return parsed.categories.map(c => ({ ...c }));
+      }
+    }
+  } catch (e) {}
+  return DEFAULT_SHOP_CATEGORIES.map(c => ({ ...c }));
+}
 
 function getDefaultProductsList() {
   try {
@@ -338,6 +217,14 @@ function getDefaultProductsList() {
   return DEFAULT_SHOP_PRODUCTS.map(p => ({ ...p }));
 }
 
+function isLegacyUncustomizedProduct(p) {
+  if (!p) return false;
+  const cat = String(p.category || '').trim().toLowerCase();
+  const id = Number(p.id);
+  const updated = String(p.updatedAt || '');
+  return id > 0 && id <= 12 && LEGACY_SEED_CATEGORIES.has(cat) && (!updated || updated < LEGACY_SEED_CUTOFF_ISO);
+}
+
 function getDefaultOffersList() {
   try {
     if (fs.existsSync(EXAMPLE_DB_FILE)) {
@@ -348,6 +235,47 @@ function getDefaultOffersList() {
     }
   } catch (e) {}
   return [];
+}
+
+function getDefaultBannersList() {
+  try {
+    if (fs.existsSync(EXAMPLE_DB_FILE)) {
+      const parsed = JSON.parse(fs.readFileSync(EXAMPLE_DB_FILE, 'utf8'));
+      if (Array.isArray(parsed.banners) && parsed.banners.length > 0) {
+        return parsed.banners.map(b => ({ ...b }));
+      }
+    }
+  } catch (e) {}
+  return [
+    {
+      id: 1,
+      placement: 'hero',
+      badgeText: '2026 FLAGSHIP COLLECTION',
+      title: 'Smart Gear Built for Everyday Power & Style',
+      subtitle: 'Discover genuine GaN fast chargers, ANC wireless earbuds, sleek protective cases & AMOLED smartwatches — lab-verified with nationwide Cash on Delivery.',
+      ctaText: 'Shop Now',
+      ctaLink: '#catalogSection',
+      secondaryCtaText: 'View Offers',
+      secondaryCtaLink: '#offersFilter',
+      image: '/public/assets/products/hero_editorial.jpg',
+      sortOrder: 1,
+      active: true
+    },
+    {
+      id: 2,
+      placement: 'promo',
+      badgeText: 'FEATURED CAMPAIGN • UP TO 35% OFF',
+      title: 'Studio Audio, Magnetic Power & Precision Stands',
+      subtitle: 'Upgrade your desk, commute, and sound setup with Habib iFix lab-tested accessories at exclusive online pricing.',
+      ctaText: 'View Discount Deals',
+      ctaLink: '#offersFilter',
+      secondaryCtaText: 'Audio Collection',
+      secondaryCtaLink: '#cat-audio',
+      image: '/public/assets/products/promo_editorial.jpg',
+      sortOrder: 2,
+      active: true
+    }
+  ];
 }
 
 // DB Helper with Serverless Fallback & Automatic Example Seeding
@@ -363,8 +291,10 @@ function readDB() {
     }
   }
   if (!fs.existsSync(DB_FILE)) {
+    const seededCats = getDefaultCategoriesList();
     const seeded = getDefaultProductsList();
     const seededOffers = getDefaultOffersList();
+    const seededBanners = getDefaultBannersList();
     return {
       posts: [],
       bookings: [],
@@ -372,9 +302,14 @@ function readDB() {
       contacts: [],
       aiMessages: [],
       orders: [],
+      categories: seededCats,
+      deletedCategoryIds: [],
+      banners: seededBanners,
+      deletedBannerIds: [],
       products: seeded,
       deletedProductIds: [],
       productsInitialized: true,
+      productsCatalogVersion: CATALOG_VERSION_STAMP,
       offers: seededOffers,
       deletedOfferIds: [],
       simRequests: [],
@@ -386,6 +321,8 @@ function readDB() {
       nextAiMsgId: 1,
       nextOrderId: 1,
       nextOrderSeq: 100001,
+      nextCategoryId: seededCats.length + 1,
+      nextBannerId: seededBanners.length + 1,
       nextProductId: seeded.length + 1,
       nextOfferId: (seededOffers.reduce((m, o) => Math.max(m, Number(o.id) || 0), 0)) + 1,
       nextSimReqId: 1,
@@ -405,6 +342,8 @@ function readDB() {
     data.simActivityLogs = data.simActivityLogs || [];
     data.auditLogs = data.auditLogs || [];
     data.deletedProductIds = Array.isArray(data.deletedProductIds) ? data.deletedProductIds : [];
+    data.deletedCategoryIds = Array.isArray(data.deletedCategoryIds) ? data.deletedCategoryIds : [];
+    data.deletedBannerIds = Array.isArray(data.deletedBannerIds) ? data.deletedBannerIds : [];
     data.deletedOfferIds = Array.isArray(data.deletedOfferIds) ? data.deletedOfferIds : [];
     data.nextPostId = data.nextPostId || 1;
     data.nextBookingId = data.nextBookingId || 1;
@@ -414,6 +353,7 @@ function readDB() {
     data.nextOrderId = data.nextOrderId || 1;
     data.nextOrderSeq = data.nextOrderSeq || 100001;
     data.nextOfferId = data.nextOfferId || 1;
+    data.nextBannerId = data.nextBannerId || 1;
     data.nextSimReqId = data.nextSimReqId || 1;
 
     if (data.offers.length === 0 && data.deletedOfferIds.length === 0) {
@@ -425,17 +365,68 @@ function readDB() {
       }
     }
 
-    if ((!data.productsInitialized || data.deletedProductIds.length === 0) && (!Array.isArray(data.products) || data.products.length === 0)) {
-      const seeded = getDefaultProductsList();
+    const seededBanners = getDefaultBannersList();
+    if (!Array.isArray(data.banners) || (data.banners.length === 0 && data.deletedBannerIds.length === 0)) {
+      data.banners = seededBanners;
+      data.nextBannerId = Math.max(Number(data.nextBannerId) || 1, seededBanners.length + 1);
+    } else {
+      const maxBannerId = data.banners.reduce((m, b) => Math.max(m, Number(b.id) || 0), 0);
+      data.nextBannerId = Math.max(Number(data.nextBannerId) || 1, maxBannerId + 1);
+    }
+
+    const seededCats = getDefaultCategoriesList();
+    if (!Array.isArray(data.categories) || (data.categories.length === 0 && data.deletedCategoryIds.length === 0)) {
+      data.categories = seededCats;
+      data.nextCategoryId = Math.max(Number(data.nextCategoryId) || 1, seededCats.length + 1);
+    } else {
+      const maxCatId = data.categories.reduce((m, c) => Math.max(m, Number(c.id) || 0), 0);
+      data.nextCategoryId = Math.max(Number(data.nextCategoryId) || 1, maxCatId + 1);
+    }
+
+    const seeded = getDefaultProductsList();
+    if (Number(data.productsCatalogVersion || 0) < CATALOG_VERSION_STAMP) {
+      const existingCustom = Array.isArray(data.products)
+        ? data.products.filter(p => !isLegacyUncustomizedProduct(p) && (Boolean(p.updatedAt) || Number(p.id) > 98))
+        : [];
+      const customById = new Map(existingCustom.map(cp => [Number(cp.id), cp]));
+      const mergedCatalog = seeded.map(sp => {
+        const cp = customById.get(Number(sp.id));
+        return cp ? cp : sp;
+      });
+      existingCustom.forEach(cp => {
+        if (!seeded.some(sp => Number(sp.id) === Number(cp.id))) {
+          mergedCatalog.push(cp);
+        }
+      });
+      data.products = mergedCatalog;
+      const customCats = Array.isArray(data.categories) ? data.categories.filter(c => Boolean(c.updatedAt) || Number(c.id) > 9) : [];
+      const customCatMap = new Map(customCats.map(c => [String(c.slug).toLowerCase(), c]));
+      const mergedCats = seededCats.map(sc => customCatMap.get(String(sc.slug).toLowerCase()) || sc);
+      customCats.forEach(cc => {
+        if (!seededCats.some(sc => String(sc.slug).toLowerCase() === String(cc.slug).toLowerCase())) {
+          mergedCats.push(cc);
+        }
+      });
+      data.categories = mergedCats;
+      data.deletedProductIds = [];
+      data.productsInitialized = true;
+      data.productsCatalogVersion = CATALOG_VERSION_STAMP;
+      const maxId = data.products.reduce((max, p) => Math.max(max, Number(p.id) || 0), 0);
+      data.nextProductId = Math.max(Number(data.nextProductId) || 1, maxId + 1);
+      try {
+        fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
+      } catch (e) {}
+    } else if ((!data.productsInitialized || data.deletedProductIds.length === 0) && (!Array.isArray(data.products) || data.products.length === 0)) {
       data.products = seeded;
       data.productsInitialized = true;
+      data.productsCatalogVersion = CATALOG_VERSION_STAMP;
       data.nextProductId = Math.max(Number(data.nextProductId) || 1, seeded.length + 1);
       try {
         fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
       } catch (e) {}
     } else {
       data.products = Array.isArray(data.products) ? data.products : [];
-      const seedById = new Map(getDefaultProductsList().map(sp => [Number(sp.id), sp]));
+      const seedById = new Map(seeded.map(sp => [Number(sp.id), sp]));
       let enrichedAny = false;
       data.products = data.products.map(p => {
         const sp = seedById.get(Number(p.id));
@@ -444,6 +435,9 @@ function readDB() {
           (!Array.isArray(p.variants) && Array.isArray(sp.variants)) ||
           (!Array.isArray(p.gallery) && Array.isArray(sp.gallery)) ||
           (!Array.isArray(p.features) && Array.isArray(sp.features)) ||
+          (!Array.isArray(p.colors) && Array.isArray(sp.colors)) ||
+          (p.stockCount === undefined && sp.stockCount !== undefined) ||
+          (p.sortOrder === undefined && sp.sortOrder !== undefined) ||
           (!p.description && sp.description) ||
           (!p.callPhone && sp.callPhone);
         if (!missingFields) return p;
@@ -452,6 +446,11 @@ function readDB() {
           ...p,
           gallery: Array.isArray(p.gallery) ? p.gallery : sp.gallery,
           variants: Array.isArray(p.variants) ? p.variants : sp.variants,
+          colors: Array.isArray(p.colors) ? p.colors : (sp.colors || []),
+          stockCount: p.stockCount !== undefined ? p.stockCount : (sp.stockCount ?? 25),
+          sortOrder: p.sortOrder !== undefined ? p.sortOrder : (sp.sortOrder ?? Number(p.id)),
+          nameEn: p.nameEn || sp.nameEn || '',
+          nameBn: p.nameBn || sp.nameBn || '',
           description: p.description || sp.description || p.specs,
           benefitsTitle: p.benefitsTitle || sp.benefitsTitle || 'কেন এই পণ্যটি বেছে নেবেন?',
           features: Array.isArray(p.features) ? p.features : sp.features,
@@ -725,6 +724,15 @@ app.get(['/admin', '/admin.html'], async (req, res) => {
     res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
     return res.sendFile(path.join(__dirname, 'admin.html'));
   }
+});
+
+app.get(['/iFix', '/iFix.html', '/ifix', '/ifix.html'], (req, res) => {
+  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  return res.sendFile(path.join(__dirname, 'iFix.html'));
+});
+
+app.get(['/shop', '/shop.html'], (req, res) => {
+  return res.redirect(302, '/iFix.html');
 });
 
 app.use(express.static(__dirname, {
@@ -1055,15 +1063,14 @@ Samsung, Xiaomi, Vivo, Oppo, Realme, Infinix সহ যেকোনো ডিভ
       summary: "অরিজিনাল মোবাইল ডিসপ্লে, ব্যাটারি, আইসি ও মাইক্রো-সোল্ডারিং টুলস স্টোর।",
       text: `### 🛍️ Habib iFix অফিসিয়াল ইকমার্স টেক শপ:
 
-আমাদের **[Shop স্টোর (shop.html)](shop.html)** থেকে আপনি ১০০% জেনুইন মোবাইল রিপেয়ার পার্টস ও ল্যাব টুলস অর্ডার করতে পারবেন!
+আমাদের **[iFix অনলাইন শপ (iFix.html)](iFix.html)** থেকে আপনি মোবাইল চার্জার, পাওয়ার ব্যাংক, ইয়ারবাডস, কভার, গ্লাস ও স্মার্ট গ্যাজেটস অর্ডার করতে পারবেন!
 
-📦 **আমাদের স্টোরে যা যা পাবেন:**
-• 📱 **১০০% অরিজিনাল ডিসপ্লে:** iPhone, Samsung, Xiaomi AMOLED ও IPS প্যানেল
-• 🔋 **হাই-ক্যাপাসিটি ব্যাটারি:** ৬ মাসের রিপ্লেসমেন্ট ওয়ারেন্টি সহ
-• 🔬 **ল্যাব ও মাইক্রো-সোল্ডারিং টুলস:** ডিজিটাল মাইক্রোস্কোপ, হট এয়ার গান, থার্মাল ক্যামেরা, শোল্ডারিং পেস্ট
-• ⚡ **আইসি ও স্পেয়ার্স:** পাওয়ার আইসি, ওকা গ্লাস, টেস্ট পয়েন্ট ক্যাবল
+📦 **আমাদের ৯টি ক্যাটাগরিতে যা যা পাবেন:**
+• ⚡ **চার্জিং ও পাওয়ার:** ফাস্ট চার্জার অ্যাডাপ্টার, ডাটা ক্যাবল, পাওয়ার ব্যাংক, ওয়্যারলেস ও কার চার্জার
+• 🎧 **অডিও ও হেডফোন:** TWS ইয়ারবাডস, নেকব্যান্ড, ওয়্যারড ইয়ারফোন, হেডফোন ও ব্লুটুথ স্পিকার
+• 🛡️ **প্রোটেকশন ও গেমিং:** ব্যাক কভার, টেম্পার্ড/হাইড্রোজেল গ্লাস, ফোন কুলার, স্মার্টওয়াচ ও কলার মাইক
 
-👉 পণ্য দেখতে ও ঘরে বসে অর্ডার করতে উপরে ন্যাভবারের **Shop** অথবা [এখানে ক্লিক করুন (shop.html)](shop.html)!`
+👉 পণ্য দেখতে ও ঘরে বসে অর্ডার করতে উপরে ন্যাভবারের **iFix Shop** অথবা [এখানে ক্লিক করুন (iFix.html)](iFix.html)!`
     };
   }
 
@@ -2906,6 +2913,15 @@ const DEFAULT_GOOGLE_SHEETS_SPREADSHEET_ID = '10BFj8IGwn8Gj0yJm2IYr5CpPCggV7CZ2i
 const inFlightSheetSyncs = new Set();
 
 const ALLOWED_PRODUCT_CATEGORIES = {
+  charging: 'Charging & Power',
+  audio: 'Audio & Headphones',
+  protection: 'Protection & Cases',
+  stands: 'Stands & Holders',
+  storage: 'Storage & Memory',
+  gaming: 'Gaming Accessories',
+  converters: 'Converters & Adapters',
+  smartgadgets: 'Smart Gadgets',
+  misc: 'Essentials & Misc',
   displays: 'Original Display',
   batteries: 'Battery',
   tools: 'Lab Equipment',
@@ -2920,21 +2936,155 @@ const DELIVERY_ZONES = {
 
 function isValidImageUrl(urlStr) {
   const s = String(urlStr || '').trim();
-  return Boolean(s && (s.startsWith('/') || /^https?:\/\//i.test(s)));
+  if (!s) return false;
+  if (s.startsWith('/') || /^https?:\/\//i.test(s)) return s.length <= 2000;
+  return /^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(s) && s.length <= 80000;
 }
 
-function sanitizeProductPayload(body, existingProduct = null) {
+function sanitizeCategoryPayload(body, existingCat = null) {
+  const rawSlug = body.slug !== undefined
+    ? String(body.slug).trim().toLowerCase().replace(/[^a-z0-9_-]/g, '-')
+    : (existingCat ? existingCat.slug : '');
+  const slug = rawSlug.replace(/^-+|-+$/g, '').slice(0, 40);
+  if (!slug || !/^[a-z0-9_-]{2,40}$/.test(slug)) {
+    return { error: 'Category slug must be 2–40 lowercase letters, numbers, hyphens, or underscores.' };
+  }
+
+  const name = body.name !== undefined ? String(body.name).trim().slice(0, 100) : (existingCat ? existingCat.name : '');
+  if (!name || name.length < 2) {
+    return { error: 'Category / Shelf English name must be at least 2 characters.' };
+  }
+
+  const nameBn = body.nameBn !== undefined ? String(body.nameBn).trim().slice(0, 100) : (existingCat ? (existingCat.nameBn || '') : '');
+  const shelfNumber = body.shelfNumber !== undefined
+    ? String(body.shelfNumber).trim().slice(0, 16)
+    : (existingCat ? (existingCat.shelfNumber || '') : '');
+  const subtitle = body.subtitle !== undefined ? String(body.subtitle).trim().slice(0, 200) : (existingCat ? (existingCat.subtitle || '') : '');
+  const icon = body.icon !== undefined ? String(body.icon).trim().slice(0, 60) || 'fa-layer-group' : (existingCat ? (existingCat.icon || 'fa-layer-group') : 'fa-layer-group');
+  const rawBanner = body.bannerImage !== undefined ? String(body.bannerImage).trim() : (existingCat ? (existingCat.bannerImage || '') : '');
+  let bannerImage = '/public/assets/products/hero_editorial.jpg';
+  if (rawBanner) {
+    if (isValidImageUrl(rawBanner)) {
+      bannerImage = rawBanner.slice(0, 80000);
+    } else {
+      return { error: 'Banner image URL must be a valid /, http(s)://, or uploaded image.' };
+    }
+  }
+  const accentColor = body.accentColor !== undefined && /^#[0-9a-fA-F]{3,8}$/.test(String(body.accentColor).trim())
+    ? String(body.accentColor).trim()
+    : (existingCat && existingCat.accentColor ? existingCat.accentColor : '#1d4ed8');
+  let sortOrder = body.sortOrder !== undefined ? parseInt(body.sortOrder, 10) : (existingCat && existingCat.sortOrder !== undefined ? parseInt(existingCat.sortOrder, 10) : 99);
+  if (!Number.isFinite(sortOrder) || sortOrder < 0) sortOrder = 99;
+  sortOrder = Math.min(1000, sortOrder);
+  const active = body.active !== undefined
+    ? (body.active === true || body.active === 'true' || body.active === 1 || body.active === '1')
+    : (existingCat ? existingCat.active !== false : true);
+
+  return {
+    category: {
+      slug,
+      shelfNumber,
+      name,
+      nameBn,
+      subtitle,
+      icon,
+      bannerImage,
+      accentColor,
+      sortOrder,
+      active
+    }
+  };
+}
+
+let firestoreCategoriesCache = { data: null, fetchedAt: 0, inFlight: null };
+function invalidateFirestoreCategoriesCache() {
+  firestoreCategoriesCache = { data: null, fetchedAt: 0, inFlight: null };
+}
+
+async function fetchFirestoreCategoriesList({ forceRefresh = false } = {}) {
+  if (!fbClientDb || !fbFsFns) return null;
+  if (!forceRefresh && firestoreCategoriesCache.data !== null && (Date.now() - firestoreCategoriesCache.fetchedAt < FIRESTORE_PUBLIC_CACHE_TTL_MS)) {
+    return firestoreCategoriesCache.data;
+  }
+  if (!forceRefresh && firestoreCategoriesCache.inFlight) {
+    return firestoreCategoriesCache.inFlight;
+  }
+
+  const promise = (async () => {
+    try {
+      const snap = await Promise.race([
+        fbFsFns.getDocs(fbFsFns.collection(fbClientDb, 'categories')),
+        new Promise((resolve) => setTimeout(() => resolve(null), 1200))
+      ]);
+      if (!snap || typeof snap.forEach !== 'function') return firestoreCategoriesCache.data || null;
+      const list = [];
+      snap.forEach((docSnap) => {
+        const data = docSnap.data();
+        if (data && data.slug && data.name) {
+          list.push({ ...data, id: Number(data.id) || parseInt(docSnap.id, 10) || undefined });
+        }
+      });
+      firestoreCategoriesCache = { data: list, fetchedAt: Date.now(), inFlight: null };
+      return list;
+    } catch (err) {
+      return firestoreCategoriesCache.data || null;
+    } finally {
+      if (firestoreCategoriesCache.inFlight === promise) {
+        firestoreCategoriesCache.inFlight = null;
+      }
+    }
+  })();
+
+  firestoreCategoriesCache.inFlight = promise;
+  return promise;
+}
+
+async function getMergedShopCategories(db) {
+  const localCats = Array.isArray(db.categories) && db.categories.length > 0
+    ? db.categories
+    : getDefaultCategoriesList();
+  const deletedSet = new Set((db.deletedCategoryIds || []).map(x => String(x)));
+  const remoteRaw = await fetchFirestoreCategoriesList();
+  const remoteCats = Array.isArray(remoteRaw) ? remoteRaw : [];
+
+  const bySlug = new Map();
+  localCats.forEach(c => {
+    if (!deletedSet.has(String(c.slug)) && !deletedSet.has(String(c.id))) {
+      bySlug.set(String(c.slug), c);
+    }
+  });
+  remoteCats.forEach(rc => {
+    if (deletedSet.has(String(rc.slug)) || (rc.id && deletedSet.has(String(rc.id)))) return;
+    const existing = bySlug.get(String(rc.slug));
+    if (!existing || (rc.updatedAt && (!existing.updatedAt || rc.updatedAt >= existing.updatedAt))) {
+      bySlug.set(String(rc.slug), { ...existing, ...rc });
+    }
+  });
+
+  const result = Array.from(bySlug.values());
+  if (result.length === 0 && deletedSet.size === 0) {
+    return getDefaultCategoriesList();
+  }
+  return result.sort((a, b) => (Number(a.sortOrder ?? 999) - Number(b.sortOrder ?? 999)) || (Number(a.id || 0) - Number(b.id || 0)));
+}
+
+function sanitizeProductPayload(body, existingProduct = null, db = null) {
   const name = body.name !== undefined ? String(body.name).trim().slice(0, 160) : (existingProduct ? existingProduct.name : '');
   if (!name || name.length < 2) {
     return { error: 'Product name must be at least 2 characters.' };
   }
 
-  let category = body.category !== undefined ? String(body.category).trim().toLowerCase() : (existingProduct ? existingProduct.category : 'displays');
+  const nameEn = body.nameEn !== undefined ? String(body.nameEn).trim().slice(0, 160) : (existingProduct ? (existingProduct.nameEn || '') : '');
+  const nameBn = body.nameBn !== undefined ? String(body.nameBn).trim().slice(0, 160) : (existingProduct ? (existingProduct.nameBn || '') : '');
+
+  let category = body.category !== undefined ? String(body.category).trim().toLowerCase() : (existingProduct ? existingProduct.category : 'charging');
   if (!/^[a-z0-9_-]{2,40}$/.test(category)) {
-    category = 'displays';
+    category = 'charging';
   }
 
-  const defaultCatLabel = ALLOWED_PRODUCT_CATEGORIES[category] || 'Repair Parts';
+  const dbCats = db && Array.isArray(db.categories) ? db.categories : getDefaultCategoriesList();
+  const matchedCat = dbCats.find(c => String(c.slug).toLowerCase() === category);
+  const defaultCatLabel = (matchedCat && matchedCat.name) || ALLOWED_PRODUCT_CATEGORIES[category] || 'Accessories';
   const catLabel = body.catLabel !== undefined
     ? String(body.catLabel).trim().slice(0, 60) || defaultCatLabel
     : (existingProduct ? existingProduct.catLabel : defaultCatLabel);
@@ -2990,12 +3140,12 @@ function sanitizeProductPayload(body, existingProduct = null) {
   if (!Number.isFinite(reviews) || reviews < 0) reviews = 0;
 
   const rawImage = body.image !== undefined ? String(body.image).trim() : (existingProduct ? existingProduct.image : '');
-  let image = 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=600&q=75';
+  let image = '/public/assets/products/charger_adapter.jpg';
   if (rawImage) {
     if (isValidImageUrl(rawImage)) {
-      image = rawImage.slice(0, 1000);
+      image = rawImage.slice(0, 80000);
     } else {
-      return { error: 'Product image URL must begin with http://, https://, or /' };
+      return { error: 'Product image URL must be a valid /, http(s)://, or uploaded image.' };
     }
   }
 
@@ -3005,7 +3155,7 @@ function sanitizeProductPayload(body, existingProduct = null) {
       ? body.gallery
       : String(body.gallery || '').split(/[\n,]+/);
     gallery = rawList
-      .map(u => String(u || '').trim().slice(0, 1000))
+      .map(u => String(u || '').trim().slice(0, 80000))
       .filter(u => isValidImageUrl(u))
       .slice(0, 8);
   } else if (existingProduct && Array.isArray(existingProduct.gallery)) {
@@ -3049,6 +3199,28 @@ function sanitizeProductPayload(body, existingProduct = null) {
     ? (body.inStock === true || body.inStock === 'true' || body.inStock === 1 || body.inStock === '1')
     : (existingProduct ? Boolean(existingProduct.inStock) : true);
 
+  let stockCount = body.stockCount !== undefined
+    ? parseInt(body.stockCount, 10)
+    : (existingProduct && existingProduct.stockCount !== undefined ? parseInt(existingProduct.stockCount, 10) : (inStock ? 25 : 0));
+  if (!Number.isFinite(stockCount) || stockCount < 0) stockCount = inStock ? 10 : 0;
+  stockCount = Math.min(1000000, stockCount);
+
+  let colors = [];
+  if (body.colors !== undefined) {
+    const rawColors = Array.isArray(body.colors)
+      ? body.colors
+      : String(body.colors || '').split(',');
+    colors = rawColors.map(c => String(c || '').trim().slice(0, 32)).filter(Boolean).slice(0, 12);
+  } else if (existingProduct && Array.isArray(existingProduct.colors)) {
+    colors = existingProduct.colors.map(c => String(c || '').trim().slice(0, 32)).filter(Boolean).slice(0, 12);
+  }
+
+  let sortOrder = body.sortOrder !== undefined
+    ? parseInt(body.sortOrder, 10)
+    : (existingProduct && existingProduct.sortOrder !== undefined ? parseInt(existingProduct.sortOrder, 10) : 999);
+  if (!Number.isFinite(sortOrder)) sortOrder = 999;
+  sortOrder = Math.max(-10000, Math.min(1000000, sortOrder));
+
   const badge = body.badge !== undefined
     ? String(body.badge).trim().slice(0, 40)
     : (existingProduct && existingProduct.badge ? existingProduct.badge : '');
@@ -3056,6 +3228,8 @@ function sanitizeProductPayload(body, existingProduct = null) {
   return {
     product: {
       name,
+      nameEn: nameEn || name,
+      nameBn,
       category,
       catLabel,
       price,
@@ -3065,12 +3239,15 @@ function sanitizeProductPayload(body, existingProduct = null) {
       image,
       gallery,
       variants,
+      colors,
       specs: specs || '100% Lab Tested Genuine Quality.',
       description: description || specs || '100% Lab Tested Genuine Quality.',
       benefitsTitle: benefitsTitle || 'কেন এই পণ্যটি বেছে নেবেন?',
       features,
       callPhone,
       inStock,
+      stockCount,
+      sortOrder,
       badge
     }
   };
@@ -3141,34 +3318,32 @@ async function fetchFirestoreProductById(productId) {
 }
 
 async function getMergedShopProducts(db) {
-  const localProducts = Array.isArray(db.products) ? db.products : [];
+  const localProducts = Array.isArray(db.products) && db.products.length > 0
+    ? db.products
+    : getDefaultProductsList();
   const deletedSet = new Set((db.deletedProductIds || []).map(x => Number(x)));
-  const remoteProducts = await fetchFirestoreProductsList();
+  const remoteRaw = await fetchFirestoreProductsList();
+  const remoteProducts = Array.isArray(remoteRaw)
+    ? remoteRaw.filter(p => !isLegacyUncustomizedProduct(p))
+    : [];
 
   let merged = [];
-  if (remoteProducts && remoteProducts.length > 0) {
-    const byId = new Map();
-    // Remote Firestore catalog is authoritative across serverless cold starts
-    remoteProducts.forEach(p => {
-      if (!deletedSet.has(Number(p.id))) {
-        byId.set(Number(p.id), p);
-      }
-    });
-    // Include any fresher local writes in case Firestore mirror is lagging
-    localProducts.forEach(lp => {
-      const lid = Number(lp.id);
-      if (deletedSet.has(lid)) return;
-      const existing = byId.get(lid);
-      if (!existing) {
-        if (lp.updatedAt || !remoteProducts.length) byId.set(lid, lp);
-      } else if (lp.updatedAt && existing.updatedAt && lp.updatedAt > existing.updatedAt) {
-        byId.set(lid, lp);
-      }
-    });
-    merged = Array.from(byId.values());
-  } else {
-    merged = localProducts.filter(p => !deletedSet.has(Number(p.id)));
-  }
+  const byId = new Map();
+  localProducts.forEach(lp => {
+    const lid = Number(lp.id);
+    if (!deletedSet.has(lid) && !isLegacyUncustomizedProduct(lp)) {
+      byId.set(lid, lp);
+    }
+  });
+  remoteProducts.forEach(rp => {
+    const rid = Number(rp.id);
+    if (deletedSet.has(rid)) return;
+    const existing = byId.get(rid);
+    if (!existing || (rp.updatedAt && (!existing.updatedAt || rp.updatedAt >= existing.updatedAt))) {
+      byId.set(rid, rp);
+    }
+  });
+  merged = Array.from(byId.values());
 
   if (merged.length === 0 && deletedSet.size === 0) {
     return getDefaultProductsList();
@@ -3176,13 +3351,408 @@ async function getMergedShopProducts(db) {
   return merged;
 }
 
+// Public Shop Categories / Shelves API
+app.get('/api/categories', async (req, res) => {
+  res.setHeader('Cache-Control', 'public, max-age=15, stale-while-revalidate=45');
+  const db = readDB();
+  const categories = await getMergedShopCategories(db);
+  res.json({ success: true, categories: categories.filter(c => c.active !== false) });
+});
+
+app.get('/api/admin/categories', checkAdmin, async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  const db = readDB();
+  const categories = await getMergedShopCategories(db);
+  res.json({ success: true, categories });
+});
+
+app.post('/api/admin/categories', checkAdmin, async (req, res) => {
+  if (!verifyAdminCsrf(req)) {
+    return res.status(403).json({ error: 'CSRF validation failed for admin category action.' });
+  }
+  const { category, error } = sanitizeCategoryPayload(req.body || {});
+  if (error) return res.status(400).json({ error });
+
+  const db = readDB();
+  db.categories = Array.isArray(db.categories) ? db.categories : getDefaultCategoriesList();
+  if (db.categories.some(c => String(c.slug).toLowerCase() === category.slug)) {
+    return res.status(409).json({ error: `A category/shelf with slug "${category.slug}" already exists.` });
+  }
+  const maxCatId = db.categories.reduce((m, c) => Math.max(m, Number(c.id) || 0), 0);
+  db.nextCategoryId = Math.max(Number(db.nextCategoryId) || 1, maxCatId + 1);
+  const newId = db.nextCategoryId++;
+  const shelfNum = category.shelfNumber || `SHELF ${String(newId).padStart(2, '0')}`;
+  const created = {
+    id: newId,
+    ...category,
+    shelfNumber: shelfNum,
+    updatedAt: new Date().toISOString(),
+    updatedBy: req.adminUser.email
+  };
+  db.categories.push(created);
+  db.deletedCategoryIds = (db.deletedCategoryIds || []).filter(x => String(x) !== created.slug && String(x) !== String(created.id));
+  db.auditLogs = db.auditLogs || [];
+  db.auditLogs.unshift({
+    action: 'CATEGORY_CREATED',
+    adminEmail: req.adminUser.email,
+    details: { id: created.id, slug: created.slug, name: created.name },
+    timestamp: new Date().toLocaleString('en-GB')
+  });
+  if (db.auditLogs.length > 500) db.auditLogs.pop();
+  writeDB(db);
+  invalidateFirestoreCategoriesCache();
+  res.status(201).json({ success: true, category: created });
+});
+
+async function handleAdminUpdateCategory(req, res) {
+  if (!verifyAdminCsrf(req)) {
+    return res.status(403).json({ error: 'CSRF validation failed for admin category action.' });
+  }
+  const rawKey = String(req.params.id || '').trim();
+  const db = readDB();
+  db.categories = Array.isArray(db.categories) && db.categories.length ? db.categories : getDefaultCategoriesList();
+  const idx = db.categories.findIndex(c => String(c.id) === rawKey || String(c.slug) === rawKey.toLowerCase());
+  if (idx === -1) {
+    return res.status(404).json({ error: 'Category / Shelf not found.' });
+  }
+  const existingCat = db.categories[idx];
+  const { category, error } = sanitizeCategoryPayload({ ...req.body, slug: existingCat.slug }, existingCat);
+  if (error) return res.status(400).json({ error });
+
+  const updated = {
+    ...existingCat,
+    ...category,
+    id: Number(existingCat.id),
+    slug: existingCat.slug,
+    updatedAt: new Date().toISOString(),
+    updatedBy: req.adminUser.email
+  };
+  db.categories[idx] = updated;
+  db.auditLogs = db.auditLogs || [];
+  db.auditLogs.unshift({
+    action: 'CATEGORY_UPDATED',
+    adminEmail: req.adminUser.email,
+    details: { id: updated.id, slug: updated.slug, name: updated.name },
+    timestamp: new Date().toLocaleString('en-GB')
+  });
+  if (db.auditLogs.length > 500) db.auditLogs.pop();
+  writeDB(db);
+  invalidateFirestoreCategoriesCache();
+  res.json({ success: true, category: updated });
+}
+
+app.patch('/api/admin/categories/:id', checkAdmin, handleAdminUpdateCategory);
+app.put('/api/admin/categories/:id', checkAdmin, handleAdminUpdateCategory);
+
+app.delete('/api/admin/categories/:id', checkAdmin, async (req, res) => {
+  if (!verifyAdminCsrf(req)) {
+    return res.status(403).json({ error: 'CSRF validation failed for admin category action.' });
+  }
+  const rawKey = String(req.params.id || '').trim();
+  const db = readDB();
+  db.categories = Array.isArray(db.categories) ? db.categories : [];
+  const target = db.categories.find(c => String(c.id) === rawKey || String(c.slug) === rawKey.toLowerCase());
+  if (!target) {
+    return res.status(404).json({ error: 'Category not found.' });
+  }
+  db.categories = db.categories.filter(c => String(c.slug) !== String(target.slug));
+  db.deletedCategoryIds = Array.from(new Set([...(db.deletedCategoryIds || []), String(target.slug), String(target.id)]));
+  writeDB(db);
+  invalidateFirestoreCategoriesCache();
+  res.json({ success: true });
+});
+
+// ==================== STOREFRONT BANNERS (HERO & PROMO) API ====================
+function sanitizeBannerPayload(body, existingBanner = null) {
+  const title = body.title !== undefined ? String(body.title).trim().slice(0, 140) : (existingBanner ? existingBanner.title : '');
+  if (!title || title.length < 2) {
+    return { error: 'Banner headline must be at least 2 characters.' };
+  }
+  const subtitle = body.subtitle !== undefined ? String(body.subtitle).trim().slice(0, 320) : (existingBanner ? (existingBanner.subtitle || '') : '');
+  const badgeText = body.badgeText !== undefined ? String(body.badgeText).trim().slice(0, 60) : (existingBanner ? (existingBanner.badgeText || '') : '');
+  const ctaText = body.ctaText !== undefined ? String(body.ctaText).trim().slice(0, 40) : (existingBanner ? (existingBanner.ctaText || 'Shop Now') : 'Shop Now');
+  const ctaLink = body.ctaLink !== undefined ? String(body.ctaLink).trim().slice(0, 160) : (existingBanner ? (existingBanner.ctaLink || '#catalogSection') : '#catalogSection');
+  const secondaryCtaText = body.secondaryCtaText !== undefined ? String(body.secondaryCtaText).trim().slice(0, 40) : (existingBanner ? (existingBanner.secondaryCtaText || '') : '');
+  const secondaryCtaLink = body.secondaryCtaLink !== undefined ? String(body.secondaryCtaLink).trim().slice(0, 160) : (existingBanner ? (existingBanner.secondaryCtaLink || '#offersFilter') : '#offersFilter');
+  const rawPlacement = body.placement !== undefined ? String(body.placement).trim().toLowerCase() : (existingBanner ? existingBanner.placement : 'hero');
+  const placement = rawPlacement === 'promo' ? 'promo' : 'hero';
+
+  const rawImage = body.image !== undefined ? String(body.image).trim() : (existingBanner ? (existingBanner.image || '') : '');
+  let image = placement === 'promo' ? '/public/assets/products/promo_editorial.jpg' : '/public/assets/products/hero_editorial.jpg';
+  if (rawImage) {
+    if (isValidImageUrl(rawImage)) {
+      image = rawImage.slice(0, 80000);
+    } else {
+      return { error: 'Banner image URL must be a valid /, http(s)://, or uploaded image.' };
+    }
+  }
+
+  let sortOrder = body.sortOrder !== undefined ? parseInt(body.sortOrder, 10) : (existingBanner && existingBanner.sortOrder !== undefined ? parseInt(existingBanner.sortOrder, 10) : 1);
+  if (!Number.isFinite(sortOrder) || sortOrder < 0) sortOrder = 1;
+  sortOrder = Math.min(1000, sortOrder);
+
+  const active = body.active !== undefined
+    ? (body.active === true || body.active === 'true' || body.active === 1 || body.active === '1')
+    : (existingBanner ? existingBanner.active !== false : true);
+
+  return {
+    banner: {
+      placement,
+      badgeText,
+      title,
+      subtitle,
+      ctaText,
+      ctaLink,
+      secondaryCtaText,
+      secondaryCtaLink,
+      image,
+      sortOrder,
+      active
+    }
+  };
+}
+
+let firestoreBannersCache = { data: null, fetchedAt: 0, inFlight: null };
+function invalidateFirestoreBannersCache() {
+  firestoreBannersCache = { data: null, fetchedAt: 0, inFlight: null };
+}
+
+async function fetchFirestoreBannersList({ forceRefresh = false } = {}) {
+  if (!fbClientDb || !fbFsFns) return null;
+  if (!forceRefresh && firestoreBannersCache.data !== null && (Date.now() - firestoreBannersCache.fetchedAt < FIRESTORE_PUBLIC_CACHE_TTL_MS)) {
+    return firestoreBannersCache.data;
+  }
+  if (!forceRefresh && firestoreBannersCache.inFlight) {
+    return firestoreBannersCache.inFlight;
+  }
+  const promise = (async () => {
+    try {
+      const snap = await Promise.race([
+        fbFsFns.getDocs(fbFsFns.collection(fbClientDb, 'banners')),
+        new Promise((resolve) => setTimeout(() => resolve(null), 1200))
+      ]);
+      if (!snap || typeof snap.forEach !== 'function') return firestoreBannersCache.data || null;
+      const list = [];
+      snap.forEach((docSnap) => {
+        const data = docSnap.data();
+        if (data && data.title) {
+          const nid = Number(data.id) || parseInt(docSnap.id, 10);
+          if (Number.isFinite(nid) && nid > 0) list.push({ ...data, id: nid });
+        }
+      });
+      firestoreBannersCache = { data: list, fetchedAt: Date.now(), inFlight: null };
+      return list;
+    } catch (err) {
+      return firestoreBannersCache.data || null;
+    } finally {
+      if (firestoreBannersCache.inFlight === promise) firestoreBannersCache.inFlight = null;
+    }
+  })();
+  firestoreBannersCache.inFlight = promise;
+  return promise;
+}
+
+async function getMergedShopBanners(db) {
+  const localBanners = Array.isArray(db.banners) && db.banners.length > 0
+    ? db.banners
+    : getDefaultBannersList();
+  const deletedSet = new Set((db.deletedBannerIds || []).map(x => Number(x)));
+  const remoteRaw = await fetchFirestoreBannersList();
+  const remoteBanners = Array.isArray(remoteRaw) ? remoteRaw : [];
+
+  const byId = new Map();
+  localBanners.forEach(b => {
+    const bid = Number(b.id);
+    if (!deletedSet.has(bid)) byId.set(bid, b);
+  });
+  remoteBanners.forEach(rb => {
+    const bid = Number(rb.id);
+    if (deletedSet.has(bid)) return;
+    const existing = byId.get(bid);
+    if (!existing || (rb.updatedAt && (!existing.updatedAt || rb.updatedAt >= existing.updatedAt))) {
+      byId.set(bid, { ...existing, ...rb, id: bid });
+    }
+  });
+
+  const result = Array.from(byId.values());
+  if (result.length === 0 && deletedSet.size === 0) return getDefaultBannersList();
+  return result.sort((a, b) => (Number(a.sortOrder ?? 999) - Number(b.sortOrder ?? 999)) || (Number(a.id) - Number(b.id)));
+}
+
+app.get('/api/banners', async (req, res) => {
+  res.setHeader('Cache-Control', 'public, max-age=15, stale-while-revalidate=45');
+  const db = readDB();
+  const banners = await getMergedShopBanners(db);
+  res.json({ success: true, banners: banners.filter(b => b.active !== false) });
+});
+
+app.get('/api/admin/banners', checkAdmin, async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  const db = readDB();
+  const banners = await getMergedShopBanners(db);
+  res.json({ success: true, banners });
+});
+
+app.post('/api/admin/banners', checkAdmin, async (req, res) => {
+  if (!verifyAdminCsrf(req)) {
+    return res.status(403).json({ error: 'CSRF validation failed for admin banner action.' });
+  }
+  const { banner, error } = sanitizeBannerPayload(req.body || {});
+  if (error) return res.status(400).json({ error });
+
+  const db = readDB();
+  db.banners = Array.isArray(db.banners) ? db.banners : getDefaultBannersList();
+  const maxId = db.banners.reduce((m, b) => Math.max(m, Number(b.id) || 0), 0);
+  db.nextBannerId = Math.max(Number(db.nextBannerId) || 1, maxId + 1);
+  const newId = db.nextBannerId++;
+  const created = {
+    id: newId,
+    ...banner,
+    updatedAt: new Date().toISOString(),
+    updatedBy: req.adminUser.email
+  };
+  db.banners.push(created);
+  db.deletedBannerIds = (db.deletedBannerIds || []).filter(x => Number(x) !== newId);
+  db.auditLogs = db.auditLogs || [];
+  db.auditLogs.unshift({
+    action: 'BANNER_CREATED',
+    adminEmail: req.adminUser.email,
+    details: { id: created.id, title: created.title, placement: created.placement },
+    timestamp: new Date().toLocaleString('en-GB')
+  });
+  if (db.auditLogs.length > 500) db.auditLogs.pop();
+  writeDB(db);
+  invalidateFirestoreBannersCache();
+  res.status(201).json({ success: true, banner: created });
+});
+
+async function handleAdminUpdateBanner(req, res) {
+  if (!verifyAdminCsrf(req)) {
+    return res.status(403).json({ error: 'CSRF validation failed for admin banner action.' });
+  }
+  const targetId = parseInt(req.params.id, 10);
+  if (!Number.isFinite(targetId)) {
+    return res.status(400).json({ error: 'Invalid banner ID.' });
+  }
+  const db = readDB();
+  db.banners = Array.isArray(db.banners) && db.banners.length ? db.banners : getDefaultBannersList();
+  const idx = db.banners.findIndex(b => Number(b.id) === targetId);
+  if (idx === -1) return res.status(404).json({ error: 'Banner not found.' });
+
+  const existing = db.banners[idx];
+  const { banner, error } = sanitizeBannerPayload(req.body || {}, existing);
+  if (error) return res.status(400).json({ error });
+
+  const updated = {
+    ...existing,
+    ...banner,
+    id: Number(existing.id),
+    updatedAt: new Date().toISOString(),
+    updatedBy: req.adminUser.email
+  };
+  db.banners[idx] = updated;
+  db.auditLogs = db.auditLogs || [];
+  db.auditLogs.unshift({
+    action: 'BANNER_UPDATED',
+    adminEmail: req.adminUser.email,
+    details: { id: updated.id, title: updated.title, placement: updated.placement },
+    timestamp: new Date().toLocaleString('en-GB')
+  });
+  if (db.auditLogs.length > 500) db.auditLogs.pop();
+  writeDB(db);
+  invalidateFirestoreBannersCache();
+  res.json({ success: true, banner: updated });
+}
+
+app.patch('/api/admin/banners/:id', checkAdmin, handleAdminUpdateBanner);
+app.put('/api/admin/banners/:id', checkAdmin, handleAdminUpdateBanner);
+
+app.delete('/api/admin/banners/:id', checkAdmin, async (req, res) => {
+  if (!verifyAdminCsrf(req)) {
+    return res.status(403).json({ error: 'CSRF validation failed for admin banner action.' });
+  }
+  const targetId = parseInt(req.params.id, 10);
+  if (!Number.isFinite(targetId)) return res.status(400).json({ error: 'Invalid banner ID.' });
+
+  const db = readDB();
+  db.banners = Array.isArray(db.banners) ? db.banners : [];
+  if (!db.banners.some(b => Number(b.id) === targetId)) {
+    return res.status(404).json({ error: 'Banner not found.' });
+  }
+  db.banners = db.banners.filter(b => Number(b.id) !== targetId);
+  db.deletedBannerIds = Array.from(new Set([...(db.deletedBannerIds || []), targetId]));
+  writeDB(db);
+  invalidateFirestoreBannersCache();
+  res.json({ success: true });
+});
+
 // Public Shop Catalog API
 app.get('/api/products', async (req, res) => {
   res.setHeader('Cache-Control', 'public, max-age=15, stale-while-revalidate=45');
   const db = readDB();
   const merged = await getMergedShopProducts(db);
-  const list = merged.slice().sort((a, b) => Number(a.id) - Number(b.id));
+  const list = merged.slice().sort((a, b) => (Number(a.sortOrder ?? a.id) - Number(b.sortOrder ?? b.id)) || (Number(a.id) - Number(b.id)));
   res.json({ success: true, products: list });
+});
+
+// Admin Product Image Upload Endpoint (Protected by checkAdmin + CSRF)
+const productUploadMiddleware = multer
+  ? multer({
+      storage: multer.memoryStorage(),
+      limits: { fileSize: 5 * 1024 * 1024 }
+    })
+  : null;
+
+app.post('/api/admin/products/upload', checkAdmin, (req, res) => {
+  if (!verifyAdminCsrf(req)) {
+    return res.status(403).json({ error: 'CSRF validation failed for product image upload.' });
+  }
+  if (!productUploadMiddleware || !sharp) {
+    return res.status(503).json({ error: 'Image upload processor is unavailable.' });
+  }
+  productUploadMiddleware.single('image')(req, res, async (uploadErr) => {
+    if (uploadErr) {
+      return res.status(400).json({ error: uploadErr.message || 'Image upload failed (max 5MB).' });
+    }
+    if (!req.file || !req.file.buffer) {
+      return res.status(400).json({ error: 'Please select an image file to upload.' });
+    }
+    try {
+      await sharp(req.file.buffer).metadata();
+      if (!process.env.VERCEL) {
+        const outDir = path.join(__dirname, 'public', 'assets', 'products');
+        fs.mkdirSync(outDir, { recursive: true });
+        const fileName = `upload_${Date.now()}_${crypto.randomBytes(3).toString('hex')}.jpg`;
+        const outPath = path.join(outDir, fileName);
+        await sharp(req.file.buffer)
+          .rotate()
+          .resize(600, 600, { fit: 'inside', withoutEnlargement: true })
+          .flatten({ background: '#ffffff' })
+          .jpeg({ quality: 86, mozjpeg: true })
+          .toFile(outPath);
+        return res.json({ success: true, url: `/public/assets/products/${fileName}` });
+      }
+      const webpBuf = await sharp(req.file.buffer)
+        .rotate()
+        .resize(360, 360, { fit: 'inside', withoutEnlargement: true })
+        .flatten({ background: '#ffffff' })
+        .webp({ quality: 68 })
+        .toBuffer();
+      const dataUri = `data:image/webp;base64,${webpBuf.toString('base64')}`;
+      if (dataUri.length > 78000) {
+        const smallerBuf = await sharp(req.file.buffer)
+          .rotate()
+          .resize(260, 260, { fit: 'inside', withoutEnlargement: true })
+          .flatten({ background: '#ffffff' })
+          .webp({ quality: 52 })
+          .toBuffer();
+        return res.json({ success: true, url: `data:image/webp;base64,${smallerBuf.toString('base64')}` });
+      }
+      return res.json({ success: true, url: dataUri });
+    } catch (procErr) {
+      return res.status(400).json({ error: 'Uploaded file is not a valid image (PNG, JPG, WebP supported).' });
+    }
+  });
 });
 
 // Admin Shop Products CRUD API (Protected by checkAdmin + CSRF)
@@ -3198,12 +3768,12 @@ app.post('/api/admin/products', checkAdmin, async (req, res) => {
   if (!verifyAdminCsrf(req)) {
     return res.status(403).json({ error: 'CSRF validation failed for admin product action.' });
   }
-  const { product, error } = sanitizeProductPayload(req.body || {});
+  const db = readDB();
+  const { product, error } = sanitizeProductPayload(req.body || {}, null, db);
   if (error) {
     return res.status(400).json({ error });
   }
 
-  const db = readDB();
   db.products = db.products || [];
   db.productsInitialized = true;
   const remoteList = await fetchFirestoreProductsList({ forceRefresh: true }).catch(() => null);
@@ -3258,7 +3828,7 @@ async function handleAdminUpdateProduct(req, res) {
     return res.status(404).json({ error: 'Product not found.' });
   }
 
-  const { product, error } = sanitizeProductPayload(req.body || {}, existing);
+  const { product, error } = sanitizeProductPayload(req.body || {}, existing, db);
   if (error) {
     return res.status(400).json({ error });
   }
@@ -3688,7 +4258,7 @@ app.post('/api/orders', async (req, res) => {
 
     let product = db.products.find(p => Number(p.id) === prodId);
     const fsProduct = await fetchFirestoreProductById(prodId);
-    if (fsProduct) {
+    if (fsProduct && !isLegacyUncustomizedProduct(fsProduct)) {
       product = fsProduct;
     }
     if (!product) {

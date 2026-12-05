@@ -37,7 +37,7 @@
     { page: 'free-offer.html', label: 'Free Offers', icon: 'fa-gift' },
     { page: 'services.html', label: 'Free Services', icon: 'fa-screwdriver-wrench' },
     { page: 'background-remover.html', label: 'BG Remover Studio', icon: 'fa-wand-magic-sparkles' },
-    { page: 'shop.html', label: 'Shop', icon: 'fa-bag-shopping' },
+    { page: 'iFix.html', label: 'iFix Shop', icon: 'fa-bag-shopping' },
     { page: 'courses.html', label: 'Courses', icon: 'fa-graduation-cap' },
     { page: 'blog.html', label: 'Blog', icon: 'fa-newspaper' }
   ];

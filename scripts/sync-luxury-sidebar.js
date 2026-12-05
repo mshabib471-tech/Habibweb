@@ -57,9 +57,9 @@ const SIDEBAR_HTML = `    <!-- Mobile Backdrop -->
                 <i class="fa-solid fa-screwdriver-wrench w-5 text-center text-sm"></i>
                 <span class="text-sm font-bold">Free Services</span>
             </a>
-            <a href="shop.html" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all" data-page="shop.html">
+            <a href="iFix.html" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all" data-page="iFix.html">
                 <i class="fa-solid fa-bag-shopping w-5 text-center text-sm"></i>
-                <span class="text-sm font-bold">Shop</span>
+                <span class="text-sm font-bold">iFix Shop</span>
             </a>
             <a href="courses.html" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all" data-page="courses.html">
                 <i class="fa-solid fa-graduation-cap w-5 text-center text-sm"></i>
@@ -130,7 +130,7 @@ const HEADER_HTML = `    <!-- Main Content Wrapper (adjust for sidebar) -->
 const TARGET_FILES = [
   'index.html',
   'services.html',
-  'shop.html',
+  'iFix.html',
   'courses.html',
   'free-offer.html',
   'frp.html',

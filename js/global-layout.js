@@ -346,6 +346,60 @@
     });
   }
 
+  function injectGlobalScrollTopButton() {
+    if (document.getElementById('globalScrollTopBtn')) return;
+    if (!document.getElementById('globalScrollTopStyle')) {
+      var st = document.createElement('style');
+      st.id = 'globalScrollTopStyle';
+      st.textContent =
+        '#globalScrollTopBtn{' +
+          'position:fixed;right:18px;bottom:84px;z-index:44;' +
+          'width:46px;height:46px;border-radius:9999px;' +
+          'background:linear-gradient(135deg,#0ea5e9 0%,#0284c7 100%);' +
+          'color:#ffffff!important;border:2px solid rgba(255,255,255,0.92);' +
+          'box-shadow:0 10px 24px rgba(2,132,199,0.36);' +
+          'display:flex;align-items:center;justify-content:center;cursor:pointer;' +
+          'opacity:0;pointer-events:none;transform:translateY(12px) scale(0.92);' +
+          'transition:opacity .22s ease,transform .22s ease,filter .2s ease,bottom .2s ease;' +
+        '}' +
+        '#globalScrollTopBtn.is-visible{opacity:1;pointer-events:auto;transform:translateY(0) scale(1);}' +
+        '#globalScrollTopBtn:hover{filter:brightness(1.08);transform:translateY(-2px) scale(1.04);}';
+      document.head.appendChild(st);
+    }
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'globalScrollTopBtn';
+    btn.setAttribute('aria-label', 'Scroll to top');
+    btn.setAttribute('title', 'Back to Top');
+    btn.innerHTML =
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+        '<path d="M12 4.5L5.25 11.25M12 4.5L18.75 11.25M12 4.5V19.5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</svg>';
+    btn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    document.body.appendChild(btn);
+
+    function syncGlobalScrollTop() {
+      var y = window.scrollY || document.documentElement.scrollTop || 0;
+      btn.classList.toggle('is-visible', y > 180);
+      var adminBar = document.getElementById('adminUniversalQuickBar');
+      var helpLauncher = document.getElementById('habibHelpLauncher');
+      var bottomPx = 84;
+      if (adminBar && helpLauncher) {
+        bottomPx = 144;
+      } else if (adminBar) {
+        bottomPx = 86;
+      }
+      btn.style.bottom = bottomPx + 'px';
+    }
+
+    window.addEventListener('scroll', syncGlobalScrollTop, { passive: true });
+    window.addEventListener('habib-auth-state', syncGlobalScrollTop);
+    setTimeout(syncGlobalScrollTop, 250);
+  }
+
   function mountGlobalChrome() {
     var user = getStoredUser();
     var currentPage = getCurrentPageName();
@@ -361,6 +415,7 @@
     }
 
     bindSidebarAutoClose();
+    injectGlobalScrollTopButton();
   }
 
   function updateAuthChrome(user) {
@@ -429,5 +484,7 @@
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', mountGlobalChrome);
+  } else {
+    injectGlobalScrollTopButton();
   }
 })();

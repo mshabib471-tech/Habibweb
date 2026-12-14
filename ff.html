@@ -162,5 +162,27 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
   }
 })();
 </script>
+<button type="button" id="ffScrollTopBtn" aria-label="Scroll to top" title="Back to Top" style="position:fixed;right:18px;bottom:20px;z-index:44;width:46px;height:46px;border-radius:9999px;background:linear-gradient(135deg,#0ea5e9 0%,#0284c7 100%);color:#fff;border:2px solid rgba(255,255,255,.92);box-shadow:0 10px 24px rgba(2,132,199,.36);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(12px) scale(.92);transition:opacity .22s ease,transform .22s ease;">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M12 4.5L5.25 11.25M12 4.5L18.75 11.25M12 4.5V19.5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+<script>
+(function () {
+  var btn = document.getElementById('ffScrollTopBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  function syncBtn() {
+    var show = (window.scrollY || document.documentElement.scrollTop || 0) > 160;
+    btn.style.opacity = show ? '1' : '0';
+    btn.style.pointerEvents = show ? 'auto' : 'none';
+    btn.style.transform = show ? 'translateY(0) scale(1)' : 'translateY(12px) scale(0.92)';
+  }
+  window.addEventListener('scroll', syncBtn, { passive: true });
+  syncBtn();
+})();
+</script>
 </body>
 </html>

@@ -142,9 +142,18 @@ service cloud.firestore {
         (!('subtotal' in data) || (data.subtotal is number && data.subtotal >= 0 && data.subtotal <= 50000000)) &&
         (!('totalAmount' in data) || (data.totalAmount is number && data.totalAmount >= 0 && data.totalAmount <= 50000000)) &&
         (!('price' in data) || (data.price is string && data.price.size() <= 40)) &&
+        (!('id' in data) || (data.id is int && data.id > 0)) &&
+        (!('productId' in data) || (data.productId is int && data.productId > 0)) &&
+        (!('userId' in data) || (data.userId is string && data.userId.size() <= 128)) &&
+        (!('userCode' in data) || (data.userCode is string && data.userCode.size() <= 64)) &&
+        (!('items' in data) || (data.items is list && data.items.size() <= 30)) &&
+        (!('quantity' in data) || (data.quantity is int && data.quantity >= 1 && data.quantity <= 200)) &&
         (!('paymentMethod' in data) || data.paymentMethod == 'Cash on Delivery') &&
         (!('status' in data) || (data.status is string && data.status.size() <= 32)) &&
-        (!isSignedIn() || !('userId' in data) || data.userId == request.auth.uid);
+        (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 64)) &&
+        (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 64)) &&
+        (!('date' in data) || (data.date is string && data.date.size() <= 64)) &&
+        (!isSignedIn() || !('userId' in data) || data.userId == request.auth.uid || isAdmin());
     }
 
     function isValidContact(data) {
@@ -270,7 +279,8 @@ service cloud.firestore {
       allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
       allow create: if isValidId(orderId) && isValidOrder(incoming()) &&
         (!('status' in incoming()) || incoming().status == 'Pending');
-      allow update: if isAdmin() && isValidId(orderId) && isValidOrder(incoming());
+      allow update: if isAdmin() && isValidId(orderId) && isValidOrder(incoming()) &&
+        (!('createdAt' in existing()) || !('createdAt' in incoming()) || incoming().createdAt == existing().createdAt);
       allow delete: if isAdmin() && isValidId(orderId);
     }
 

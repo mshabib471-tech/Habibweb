@@ -796,6 +796,49 @@ function generateConversationalAIResponse(query, language = 'bn') {
   }
   const deviceLabel = detectedModel || detectedBrand || 'আপনার স্মার্টফোন';
 
+  // 0. iFix ONLINE SHOP — COD DELIVERY, PAYMENT METHOD, ORDER TRACKING & ACCESSORIES
+  if (
+    q.includes('delivery') ||
+    q.includes('ডেলিভারি') ||
+    q.includes('cash on delivery') ||
+    q.includes('payment method') ||
+    q.includes('পেমেন্ট') ||
+    q.includes('track') ||
+    q.includes('order') ||
+    q.includes('অর্ডার') ||
+    q.includes('fast charger') ||
+    q.includes('earbud') ||
+    q.includes('tws') ||
+    q.includes('smartwatch') ||
+    q.includes('power bank') ||
+    q.includes('gadget')
+  ) {
+    return {
+      title: "🛍️ iFix Online Shop ও ক্যাশ অন ডেলিভারি সহায়তা",
+      category: "Shop & Order Assistant",
+      severity: "Normal",
+      estimatedCost: "চট্টগ্রাম ৳80 • সারাদেশ ৳150",
+      repairTime: "২৪ - ৭২ ঘণ্টা ডেলিভারি",
+      summary: "iFix Online Shop-এ শুধুমাত্র Cash on Delivery (COD)-তে জেনুইন মোবাইল এক্সেসরিজ ও স্মার্ট গ্যাজেট অর্ডার করতে পারবেন।",
+      steps: [
+        "Payment Method: শুধুমাত্র Cash on Delivery (পণ্য হাতে পেয়ে টাকা দিন)",
+        "Inside Chattogram Delivery Charge: ৳80 TK",
+        "Outside Chattogram Delivery Charge: ৳150 TK",
+        "Live Order Tracking: Orders বাটনে ক্লিক করে আপনার HIF-... অর্ডার আইডি দিয়ে স্ট্যাটাস দেখুন"
+      ],
+      recommendation: "হোয়াটসঅ্যাপে দ্রুত অর্ডার বা সহায়তার জন্য কল/মেসেজ করুন: 01868-461577",
+      text: `### 🛍️ iFix Online Shop — অর্ডার ও ডেলিভারি তথ্য:
+
+• 💳 **পেমেন্ট মাধ্যম:** শুধুমাত্র **Cash on Delivery (ক্যাশ অন ডেলিভারি)** — পণ্য হাতে পেয়ে টাকা পরিশোধ করুন।
+• 🚚 **ডেলিভারি চার্জ:**
+  - **চট্টগ্রাম জেলার ভেতরে:** **80 TK**
+  - **চট্টগ্রাম জেলার বাহিরে (সারাদেশ):** **150 TK**
+• 📦 **অর্ডার স্ট্যাটাস ট্র্যাকিং:** উপরের **Orders (অর্ডার)** বাটনে ক্লিক করে আপনার \`HIF-...\` অর্ডার আইডি দিয়ে লাইভ স্ট্যাটাস (Pending / Approved / Confirmed / Shipped / Delivered) দেখতে পারবেন।
+• ⚡ **অরিজিনাল এক্সেসরিজ:** GaN ফাস্ট চার্জার, TWS ইয়ারবাড, স্মার্টওয়াচ ও পাওয়ার ব্যাংক শপে রেডি স্টকে আছে।
+• 📞 **দ্রুত সহায়তা ও হোয়াটসঅ্যাপ:** **01868-461577**`
+    };
+  }
+
   // 1. WATER DAMAGE (Highest Emergency Priority)
   if (q.includes('water') || q.includes('পানি') || q.includes('ভিজে') || q.includes('liquid') || q.includes('পানিতে') || q.includes('tea') || q.includes('বৃষ্টি')) {
     return {
@@ -1120,6 +1163,26 @@ Samsung, Xiaomi, Vivo, Oppo, Realme, Infinix সহ যেকোনো ডিভ
     };
   }
 
+  // 14b. iFix ONLINE SHOP, COD DELIVERY & ORDER TRACKING
+  if (q.includes('delivery') || q.includes('ডেলিভারি') || q.includes('cash on delivery') || q.includes('cod') || q.includes('track') || q.includes('অর্ডার') || q.includes('order') || q.includes('charger') || q.includes('earbud') || q.includes('tws') || q.includes('headphone') || q.includes('smartwatch') || q.includes('power bank') || q.includes('gadget') || q.includes('কিনব') || q.includes('দাম কত') || q.includes('চট্টগ্রাম')) {
+    return {
+      title: "🛍️ iFix Online Shop ও ক্যাশ অন ডেলিভারি সহায়তা",
+      category: "Shop & Order Assistant",
+      severity: "Normal",
+      estimatedCost: "চট্টগ্রাম ৳80 • সারাদেশ ৳150",
+      repairTime: "২৪ - ৭২ ঘণ্টা ডেলিভারি",
+      summary: "iFix Online Shop-এ ১০০% ক্যাশ অন ডেলিভারিতে জেনুইন মোবাইল এক্সেসরিজ ও স্মার্ট গ্যাজেট অর্ডার করতে পারবেন।",
+      text: `### 🛍️ iFix Online Shop — অর্ডার ও ডেলিভারি তথ্য:
+
+• 💳 **পেমেন্ট মাধ্যম:** শুধুমাত্র **Cash on Delivery (ক্যাশ অন ডেলিভারি)** — পণ্য হাতে পেয়ে টাকা পরিশোধ করুন।
+• 🚚 **ডেলিভারি চার্জ:**
+  - **চট্টগ্রাম জেলার ভেতরে:** **80 TK**
+  - **চট্টগ্রাম জেলার বাহিরে (সারাদেশ):** **150 TK**
+• 📦 **অর্ডার স্ট্যাটাস ট্র্যাকিং:** উপরের **Orders (অর্ডার)** বাটনে ক্লিক করে আপনার \`HIF-...\` অর্ডার আইডি দিয়ে লাইভ স্ট্যাটাস (Pending / Approved / Confirmed / Shipped / Delivered) দেখতে পারবেন।
+• 📞 **দ্রুত সহায়তা ও হোয়াটসঅ্যাপ:** **01868-461577**`
+    };
+  }
+
   // 15. CONTACT, PHONE NUMBER & DIRECT CALL (Specific Contact Requests)
   if (q.includes('number') || q.includes('phone no') || q.includes('mobile no') || q.includes('whatsapp') || q.includes('হোয়াটসঅ্যাপ') || q.includes('নাম্বার') || q.includes('নম্বর') || q.includes('কথা বলতে') || q.includes('kotha bolte') || q.includes('hotline') || q.includes('হটলাইন') || q.includes('যোগাযোগ') || q.includes('contact') || (q.includes('call') && !q.includes('reball'))) {
     return {
@@ -1201,22 +1264,18 @@ app.post('/api/ai-chat', async (req, res) => {
   let geminiOutput = null;
   if (aiClient) {
     try {
-      const systemInstruction = `You are "Habib iFix AI", an elite senior mobile hardware and software diagnostic agent representing Habib iFix (led by Habib, a renowned mobile technician and trainer in Bangladesh).
+      const systemInstruction = `You are "Habib iFix AI", an elite senior mobile hardware/software diagnostic & iFix Online Shop assistant representing Habib iFix (led by Habib in Chattogram, Bangladesh).
 You specialize in:
 - Smartphone screen/AMOLED replacements (iPhone, Samsung, Xiaomi, Vivo, Oppo, Realme, OnePlus, Pixel)
-- Advanced micro-soldering, Motherboard short circuit fixing, PMIC / Power IC / Audio IC / Charging IC reballing
-- Android FRP Bypass, Flashing, eMMC/UFS reprogramming, Dead boot repair
-- Water damage recovery, Battery replacements with 6-month warranty
-- Online services: Job applications, CV/Resume design, Facebook & Google Ad campaigns.
+- Micro-soldering, Motherboard short circuit fixing, PMIC / Power IC / Charging IC reballing, Water damage & Battery replacements
+- Android FRP Bypass, Flashing, Dead boot repair (/frp.html)
+- iFix Online Shop (/iFix.html): Genuine mobile accessories & smart gadgets (Chargers, Audio/TWS, Protection & Cases, Stands, Memory, Gaming, Converters, Smartwatches). Payment is strictly Cash on Delivery (COD). Delivery charge: Inside Chattogram 80 TK, Outside Chattogram 150 TK. Customers can track live order status in the Orders drawer using their Order ID (HIF-...).
 
 Tone & Style:
-- Warm, polite, empathetic, professional, highly technical yet easy to understand.
-- Supports Bengali (Bangla/Banglish) and English. If user asks in Bengali or Banglish, answer in fluent, encouraging Bengali.
-- Always provide realistic estimated costs in Bangladeshi Taka (৳).
-- Always give actionable technical diagnosis steps and encourage booking a repair or contacting Habib via WhatsApp (+8801868461577).
-- Format responses clearly using markdown bullets and emojis.`;
+- Warm, polite, concise, helpful in Bengali, Banglish, or English (reply in the same language the user asks in).
+- Provide realistic estimates in Bangladeshi Taka (৳) and mention WhatsApp/Hotline (+8801868461577) when helpful.`;
 
-      const prompt = `User Query: "${queryText}". Please provide a helpful, intelligent, direct response in fluent Bengali addressing the user's specific inquiry.`;
+      const prompt = `User Query: "${queryText}". Provide a concise, direct, actionable response.`;
 
       const response = await aiClient.models.generateContent({
         model: 'gemini-2.5-flash',
@@ -2389,24 +2448,31 @@ app.get('/api/user/my-bookings', async (req, res) => {
 });
 
 app.get('/api/user/my-orders', async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
   const authUser = await getAuthenticatedUser(req);
   if (!authUser || !authUser.email) {
     return res.status(401).json({ error: 'Authentication required to view your orders.' });
   }
 
   const userEmail = authUser.email.toLowerCase();
+  const userUid = authUser.uid ? String(authUser.uid) : '';
   const db = readDB();
   const dbUser = (db.users || []).find(u => u.email && u.email.toLowerCase() === userEmail);
   const userCode = dbUser && dbUser.userCode ? dbUser.userCode.toLowerCase() : '';
-  const userPhone = dbUser && dbUser.phone ? dbUser.phone.trim() : '';
+  const userPhoneDigits = dbUser && dbUser.phone ? dbUser.phone.replace(/[^\d]/g, '').slice(-11) : '';
 
   const myOrders = (db.orders || []).filter(o => {
-    if (o.email && o.email.toLowerCase() === userEmail) return true;
-    if (userCode && o.userCode && o.userCode.toLowerCase() === userCode) return true;
-    if (userPhone && o.phone && o.phone.includes(userPhone)) return true;
+    if (userUid && ((o.uid && String(o.uid) === userUid) || (o.userId && String(o.userId) === userUid))) return true;
+    if (o.email && String(o.email).toLowerCase() === userEmail) return true;
+    if (o.customerEmail && String(o.customerEmail).toLowerCase() === userEmail) return true;
+    if (userCode && o.userCode && String(o.userCode).toLowerCase() === userCode) return true;
+    if (userPhoneDigits.length >= 10 && o.phone) {
+      const ordPhoneDigits = String(o.phone).replace(/[^\d]/g, '').slice(-11);
+      if (ordPhoneDigits === userPhoneDigits) return true;
+    }
     return false;
   });
-  res.json(myOrders.sort((a, b) => b.id - a.id));
+  res.json(myOrders.sort((a, b) => Number(b.id || 0) - Number(a.id || 0)));
 });
 
 app.post('/api/user/update-profile', async (req, res) => {
@@ -4388,6 +4454,82 @@ app.post('/api/orders', async (req, res) => {
   });
 });
 
+function serializePublicOrderStatus(o) {
+  return {
+    id: Number(o.id) || 0,
+    orderCode: o.orderCode || `HIF-${o.id}`,
+    status: o.status || 'Pending',
+    updatedAt: o.updatedAt || o.createdAt || '',
+    createdAt: o.createdAt || '',
+    date: o.date || '',
+    productName: o.productName || 'Order Item',
+    quantity: Number(o.quantity || 1),
+    price: o.price || (`৳${Number(o.totalAmount || 0).toLocaleString('en-US')}`),
+    subtotal: Number(o.subtotal || 0),
+    deliveryCharge: Number(o.deliveryCharge || 0),
+    totalAmount: Number(o.totalAmount || 0),
+    deliveryZoneLabel: o.deliveryZoneLabel || '',
+    paymentMethod: o.paymentMethod || 'Cash on Delivery'
+  };
+}
+
+app.post('/api/orders/status-batch', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  const rawCodes = Array.isArray(req.body && req.body.orderCodes) ? req.body.orderCodes : [];
+  const validCodes = rawCodes
+    .slice(0, 30)
+    .map(c => String(c || '').trim())
+    .filter(c => /^[A-Za-z0-9_-]{3,40}$/.test(c));
+
+  if (!validCodes.length) {
+    return res.json({ success: true, orders: [] });
+  }
+
+  const db = readDB();
+  const byUpperCode = new Map();
+  (db.orders || []).forEach(o => {
+    const code = String(o.orderCode || `HIF-${o.id}`).toUpperCase();
+    byUpperCode.set(code, o);
+    if (o.id) byUpperCode.set(String(o.id), o);
+  });
+
+  const matched = [];
+  const seen = new Set();
+  validCodes.forEach(code => {
+    const key = code.toUpperCase();
+    const ord = byUpperCode.get(key);
+    if (ord) {
+      const ordCode = String(ord.orderCode || ord.id);
+      if (!seen.has(ordCode)) {
+        seen.add(ordCode);
+        matched.push(serializePublicOrderStatus(ord));
+      }
+    }
+  });
+
+  res.json({ success: true, orders: matched });
+});
+
+app.get('/api/orders/track', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  const rawCode = String(req.query.code || '').trim();
+  if (!rawCode || !/^[A-Za-z0-9_-]{2,40}$/.test(rawCode)) {
+    return res.status(400).json({ error: 'Valid Order ID (e.g. HIF-100001) is required.' });
+  }
+
+  const db = readDB();
+  const upper = rawCode.toUpperCase();
+  const order = (db.orders || []).find(o => {
+    const code = String(o.orderCode || `HIF-${o.id}`).toUpperCase();
+    return code === upper || String(o.id) === rawCode;
+  });
+
+  if (!order) {
+    return res.status(404).json({ error: `Order "${rawCode}" was not found.` });
+  }
+  res.json({ success: true, order: serializePublicOrderStatus(order) });
+});
+
 app.get('/api/orders', checkAdmin, (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const db = readDB();
@@ -4399,10 +4541,55 @@ function handleUpdateOrderStatus(req, res) {
     return res.status(403).json({ error: 'CSRF validation failed for admin order update.' });
   }
   const db = readDB();
-  const order = (db.orders || []).find(o => Number(o.id) === parseInt(req.params.id, 10));
+  db.orders = db.orders || [];
+  const rawParam = String(req.params.id || '').trim();
+  const numericParam = parseInt(rawParam, 10);
+  const bodyOrderCode = req.body && req.body.orderCode ? String(req.body.orderCode).trim() : '';
+
+  let order = db.orders.find(o =>
+    (Number.isFinite(numericParam) && Number(o.id) === numericParam) ||
+    (rawParam && String(o.orderCode || '').toUpperCase() === rawParam.toUpperCase()) ||
+    (bodyOrderCode && String(o.orderCode || '').toUpperCase() === bodyOrderCode.toUpperCase())
+  );
+
+  // If the order originated from Firestore and isn't in local JSON yet, hydrate from validated snapshot
+  if (!order && req.body && req.body.orderSnapshot && typeof req.body.orderSnapshot === 'object') {
+    const snap = req.body.orderSnapshot;
+    const nextId = Number.isFinite(Number(snap.id)) && Number(snap.id) > 0
+      ? Number(snap.id)
+      : Math.max(Number(db.nextOrderId) || 1, db.orders.reduce((m, o) => Math.max(m, Number(o.id) || 0), 0) + 1);
+    db.nextOrderId = Math.max(Number(db.nextOrderId) || 1, nextId + 1);
+    order = {
+      id: nextId,
+      orderCode: String(snap.orderCode || bodyOrderCode || `HIF-${nextId}`).slice(0, 40),
+      userId: snap.userId ? String(snap.userId).slice(0, 128) : '',
+      userCode: snap.userCode ? String(snap.userCode).slice(0, 64) : '',
+      customerName: String(snap.customerName || 'Customer').slice(0, 100),
+      phone: String(snap.phone || '').slice(0, 30),
+      address: String(snap.address || '').slice(0, 300),
+      customerEmail: String(snap.customerEmail || '').slice(0, 150),
+      email: String(snap.email || snap.customerEmail || '').slice(0, 150),
+      customerNote: String(snap.customerNote || '').slice(0, 400),
+      productName: String(snap.productName || 'Order Item').slice(0, 500),
+      quantity: Number(snap.quantity || 1),
+      deliveryZone: String(snap.deliveryZone || ''),
+      deliveryZoneLabel: String(snap.deliveryZoneLabel || ''),
+      deliveryCharge: Number(snap.deliveryCharge || 0),
+      subtotal: Number(snap.subtotal || 0),
+      totalAmount: Number(snap.totalAmount || 0),
+      price: String(snap.price || (`৳${Number(snap.totalAmount || 0).toLocaleString('en-US')}`)),
+      paymentMethod: 'Cash on Delivery',
+      status: String(snap.status || 'Pending'),
+      sheetSync: snap.sheetSync || { status: 'synced' },
+      createdAt: String(snap.createdAt || new Date().toISOString()),
+      date: String(snap.date || '')
+    };
+    db.orders.unshift(order);
+  }
+
   if (!order) return res.status(404).json({ error: 'Order not found' });
 
-  const allowedStatuses = ['Pending', 'Confirmed', 'Processing', 'Shipped', 'Delivered', 'Completed', 'Cancelled'];
+  const allowedStatuses = ['Pending', 'Approved', 'Confirmed', 'Processing', 'Shipped', 'Delivered', 'Completed', 'Cancelled'];
   if (req.body && req.body.status) {
     const nextStatus = String(req.body.status).trim();
     if (!allowedStatuses.includes(nextStatus)) {
@@ -4410,6 +4597,16 @@ function handleUpdateOrderStatus(req, res) {
     }
     order.status = nextStatus;
     order.updatedAt = new Date().toISOString();
+    order.updatedBy = req.adminUser ? req.adminUser.email : 'admin';
+
+    db.auditLogs = db.auditLogs || [];
+    db.auditLogs.unshift({
+      action: 'ORDER_STATUS_UPDATED',
+      adminEmail: req.adminUser ? req.adminUser.email : 'admin',
+      details: { orderId: order.id, orderCode: order.orderCode, status: nextStatus },
+      timestamp: new Date().toLocaleString('en-GB')
+    });
+    if (db.auditLogs.length > 500) db.auditLogs.pop();
     writeDB(db);
   }
   res.json({ success: true, order });

@@ -2213,8 +2213,16 @@
                             const data = d.data();
                             if (!data) return;
                             const key = String(data.orderCode || d.id || '');
-                            if (key && !byCode.has(key)) {
+                            if (!key) return;
+                            const existing = byCode.get(key);
+                            if (!existing) {
                                 byCode.set(key, data);
+                            } else {
+                                const exTs = String(existing.updatedAt || existing.createdAt || '');
+                                const fsTs = String(data.updatedAt || data.createdAt || '');
+                                if (fsTs && (!exTs || fsTs > exTs)) {
+                                    byCode.set(key, { ...existing, ...data });
+                                }
                             }
                         });
                         mergedOrders = Array.from(byCode.values()).sort((a, b) => Number(b.id || 0) - Number(a.id || 0));
@@ -2228,6 +2236,17 @@
                 document.getElementById('badgeOrdersCount').innerText = cachedOrders.length;
                 document.getElementById('dashMetricOrders').innerText = Number(1542 + cachedOrders.length).toLocaleString();
 
+                const orderStatusColors = {
+                    'Approved': 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-200',
+                    'Completed': 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-200',
+                    'Delivered': 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-200',
+                    'Confirmed': 'bg-blue-100 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300 border border-blue-200',
+                    'Processing': 'bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 border border-indigo-200',
+                    'Shipped': 'bg-purple-100 dark:bg-purple-500/20 text-purple-700 dark:text-purple-300 border border-purple-200',
+                    'Cancelled': 'bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300 border border-rose-200',
+                    'Pending': 'bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-200'
+                };
+
                 const recentTbody = document.getElementById('nexoraRecentOrdersBody');
                 if (recentTbody) {
                     const sampleRecent = cachedOrders.length > 0 ? cachedOrders : [
@@ -2239,16 +2258,7 @@
                     ];
 
                     recentTbody.innerHTML = sampleRecent.slice(0, 5).map(o => {
-                        const statusColors = {
-                            'Completed': 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400',
-                            'Delivered': 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400',
-                            'Confirmed': 'bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400',
-                            'Processing': 'bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400',
-                            'Shipped': 'bg-purple-100 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400',
-                            'Cancelled': 'bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400',
-                            'Pending': 'bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400'
-                        };
-                        const statusBadgeClass = statusColors[o.status] || statusColors['Processing'];
+                        const statusBadgeClass = orderStatusColors[o.status] || orderStatusColors['Pending'];
                         const avatarImg = o.avatar || `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(o.customerName || 'Customer')}`;
                         const orderCodeLabel = escapeHtml(o.orderCode || (`#ORD-${o.id}`));
 
@@ -2264,7 +2274,7 @@
                                 <td class="py-3 px-3 text-slate-500 dark:text-slate-400 font-mono-code text-[11px]">${escapeHtml(o.date || 'Jun 10, 2026')}</td>
                                 <td class="py-3 px-3 font-bold font-mono-code text-slate-900 dark:text-white">${escapeHtml(o.price || '৳০')}</td>
                                 <td class="py-3 px-3">
-                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${statusBadgeClass}">${escapeHtml(o.status || 'Processing')}</span>
+                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${statusBadgeClass}">${escapeHtml(o.status || 'Pending')}</span>
                                 </td>
                                 <td class="py-3 px-3 text-right">
                                     <button onclick="switchNexoraTab('orders')" class="text-slate-400 hover:text-slate-800 dark:hover:text-white p-1 cursor-pointer">
@@ -2290,6 +2300,8 @@
                                 : syncStatus === 'failed'
                                     ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200 inline-flex items-center gap-1"><i class="fa-solid fa-triangle-exclamation"></i> Sheet Failed</span>'
                                     : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200 inline-flex items-center gap-1"><i class="fa-solid fa-clock"></i> Sheet Pending</span>';
+                            const currStatus = o.status || 'Pending';
+                            const statusClass = orderStatusColors[currStatus] || orderStatusColors['Pending'];
                             const cleanPhone = String(o.phone || '').replace(/[^0-9]/g, '');
                             const orderDisplayCode = escapeHtml(o.orderCode || (`#ORD-${o.id}`));
                             const delivInfo = o.deliveryZoneLabel
@@ -2300,7 +2312,10 @@
                                 <div class="bg-white dark:bg-[#111827] rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800/80 shadow-xs flex flex-col justify-between space-y-3">
                                     <div class="space-y-2">
                                         <div class="flex items-center justify-between gap-2 flex-wrap">
-                                            <span class="font-mono-code font-bold text-xs text-blue-600 dark:text-blue-400">${orderDisplayCode}</span>
+                                            <div class="flex items-center gap-1.5 flex-wrap">
+                                                <span class="font-mono-code font-bold text-xs text-blue-600 dark:text-blue-400">${orderDisplayCode}</span>
+                                                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${statusClass}">${escapeHtml(currStatus)}</span>
+                                            </div>
                                             <div class="flex items-center gap-1.5">
                                                 ${syncBadge}
                                                 <span class="text-xs font-mono-code font-bold text-emerald-600 dark:text-emerald-400">${escapeHtml(o.price)}</span>
@@ -2322,23 +2337,33 @@
                                             </div>
                                         ` : ''}
                                     </div>
-                                    <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 flex-wrap">
-                                        <select onchange="updateOrderStatus(${Number(o.id)}, this.value, '${escapeHtml(o.orderCode || '')}')" class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-white rounded-lg text-xs px-2.5 py-1 outline-none">
-                                            <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
-                                            <option value="Confirmed" ${o.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
-                                            <option value="Shipped" ${o.status === 'Shipped' ? 'selected' : ''}>Shipped</option>
-                                            <option value="Delivered" ${o.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
-                                            <option value="Cancelled" ${o.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
-                                        </select>
-                                        <div class="flex items-center gap-2">
-                                            ${syncStatus !== 'synced' ? `
-                                                <button onclick="retryOrderSheetSync(${Number(o.id)}, this)" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-[11px] font-bold flex items-center gap-1 cursor-pointer">
-                                                    <i class="fa-solid fa-rotate"></i> Retry Sync
-                                                </button>
-                                            ` : ''}
-                                            <a href="https://wa.me/88${cleanPhone}" target="_blank" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
-                                                <i class="fa-brands fa-whatsapp"></i> Chat
-                                            </a>
+                                    <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
+                                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                                            <select onchange="updateOrderStatus(${Number(o.id)}, this.value, '${escapeHtml(o.orderCode || '')}')" class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-white rounded-lg text-xs font-bold px-2.5 py-1.5 outline-none cursor-pointer">
+                                                <option value="Pending" ${currStatus === 'Pending' ? 'selected' : ''}>Pending</option>
+                                                <option value="Approved" ${currStatus === 'Approved' ? 'selected' : ''}>Approved</option>
+                                                <option value="Confirmed" ${currStatus === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
+                                                <option value="Processing" ${currStatus === 'Processing' ? 'selected' : ''}>Processing</option>
+                                                <option value="Shipped" ${currStatus === 'Shipped' ? 'selected' : ''}>Shipped</option>
+                                                <option value="Delivered" ${currStatus === 'Delivered' ? 'selected' : ''}>Delivered</option>
+                                                <option value="Cancelled" ${currStatus === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+                                            </select>
+                                            <div class="flex items-center gap-2">
+                                                ${syncStatus !== 'synced' ? `
+                                                    <button onclick="retryOrderSheetSync(${Number(o.id)}, this)" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-[11px] font-bold flex items-center gap-1 cursor-pointer">
+                                                        <i class="fa-solid fa-rotate"></i> Retry Sync
+                                                    </button>
+                                                ` : ''}
+                                                <a href="https://wa.me/88${cleanPhone}" target="_blank" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
+                                                    <i class="fa-brands fa-whatsapp"></i> Chat
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center gap-1.5 flex-wrap">
+                                            <button type="button" onclick="updateOrderStatus(${Number(o.id)}, 'Approved', '${escapeHtml(o.orderCode || '')}')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-bold cursor-pointer">Approve</button>
+                                            <button type="button" onclick="updateOrderStatus(${Number(o.id)}, 'Confirmed', '${escapeHtml(o.orderCode || '')}')" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-bold cursor-pointer">Confirm</button>
+                                            <button type="button" onclick="updateOrderStatus(${Number(o.id)}, 'Delivered', '${escapeHtml(o.orderCode || '')}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-[11px] font-bold cursor-pointer">Delivered</button>
+                                            <button type="button" onclick="updateOrderStatus(${Number(o.id)}, 'Cancelled', '${escapeHtml(o.orderCode || '')}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold cursor-pointer">Cancel</button>
                                         </div>
                                     </div>
                                 </div>
@@ -2351,21 +2376,79 @@
             }
         }
 
+        function sanitizeOrderForFirestore(o, nextStatus, updatedIso) {
+            const payload = {
+                customerName: String(o.customerName || 'Customer').slice(0, 100),
+                phone: String(o.phone || '00000000').slice(0, 30),
+                address: String(o.address || 'Bangladesh').slice(0, 300),
+                productName: String(o.productName || 'Order Item').slice(0, 500),
+                paymentMethod: 'Cash on Delivery',
+                status: nextStatus,
+                updatedAt: updatedIso
+            };
+            if (Number.isFinite(Number(o.id)) && Number(o.id) > 0) payload.id = Number(o.id);
+            if (o.orderCode) payload.orderCode = String(o.orderCode).slice(0, 40);
+            if (o.userId || o.uid) payload.userId = String(o.userId || o.uid).slice(0, 128);
+            if (o.userCode) payload.userCode = String(o.userCode).slice(0, 64);
+            if (o.customerEmail) payload.customerEmail = String(o.customerEmail).slice(0, 150);
+            if (o.email) payload.email = String(o.email).slice(0, 150);
+            if (o.customerNote) payload.customerNote = String(o.customerNote).slice(0, 400);
+            if (Number.isFinite(Number(o.productId)) && Number(o.productId) > 0) payload.productId = Number(o.productId);
+            if (Array.isArray(o.items)) payload.items = o.items.slice(0, 30);
+            if (Number.isFinite(Number(o.quantity)) && Number(o.quantity) >= 1) payload.quantity = Math.round(Number(o.quantity));
+            if (o.deliveryZone) payload.deliveryZone = String(o.deliveryZone).slice(0, 40);
+            if (o.deliveryZoneLabel) payload.deliveryZoneLabel = String(o.deliveryZoneLabel).slice(0, 80);
+            if (Number.isFinite(Number(o.deliveryCharge))) payload.deliveryCharge = Number(o.deliveryCharge);
+            if (Number.isFinite(Number(o.subtotal))) payload.subtotal = Number(o.subtotal);
+            if (Number.isFinite(Number(o.totalAmount))) payload.totalAmount = Number(o.totalAmount);
+            if (o.price) payload.price = String(o.price).slice(0, 40);
+            if (o.createdAt) payload.createdAt = String(o.createdAt).slice(0, 64);
+            if (o.date) payload.date = String(o.date).slice(0, 64);
+            return payload;
+        }
+
         async function updateOrderStatus(id, status, orderCode) {
-            await adminFetch(`/api/orders/${id}/status`, {
-                method: 'PATCH',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ status })
-            });
-            if (orderCode) {
-                const fsKit = await getAdminFirestoreKit();
-                if (fsKit) {
-                    try {
-                        await fsKit.setDoc(fsKit.doc(fsKit.db, 'orders', String(orderCode)), { status }, { merge: true });
-                    } catch (e) {}
+            const matchedOrder = (cachedOrders || []).find(o =>
+                (id && Number(o.id) === Number(id)) ||
+                (orderCode && String(o.orderCode || '') === String(orderCode))
+            );
+            const targetKey = encodeURIComponent(orderCode || id);
+            try {
+                const res = await adminFetch(`/api/orders/${targetKey}/status`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        status,
+                        orderCode: orderCode || (matchedOrder ? matchedOrder.orderCode : ''),
+                        orderSnapshot: matchedOrder || null
+                    })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    throw new Error(data.error || 'Failed to update order status on server.');
                 }
+
+                const docId = String(orderCode || (data.order && data.order.orderCode) || id || '');
+                const updatedIso = (data.order && data.order.updatedAt) || new Date().toISOString();
+                if (docId) {
+                    const fsKit = await getAdminFirestoreKit();
+                    if (fsKit) {
+                        const docRef = fsKit.doc(fsKit.db, 'orders', docId);
+                        const existingSnap = await fsKit.getDoc(docRef).catch(() => null);
+                        if (existingSnap && existingSnap.exists()) {
+                            await fsKit.setDoc(docRef, { status, updatedAt: updatedIso }, { merge: true });
+                        } else if (data.order || matchedOrder) {
+                            const sanitized = sanitizeOrderForFirestore(data.order || matchedOrder, status, updatedIso);
+                            await fsKit.setDoc(docRef, sanitized, { merge: true });
+                        }
+                    }
+                }
+                await loadAdminOrders();
+            } catch (err) {
+                console.error('Order status update error:', err);
+                alert('Order status update failed: ' + (err && err.message ? err.message : 'Unknown error'));
+                loadAdminOrders();
             }
-            loadAdminOrders();
         }
 
         async function retryOrderSheetSync(id, btnEl) {

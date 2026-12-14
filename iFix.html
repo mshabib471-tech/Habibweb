@@ -130,6 +130,85 @@
       .cat-strip-scroll::-webkit-scrollbar {
         display: none;
       }
+      /* Protect crisp white text on solid green/blue/red/dark CTAs against css/style.css link rules */
+      a#detailWaOrderLink,
+      a#detailWaOrderLink *,
+      a#successWaBtn,
+      a#successWaBtn *,
+      a#drawerWaSupportLink,
+      a#drawerWaSupportLink *,
+      .footer-wa-btn,
+      .footer-wa-btn *,
+      .footer-call-btn,
+      .footer-call-btn *,
+      #headerCartBtn,
+      #headerCartBtn *,
+      #shopAdminControls a,
+      #shopAdminControls button.bg-\[\#1d4ed8\],
+      #shopAdminControls button.bg-\[\#dc2626\] {
+        color: #ffffff !important;
+      }
+      a#detailWaOrderLink,
+      a#successWaBtn,
+      a#drawerWaSupportLink {
+        background-color: #16a34a !important;
+      }
+      a#detailWaOrderLink:hover,
+      a#successWaBtn:hover,
+      a#drawerWaSupportLink:hover {
+        background-color: #15803d !important;
+      }
+      #shopAdminControls a {
+        color: #1e3a8a !important;
+      }
+      #shopFooter a.footer-nav-link {
+        color: #334155 !important;
+      }
+      #shopFooter a.footer-nav-link:hover {
+        color: #1d4ed8 !important;
+      }
+      #shopFooter .footer-call-btn {
+        background-color: #dc2626 !important;
+      }
+      #shopFooter .footer-call-btn:hover {
+        background-color: #b91c1c !important;
+      }
+      #ifixScrollTopBtn {
+        position: fixed;
+        right: 16px;
+        bottom: 132px;
+        z-index: 44;
+        width: 46px;
+        height: 46px;
+        border-radius: 9999px;
+        background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+        color: #ffffff !important;
+        border: 2px solid rgba(255, 255, 255, 0.9);
+        box-shadow: 0 10px 25px rgba(2, 132, 199, 0.38);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(12px) scale(0.92);
+        transition: opacity 0.22s ease, transform 0.22s ease, filter 0.2s ease;
+      }
+      #ifixScrollTopBtn.is-visible {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0) scale(1);
+      }
+      #ifixScrollTopBtn:hover {
+        filter: brightness(1.07);
+        transform: translateY(-2px) scale(1.04);
+      }
+      @media (min-width: 1024px) {
+        #ifixScrollTopBtn {
+          right: 20px;
+          bottom: 84px;
+        }
+      }
     </style>
 </head>
 <body class="min-h-screen flex flex-col bg-white text-slate-900 selection:bg-[#1d4ed8] selection:text-white">
@@ -182,10 +261,10 @@
                     <span id="wishlistCountBadge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#dc2626] text-white font-mono-num text-[10px] font-bold flex items-center justify-center leading-none">0</span>
                 </button>
 
-                <!-- Order History -->
-                <button type="button" onclick="openOrderHistoryModal()" class="hidden sm:inline-flex items-center gap-1.5 h-10 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold cursor-pointer transition-colors" title="My Orders">
+                <!-- Order History (Visible on both Mobile & Desktop) -->
+                <button type="button" onclick="openOrderHistoryModal()" class="inline-flex items-center gap-1.5 h-10 px-2.5 sm:px-3 rounded-xl border border-slate-200 bg-white hover:bg-blue-50 hover:border-[#1d4ed8] text-slate-800 text-xs font-bold cursor-pointer transition-colors shrink-0" title="My Orders &amp; Tracking" aria-label="My Orders">
                     <i class="fa-solid fa-receipt text-[#1d4ed8]"></i>
-                    <span>Orders</span>
+                    <span class="hidden sm:inline">Orders</span>
                 </button>
 
                 <!-- Shopping Cart -->
@@ -295,6 +374,9 @@
                         <button type="button" onclick="openShopAdminProductModal()" class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#dc2626] hover:bg-[#b91c1c] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-xs">
                             <i class="fa-solid fa-plus"></i> Add Product
                         </button>
+                        <button type="button" onclick="openShopAdminCategoryModal()" class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#1d4ed8] hover:bg-[#1e3a8a] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-xs">
+                            <i class="fa-solid fa-folder-plus"></i> Add Category
+                        </button>
                         <a href="admin.html?tab=products" class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-white hover:bg-blue-50 text-[#1e3a8a] border border-blue-300 text-xs font-bold flex items-center gap-1.5">
                             <i class="fa-solid fa-sliders"></i> Manage Catalog &amp; Banners
                         </a>
@@ -359,50 +441,53 @@
     </main>
 
     <!-- ==================== CLEAN EDITORIAL FOOTER ==================== -->
-    <footer class="bg-slate-950 text-slate-300 border-t border-slate-800 pb-20 lg:pb-8">
+    <footer id="shopFooter" class="bg-white text-slate-700 border-t border-slate-200 pb-20 lg:pb-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             <div class="space-y-3">
                 <div class="flex items-center gap-2.5">
-                    <img src="/logo.png" alt="iFix Online Shop" class="w-8 h-8 object-contain bg-white rounded-lg p-1">
-                    <span class="font-display font-extrabold text-base text-white">iFix Online Shop</span>
+                    <img src="/logo.png" alt="iFix Online Shop" class="w-8 h-8 object-contain bg-slate-50 border border-slate-200 rounded-lg p-1">
+                    <span class="font-display font-extrabold text-base text-slate-900">iFix Online Shop</span>
                 </div>
-                <p class="text-xs text-slate-400 leading-relaxed">Bangladesh's curated mobile accessories, power hardware, audio gear &amp; smart gadget store by Habib iFix.Tech.</p>
-                <div class="flex items-center gap-2 pt-1">
-                    <a href="https://wa.me/8801868461577" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-[#1d4ed8] text-white flex items-center justify-center transition-colors" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-                    <a href="tel:+8801868461577" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-[#dc2626] text-white flex items-center justify-center transition-colors" aria-label="Call"><i class="fa-solid fa-phone"></i></a>
+                <p class="text-xs text-slate-600 leading-relaxed">Bangladesh's curated mobile accessories, power hardware, audio gear &amp; smart gadget store by Habib iFix.Tech.</p>
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                    <a href="https://wa.me/8801868461577" target="_blank" rel="noopener noreferrer" class="social-icon-btn social-wa footer-wa-btn" title="WhatsApp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="tel:+8801868461577" class="social-icon-btn footer-call-btn" title="Call +880 1868-461577" aria-label="Call"><i class="fa-solid fa-phone"></i></a>
+                    <a href="https://www.facebook.com/share/1F5aLYAJ9a/" target="_blank" rel="noopener noreferrer" class="social-icon-btn social-fb" title="Facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://t.me/habibifix" target="_blank" rel="noopener noreferrer" class="social-icon-btn social-tg" title="Telegram" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="https://www.youtube.com/@habibifix.t" target="_blank" rel="noopener noreferrer" class="social-icon-btn social-yt" title="YouTube" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
                 </div>
             </div>
 
             <div>
-                <h4 class="font-display font-bold text-xs uppercase tracking-wider text-white mb-3">Shop Categories</h4>
-                <ul class="space-y-1.5 text-xs text-slate-400">
-                    <li><a href="#cat-charging" onclick="event.preventDefault(); selectCategoryFilter('charging');" class="hover:text-white transition-colors">Charging &amp; Power</a></li>
-                    <li><a href="#cat-audio" onclick="event.preventDefault(); selectCategoryFilter('audio');" class="hover:text-white transition-colors">Audio &amp; Headphones</a></li>
-                    <li><a href="#cat-protection" onclick="event.preventDefault(); selectCategoryFilter('protection');" class="hover:text-white transition-colors">Protection &amp; Cases</a></li>
-                    <li><a href="#cat-gaming" onclick="event.preventDefault(); selectCategoryFilter('gaming');" class="hover:text-white transition-colors">Gaming Accessories</a></li>
-                    <li><a href="#cat-smartgadgets" onclick="event.preventDefault(); selectCategoryFilter('smartgadgets');" class="hover:text-white transition-colors">Smart Gadgets &amp; Wearables</a></li>
+                <h4 class="font-display font-bold text-xs uppercase tracking-wider text-slate-900 mb-3">Shop Categories</h4>
+                <ul class="space-y-1.5 text-xs text-slate-600 font-medium">
+                    <li><a href="#cat-charging" onclick="event.preventDefault(); selectCategoryFilter('charging');" class="footer-nav-link transition-colors">Charging &amp; Power</a></li>
+                    <li><a href="#cat-audio" onclick="event.preventDefault(); selectCategoryFilter('audio');" class="footer-nav-link transition-colors">Audio &amp; Headphones</a></li>
+                    <li><a href="#cat-protection" onclick="event.preventDefault(); selectCategoryFilter('protection');" class="footer-nav-link transition-colors">Protection &amp; Cases</a></li>
+                    <li><a href="#cat-gaming" onclick="event.preventDefault(); selectCategoryFilter('gaming');" class="footer-nav-link transition-colors">Gaming Accessories</a></li>
+                    <li><a href="#cat-smartgadgets" onclick="event.preventDefault(); selectCategoryFilter('smartgadgets');" class="footer-nav-link transition-colors">Smart Gadgets &amp; Wearables</a></li>
                 </ul>
             </div>
 
             <div>
-                <h4 class="font-display font-bold text-xs uppercase tracking-wider text-white mb-3">Quick Links</h4>
-                <ul class="space-y-1.5 text-xs text-slate-400">
-                    <li><a href="index.html" class="hover:text-white transition-colors">Home Portal</a></li>
-                    <li><a href="services.html" class="hover:text-white transition-colors">Repair Services</a></li>
-                    <li><a href="free-offer.html" class="hover:text-white transition-colors">Free Lab Offers</a></li>
-                    <li><button type="button" onclick="openOrderHistoryModal()" class="hover:text-white transition-colors cursor-pointer">Track My Orders</button></li>
-                    <li><a href="admin.html" class="hover:text-white transition-colors">Admin Management</a></li>
+                <h4 class="font-display font-bold text-xs uppercase tracking-wider text-slate-900 mb-3">Quick Links</h4>
+                <ul class="space-y-1.5 text-xs text-slate-600 font-medium">
+                    <li><a href="index.html" class="footer-nav-link transition-colors">Home Portal</a></li>
+                    <li><a href="services.html" class="footer-nav-link transition-colors">Repair Services</a></li>
+                    <li><a href="free-offer.html" class="footer-nav-link transition-colors">Free Lab Offers</a></li>
+                    <li><button type="button" onclick="openOrderHistoryModal()" class="text-slate-700 hover:text-[#1d4ed8] font-bold transition-colors cursor-pointer">Track My Orders</button></li>
+                    <li><a href="admin.html" class="footer-nav-link transition-colors">Admin Management</a></li>
                 </ul>
             </div>
 
-            <div class="space-y-2 text-xs text-slate-400">
-                <h4 class="font-display font-bold text-xs uppercase tracking-wider text-white mb-3">Customer Desk</h4>
+            <div class="space-y-2 text-xs text-slate-600 font-medium">
+                <h4 class="font-display font-bold text-xs uppercase tracking-wider text-slate-900 mb-3">Customer Desk</h4>
                 <p><i class="fa-solid fa-location-dot text-[#dc2626] mr-1.5"></i> Chattogram, Bangladesh</p>
                 <p><i class="fa-solid fa-phone text-[#1d4ed8] mr-1.5"></i> +880 1868-461577</p>
                 <p><i class="fa-solid fa-truck text-[#1d4ed8] mr-1.5"></i> Cash on Delivery Available</p>
             </div>
         </div>
-        <div class="border-t border-slate-800/80 py-4 text-center text-[11px] text-slate-500">
+        <div class="border-t border-slate-200 py-4 text-center text-[11px] text-slate-600 font-medium">
             &copy; 2026 iFix Online Shop &mdash; 𝐇𝐚𝐛𝐢𝐛 𝐢𝐅𝐢𝐱.𝐓𝐞𝐜𝐡. All rights reserved.
         </div>
     </footer>
@@ -417,14 +502,13 @@
             <i class="fa-solid fa-border-all text-sm"></i>
             <span class="text-[10px] font-bold leading-none">Categories</span>
         </button>
+        <button type="button" onclick="openOrderHistoryModal()" class="flex flex-col items-center justify-center gap-0.5 text-[#1e3a8a] hover:text-[#1d4ed8] min-h-[44px] cursor-pointer">
+            <i class="fa-solid fa-receipt text-sm"></i>
+            <span class="text-[10px] font-bold leading-none">Orders</span>
+        </button>
         <button type="button" onclick="activateOffersFilter()" class="flex flex-col items-center justify-center gap-0.5 text-[#dc2626] min-h-[44px] cursor-pointer">
             <i class="fa-solid fa-tag text-sm"></i>
             <span class="text-[10px] font-bold leading-none">Offers</span>
-        </button>
-        <button type="button" onclick="openWishlistModal()" class="relative flex flex-col items-center justify-center gap-0.5 text-slate-700 hover:text-[#dc2626] min-h-[44px] cursor-pointer">
-            <i class="fa-regular fa-heart text-sm"></i>
-            <span class="text-[10px] font-bold leading-none">Wishlist</span>
-            <span id="mobileWishlistDot" class="hidden absolute top-1.5 right-4 w-2 h-2 rounded-full bg-[#dc2626]"></span>
         </button>
         <button type="button" onclick="openCartModal()" class="relative flex flex-col items-center justify-center gap-0.5 text-[#1d4ed8] min-h-[44px] cursor-pointer">
             <i class="fa-solid fa-bag-shopping text-sm"></i>
@@ -449,9 +533,10 @@
                 <nav class="space-y-1 text-xs font-bold">
                     <a href="index.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-blue-50 text-slate-800"><i class="fa-solid fa-house text-[#1d4ed8] w-4"></i> Home Page</a>
                     <a href="iFix.html" onclick="toggleSiteDrawer(false)" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-blue-50 text-[#1e3a8a] font-extrabold"><i class="fa-solid fa-bag-shopping text-[#1d4ed8] w-4"></i> iFix Online Shop</a>
+                    <button type="button" onclick="toggleSiteDrawer(false); openOrderHistoryModal();" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-blue-50 text-slate-800 text-left cursor-pointer"><i class="fa-solid fa-receipt text-[#1d4ed8] w-4"></i> My Order History</button>
                     <a href="free-offer.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-blue-50 text-slate-800"><i class="fa-solid fa-gift text-[#dc2626] w-4"></i> Free Offers &amp; Perks</a>
                     <a href="services.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-blue-50 text-slate-800"><i class="fa-solid fa-screwdriver-wrench text-[#1d4ed8] w-4"></i> Repair Services</a>
-                    <a href="frp.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-blue-50 text-slate-800"><i class="fa-solid fa-unlock-keyhole text-[#1d4ed8] w-4"></i> FRP 2026 Bypass</a>
+                    <a href="frp.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-blue-50 text-slate-800"><i class="fa-solid fa-unlock-keyhole text-[#1d4ed8] w-4"></i> FRP 2027 Bypass</a>
                     <a href="courses.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-blue-50 text-slate-800"><i class="fa-solid fa-graduation-cap text-[#1d4ed8] w-4"></i> Training Courses</a>
                     <a href="dashboard.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-blue-50 text-slate-800"><i class="fa-solid fa-gauge text-[#1d4ed8] w-4"></i> Customer Dashboard</a>
                     <a href="admin.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-amber-50 text-amber-800"><i class="fa-solid fa-shield-halved text-amber-600 w-4"></i> Admin Panel</a>
@@ -462,7 +547,7 @@
                 <p class="font-extrabold text-slate-900">Direct Order Support</p>
                 <p><i class="fa-solid fa-phone text-[#dc2626] mr-1"></i> +880 1868-461577</p>
                 <p><i class="fa-solid fa-location-dot text-[#1d4ed8] mr-1"></i> Chattogram, Bangladesh</p>
-                <a href="https://wa.me/8801868461577" target="_blank" rel="noopener noreferrer" class="mt-2 w-full min-h-[42px] py-2 rounded-xl bg-[#1e3a8a] text-white font-bold flex items-center justify-center gap-1.5">
+                <a id="drawerWaSupportLink" href="https://wa.me/8801868461577" target="_blank" rel="noopener noreferrer" class="mt-2 w-full min-h-[42px] py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold flex items-center justify-center gap-1.5">
                     <i class="fa-brands fa-whatsapp"></i> WhatsApp Support
                 </a>
             </div>
@@ -544,7 +629,7 @@
 
                         <!-- Secondary Row: WhatsApp + Call -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <a id="detailWaOrderLink" href="#" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-3 py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition-colors">
+                            <a id="detailWaOrderLink" href="#" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-colors">
                                 <i class="fa-brands fa-whatsapp text-base"></i>
                                 <span>হোয়াটসঅ্যাপে অর্ডার করুন</span>
                             </a>
@@ -726,9 +811,21 @@
                     <i class="fa-solid fa-receipt text-[#dc2626]"></i>
                     <span>আমার অর্ডারসমূহ (Order History)</span>
                 </h3>
-                <button type="button" onclick="closeOrderHistoryModal()" class="w-9 h-9 rounded-full hover:bg-blue-100 text-slate-700 flex items-center justify-center cursor-pointer" aria-label="Close Order History">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
+                <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="openOrderHistoryModal()" class="px-2.5 py-1.5 rounded-lg bg-white border border-blue-200 hover:bg-blue-50 text-[#1d4ed8] text-[11px] font-bold cursor-pointer flex items-center gap-1" title="Refresh Status">
+                        <i class="fa-solid fa-rotate"></i> Refresh
+                    </button>
+                    <button type="button" onclick="closeOrderHistoryModal()" class="w-9 h-9 rounded-full hover:bg-blue-100 text-slate-700 flex items-center justify-center cursor-pointer" aria-label="Close Order History">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="px-4 sm:px-5 pt-3 pb-2 border-b border-slate-100 bg-slate-50/70">
+                <form onsubmit="event.preventDefault(); trackSingleOrderByCode();" class="flex items-center gap-2">
+                    <input type="text" id="trackOrderCodeInput" placeholder="অর্ডার আইডি লিখুন (যেমন: HIF-100001)" class="flex-1 min-h-[38px] bg-white border border-slate-300 focus:border-[#1d4ed8] rounded-xl px-3 py-1.5 text-xs font-mono-num text-slate-900 outline-none">
+                    <button type="submit" class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#1d4ed8] hover:bg-[#1e3a8a] text-white text-xs font-bold cursor-pointer shrink-0">Track</button>
+                </form>
+                <div id="trackOrderResultBox" class="hidden mt-2"></div>
             </div>
             <div id="orderHistoryContainer" class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-3"></div>
         </div>
@@ -748,7 +845,7 @@
                 Order ID: HIF-100001
             </div>
             <div class="flex flex-col gap-2.5">
-                <a id="successWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full min-h-[44px] bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-2 shadow">
+                <a id="successWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full min-h-[44px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-2 shadow">
                     <i class="fa-brands fa-whatsapp text-sm"></i> Notify Habib on WhatsApp
                 </a>
                 <button type="button" onclick="closeSuccessModal()" class="w-full min-h-[44px] bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs py-2.5 rounded-xl transition-colors border border-slate-200 cursor-pointer">
@@ -909,6 +1006,83 @@
             </form>
         </div>
     </div>
+
+    <!-- ==================== ADMIN INLINE CATEGORY ADD / EDIT MODAL ==================== -->
+    <div id="shopAdminCategoryModal" class="fixed inset-0 bg-slate-900/75 hidden items-center justify-center z-50 p-3 sm:p-4">
+        <div class="bg-white w-full max-w-lg p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto text-slate-900">
+            <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+                <div>
+                    <h3 id="shopAdminCatModalTitle" class="font-display font-extrabold text-base text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-folder-plus text-[#1d4ed8]"></i>
+                        <span>Add New Shop Category</span>
+                    </h3>
+                    <p class="text-xs text-slate-500">নতুন ক্যাটাগরি তৈরি করুন বা বিদ্যমান ক্যাটাগরি কাস্টমাইজ করুন।</p>
+                </div>
+                <button type="button" onclick="closeShopAdminCategoryModal()" class="w-9 h-9 rounded-full hover:bg-slate-100 text-slate-500 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div id="shopAdminCatError" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold"></div>
+
+            <form id="shopAdminCatForm" onsubmit="saveShopAdminCategory(event)" class="space-y-3 text-xs">
+                <input type="hidden" id="saCatOriginalSlug" value="">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Category Name (English) *</label>
+                        <input type="text" id="saCatName" required oninput="autoFillShopCategorySlug()" placeholder="e.g. Repair Tools & Cables" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 focus:bg-white focus:border-[#1d4ed8] outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Category Name (Bangla)</label>
+                        <input type="text" id="saCatNameBn" placeholder="যেমন: রিপেয়ার টুলস ও ক্যাবল" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 focus:bg-white focus:border-[#1d4ed8] outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Category Slug (a-z, 0-9, -) *</label>
+                        <input type="text" id="saCatSlug" required pattern="[a-z0-9_-]{2,40}" placeholder="e.g. repair-tools" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono-num text-slate-900 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Sort Order</label>
+                        <input type="number" id="saCatSortOrder" min="1" value="10" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono-num text-slate-900 outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Subtitle / Description</label>
+                    <input type="text" id="saCatSubtitle" placeholder="e.g. Precision screwdrivers, solder wires & testers" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 outline-none">
+                </div>
+                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <label class="text-[11px] font-bold text-slate-700 uppercase">Category Thumbnail Image</label>
+                        <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#1d4ed8] text-white font-bold text-[10px] cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span>Upload</span>
+                            <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onchange="handleShopAdminCategoryUpload(event)" class="hidden">
+                        </label>
+                    </div>
+                    <input type="text" id="saCatImage" placeholder="/public/assets/products/studio_gan_charger.jpg" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono-num text-slate-900 outline-none">
+                </div>
+                <label class="flex items-center gap-2 p-2.5 rounded-xl bg-blue-50 border border-blue-200 cursor-pointer">
+                    <input type="checkbox" id="saCatActive" checked class="w-4 h-4 accent-[#1d4ed8]">
+                    <span class="font-bold text-[#1e3a8a]">Active (Visible in Public Storefront)</span>
+                </label>
+                <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-200">
+                    <button type="button" onclick="closeShopAdminCategoryModal()" class="px-4 py-2 text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer">Cancel</button>
+                    <button type="submit" id="saSaveCatBtn" class="px-5 py-2.5 rounded-xl bg-[#1d4ed8] hover:bg-[#1e3a8a] text-white font-extrabold text-xs shadow-md cursor-pointer">
+                        <i class="fa-solid fa-check"></i> Save Category
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Floating Scroll-to-Top Up Button (Matches User Reference) -->
+    <button type="button" id="ifixScrollTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Scroll to top" title="Back to Top">
+        <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5"></path>
+            <path d="M5 12l7-7 7 7"></path>
+        </svg>
+    </button>
 
     <!-- Toast Notification -->
     <div id="shopToast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[75] hidden px-4 py-2.5 rounded-xl bg-[#1e3a8a] text-white text-xs font-extrabold shadow-xl border border-blue-400"></div>
@@ -1590,6 +1764,9 @@
                       <p class="text-xs text-slate-500 mt-0.5">${escapeShopHtml(cat.nameBn ? `${cat.nameBn} — ${cat.subtitle || ''}` : (cat.subtitle || ''))}</p>
                     </div>
                     <div class="flex items-center gap-2">
+                      ${adminFlag ? `
+                        <button type="button" onclick="openShopAdminCategoryModal('${escapeShopHtml(cat.slug)}')" class="min-h-[34px] px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#1e3a8a] border border-blue-200 text-[11px] font-bold cursor-pointer"><i class="fa-solid fa-pen mr-1"></i>Edit Cat</button>
+                      ` : ''}
                       ${catItems.length > 4 ? `
                         <button type="button" onclick="toggleCategoryExpand('${escapeShopHtml(cat.slug)}')" class="min-h-[38px] px-3.5 py-1.5 rounded-xl border border-slate-300 hover:border-[#1d4ed8] text-slate-800 hover:text-[#1d4ed8] text-xs font-bold cursor-pointer transition-colors">
                           ${isExpanded ? 'Show Less' : `View All (${catItems.length})`} <i class="fa-solid fa-arrow-right text-[10px] ml-1"></i>
@@ -2341,59 +2518,182 @@
           document.getElementById('successModal').style.display = 'none';
         }
 
-        // ==================== CUSTOMER ORDER HISTORY VIEWER ====================
+        // ==================== CUSTOMER ORDER HISTORY & LIVE STATUS SYNC ====================
+        function getOrderStatusBadgeMeta(status) {
+          const st = String(status || 'Pending').trim();
+          const map = {
+            'Approved': { cls: 'bg-emerald-100 text-emerald-800 border border-emerald-300', icon: 'fa-circle-check' },
+            'Confirmed': { cls: 'bg-blue-100 text-blue-800 border border-blue-300', icon: 'fa-thumbs-up' },
+            'Processing': { cls: 'bg-indigo-100 text-indigo-800 border border-indigo-300', icon: 'fa-gears' },
+            'Shipped': { cls: 'bg-purple-100 text-purple-800 border border-purple-300', icon: 'fa-truck-fast' },
+            'Delivered': { cls: 'bg-emerald-600 text-white border border-emerald-700', icon: 'fa-box-open' },
+            'Completed': { cls: 'bg-emerald-600 text-white border border-emerald-700', icon: 'fa-check-double' },
+            'Cancelled': { cls: 'bg-rose-100 text-rose-800 border border-rose-300', icon: 'fa-ban' },
+            'Pending': { cls: 'bg-amber-100 text-amber-800 border border-amber-300', icon: 'fa-clock' }
+          };
+          return { label: st, ...(map[st] || map['Pending']) };
+        }
+
+        function renderOrderHistoryCardHtml(o) {
+          const badge = getOrderStatusBadgeMeta(o.status);
+          const timeStr = o.updatedAt
+            ? `Updated: ${new Date(o.updatedAt).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}`
+            : (o.date || o.createdAt || '');
+          return `
+            <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="font-mono-num text-xs font-extrabold text-[#1d4ed8]">${escapeShopHtml(o.orderCode || ('HIF-' + o.id))}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold inline-flex items-center gap-1 ${badge.cls}">
+                  <i class="fa-solid ${badge.icon}"></i>
+                  <span>${escapeShopHtml(badge.label)}</span>
+                </span>
+              </div>
+              <p class="text-xs font-extrabold text-slate-900">${escapeShopHtml(o.productName || 'Order Item')}</p>
+              <div class="flex items-center justify-between text-[11px] text-slate-600 gap-2 flex-wrap">
+                <span>${escapeShopHtml(o.deliveryZoneLabel || 'Cash on Delivery')}${timeStr ? ' • ' + escapeShopHtml(timeStr) : ''}</span>
+                <span class="font-mono-num font-extrabold text-[#dc2626]">${escapeShopHtml(o.price || ('৳' + Number(o.totalAmount || 0).toLocaleString()))}</span>
+              </div>
+            </div>
+          `;
+        }
+
+        async function trackSingleOrderByCode() {
+          const inp = document.getElementById('trackOrderCodeInput');
+          const resBox = document.getElementById('trackOrderResultBox');
+          if (!inp || !resBox) return;
+          const code = inp.value.trim();
+          if (!code) {
+            resBox.classList.add('hidden');
+            return;
+          }
+          resBox.classList.remove('hidden');
+          resBox.innerHTML = '<div class="text-[11px] text-slate-500 py-1"><i class="fa-solid fa-spinner animate-spin mr-1"></i> Checking order status...</div>';
+
+          try {
+            let tracked = null;
+            const res = await fetch('/api/orders/track?code=' + encodeURIComponent(code), { cache: 'no-store' });
+            if (res.ok) {
+              const data = await res.json().catch(() => ({}));
+              if (data && data.order) tracked = data.order;
+            }
+            if (!tracked && window.HabibAuth && window.HabibAuth.db && window.HabibAuth.auth && window.HabibAuth.auth.currentUser) {
+              const mod = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
+              const snap = await mod.getDoc(mod.doc(window.HabibAuth.db, 'orders', code)).catch(() => null);
+              if (snap && snap.exists()) tracked = snap.data();
+            }
+            if (!tracked) {
+              resBox.innerHTML = `<div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-[11px] font-bold text-rose-700">অর্ডার আইডি "${escapeShopHtml(code)}" পাওয়া যায়নি।</div>`;
+              return;
+            }
+            resBox.innerHTML = renderOrderHistoryCardHtml(tracked);
+          } catch (e) {
+            resBox.innerHTML = '<div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-[11px] font-bold text-rose-700">স্ট্যাটাস চেক করা যায়নি।</div>';
+          }
+        }
+
         async function openOrderHistoryModal() {
           const modal = document.getElementById('orderHistoryModal');
           const box = document.getElementById('orderHistoryContainer');
+          const trackResBox = document.getElementById('trackOrderResultBox');
+          if (trackResBox) trackResBox.classList.add('hidden');
           modal.style.display = 'flex';
-          box.innerHTML = '<div class="py-10 text-center text-xs text-slate-500"><i class="fa-solid fa-spinner animate-spin mr-1"></i> অর্ডার হিস্টোরি লোড হচ্ছে...</div>';
+          box.innerHTML = '<div class="py-10 text-center text-xs text-slate-500"><i class="fa-solid fa-spinner animate-spin mr-1"></i> লাইভ অর্ডার স্ট্যাটাস লোড হচ্ছে...</div>';
 
-          let merged = [];
+          const orderMap = new Map();
+          function upsertOrder(ord) {
+            if (!ord) return;
+            const key = String(ord.orderCode || (ord.id ? ('HIF-' + ord.id) : '')).toUpperCase();
+            if (!key) return;
+            const prev = orderMap.get(key);
+            if (!prev) {
+              orderMap.set(key, ord);
+              return;
+            }
+            const prevTs = String(prev.updatedAt || prev.createdAt || '');
+            const nextTs = String(ord.updatedAt || ord.createdAt || '');
+            if ((ord.status && ord.status !== 'Pending' && prev.status === 'Pending') || (nextTs && (!prevTs || nextTs >= prevTs))) {
+              orderMap.set(key, { ...prev, ...ord });
+            }
+          }
+
+          // 1. Seed with cached local orders
+          const localOrders = readLocalJson(RECENT_ORDERS_KEY, []);
+          localOrders.forEach(upsertOrder);
+
+          // 2. If signed in, load authoritative server my-orders + Firestore own orders
           const token = await getShopAuthToken();
           if (token) {
             try {
-              const res = await fetch('/api/user/my-orders', {
+              const res = await fetch('/api/user/my-orders?t=' + Date.now(), {
                 headers: { 'Authorization': 'Bearer ' + token },
-                credentials: 'same-origin'
+                credentials: 'same-origin',
+                cache: 'no-store'
               });
               if (res.ok) {
                 const list = await res.json();
-                if (Array.isArray(list)) merged = list;
+                if (Array.isArray(list)) list.forEach(upsertOrder);
               }
             } catch (e) {}
           }
 
-          const localOrders = readLocalJson(RECENT_ORDERS_KEY, []);
-          const seenCodes = new Set(merged.map(o => String(o.orderCode || '')));
-          localOrders.forEach(lo => {
-            if (lo && lo.orderCode && !seenCodes.has(String(lo.orderCode))) {
-              merged.push(lo);
-            }
-          });
+          if (window.HabibAuth && window.HabibAuth.db && window.HabibAuth.auth && window.HabibAuth.auth.currentUser) {
+            try {
+              const mod = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
+              const qOwn = mod.query(
+                mod.collection(window.HabibAuth.db, 'orders'),
+                mod.where('userId', '==', window.HabibAuth.auth.currentUser.uid)
+              );
+              const snap = await mod.getDocs(qOwn);
+              snap.forEach(d => upsertOrder(d.data()));
+            } catch (e) {}
+          }
+
+          // 3. Always refresh live statuses for all localStorage / known orderCodes via non-PII batch endpoint
+          const codesToRefresh = Array.from(orderMap.values())
+            .map(o => String(o.orderCode || '').trim())
+            .filter(Boolean);
+          if (codesToRefresh.length > 0) {
+            try {
+              const batchRes = await fetch('/api/orders/status-batch', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                cache: 'no-store',
+                body: JSON.stringify({ orderCodes: codesToRefresh })
+              });
+              if (batchRes.ok) {
+                const batchData = await batchRes.json().catch(() => ({}));
+                if (Array.isArray(batchData.orders)) {
+                  batchData.orders.forEach(upsertOrder);
+                }
+              }
+            } catch (e) {}
+          }
+
+          // Persist refreshed statuses back into localStorage so stale Pending disappears
+          const merged = Array.from(orderMap.values()).sort((a, b) =>
+            String(b.updatedAt || b.createdAt || '').localeCompare(String(a.updatedAt || a.createdAt || '')) || (Number(b.id || 0) - Number(a.id || 0))
+          );
+
+          if (localOrders.length > 0) {
+            const updatedLocal = localOrders.map(lo => {
+              const k = String(lo && lo.orderCode ? lo.orderCode : '').toUpperCase();
+              const fresh = orderMap.get(k);
+              return fresh ? { ...lo, status: fresh.status || lo.status, updatedAt: fresh.updatedAt || lo.updatedAt } : lo;
+            });
+            writeLocalJson(RECENT_ORDERS_KEY, updatedLocal.slice(0, 20));
+          }
 
           if (!merged.length) {
             box.innerHTML = `
               <div class="py-10 text-center text-slate-400 space-y-2">
                 <i class="fa-solid fa-receipt text-3xl opacity-50"></i>
-                <p class="text-xs font-bold text-slate-600">এখনো কোনো অর্ডার পাওয়া যায়নি।</p>
+                <p class="text-xs font-bold text-slate-600">এখনো কোনো অর্ডার পাওয়া যায়নি। উপরের বক্সে আপনার Order ID দিয়েও ট্র্যাক করতে পারেন।</p>
               </div>
             `;
             return;
           }
 
-          box.innerHTML = merged.map(o => `
-            <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono-num text-xs font-extrabold text-[#1d4ed8]">${escapeShopHtml(o.orderCode || ('HIF-' + o.id))}</span>
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-100 text-[#1e3a8a]">${escapeShopHtml(o.status || 'Pending')}</span>
-              </div>
-              <p class="text-xs font-extrabold text-slate-900">${escapeShopHtml(o.productName || 'Order Item')}</p>
-              <div class="flex items-center justify-between text-[11px] text-slate-600">
-                <span>${escapeShopHtml(o.deliveryZoneLabel || o.date || o.createdAt || '')}</span>
-                <span class="font-mono-num font-extrabold text-[#dc2626]">${escapeShopHtml(o.price || ('৳' + Number(o.totalAmount || 0).toLocaleString()))}</span>
-              </div>
-            </div>
-          `).join('');
+          box.innerHTML = merged.map(renderOrderHistoryCardHtml).join('');
         }
 
         function closeOrderHistoryModal() {
@@ -2638,10 +2938,146 @@
           }
         }
 
-        // ==================== UI DRAWER & CLICK HANDLERS ====================
+        // ==================== INLINE ADMIN CATEGORY ADD / EDIT ====================
+        function autoFillShopCategorySlug() {
+          const orig = document.getElementById('saCatOriginalSlug').value.trim();
+          if (orig) return;
+          const nameVal = document.getElementById('saCatName').value.trim().toLowerCase();
+          const generated = nameVal.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 36);
+          document.getElementById('saCatSlug').value = generated;
+        }
+
+        function openShopAdminCategoryModal(editSlug = '') {
+          if (!isCurrentUserAdmin()) return;
+          const modal = document.getElementById('shopAdminCategoryModal');
+          const errBox = document.getElementById('shopAdminCatError');
+          if (errBox) errBox.classList.add('hidden');
+
+          if (editSlug) {
+            const cat = categories.find(c => String(c.slug).toLowerCase() === String(editSlug).toLowerCase());
+            if (!cat) return;
+            document.getElementById('shopAdminCatModalTitle').innerHTML = '<i class="fa-solid fa-pen-to-square text-[#1d4ed8]"></i><span>Edit Category</span>';
+            document.getElementById('saCatOriginalSlug').value = cat.slug;
+            document.getElementById('saCatName').value = cat.name || '';
+            document.getElementById('saCatNameBn').value = cat.nameBn || '';
+            const slugInp = document.getElementById('saCatSlug');
+            slugInp.value = cat.slug;
+            slugInp.readOnly = true;
+            slugInp.classList.add('opacity-70');
+            document.getElementById('saCatSortOrder').value = Number(cat.sortOrder || categories.length);
+            document.getElementById('saCatSubtitle').value = cat.subtitle || '';
+            document.getElementById('saCatImage').value = cat.bannerImage || '';
+            document.getElementById('saCatActive').checked = cat.active !== false;
+          } else {
+            document.getElementById('shopAdminCatForm').reset();
+            document.getElementById('shopAdminCatModalTitle').innerHTML = '<i class="fa-solid fa-folder-plus text-[#1d4ed8]"></i><span>Add New Shop Category</span>';
+            document.getElementById('saCatOriginalSlug').value = '';
+            const slugInp = document.getElementById('saCatSlug');
+            slugInp.readOnly = false;
+            slugInp.classList.remove('opacity-70');
+            document.getElementById('saCatSortOrder').value = String(categories.length + 1);
+            document.getElementById('saCatImage').value = '/public/assets/products/studio_gan_charger.jpg';
+            document.getElementById('saCatActive').checked = true;
+          }
+          modal.style.display = 'flex';
+        }
+
+        function closeShopAdminCategoryModal() {
+          document.getElementById('shopAdminCategoryModal').style.display = 'none';
+        }
+
+        async function handleShopAdminCategoryUpload(event) {
+          const file = event && event.target && event.target.files ? event.target.files[0] : null;
+          if (!file || !isCurrentUserAdmin()) return;
+          const errBox = document.getElementById('shopAdminCatError');
+          if (errBox) errBox.classList.add('hidden');
+          try {
+            const fd = new FormData();
+            fd.append('image', file);
+            const token = await getShopAuthToken();
+            const headers = { 'X-Requested-With': 'XMLHttpRequest' };
+            if (token) headers['Authorization'] = 'Bearer ' + token;
+            const res = await fetch('/api/admin/products/upload', { method: 'POST', headers, credentials: 'same-origin', body: fd });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.success || !data.url) throw new Error(data.error || 'Image upload failed.');
+            document.getElementById('saCatImage').value = data.url;
+            showToast('ক্যাটাগরির ছবি আপলোড হয়েছে ✓');
+          } catch (err) {
+            if (errBox) {
+              errBox.textContent = err.message || 'Image upload error.';
+              errBox.classList.remove('hidden');
+            }
+          } finally {
+            if (event && event.target) event.target.value = '';
+          }
+        }
+
+        async function saveShopAdminCategory(e) {
+          e.preventDefault();
+          if (!isCurrentUserAdmin()) return;
+          const errBox = document.getElementById('shopAdminCatError');
+          const btn = document.getElementById('saSaveCatBtn');
+          if (errBox) errBox.classList.add('hidden');
+
+          const origSlug = document.getElementById('saCatOriginalSlug').value.trim();
+          const slugVal = document.getElementById('saCatSlug').value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '-');
+          const payload = {
+            name: document.getElementById('saCatName').value.trim(),
+            nameBn: document.getElementById('saCatNameBn').value.trim(),
+            slug: origSlug || slugVal,
+            subtitle: document.getElementById('saCatSubtitle').value.trim(),
+            bannerImage: document.getElementById('saCatImage').value.trim() || '/public/assets/products/studio_gan_charger.jpg',
+            sortOrder: parseInt(document.getElementById('saCatSortOrder').value || '10', 10),
+            active: document.getElementById('saCatActive').checked
+          };
+
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Saving...';
+          try {
+            const token = await getShopAuthToken();
+            const headers = { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' };
+            if (token) headers['Authorization'] = 'Bearer ' + token;
+
+            const url = origSlug ? `/api/admin/categories/${encodeURIComponent(origSlug)}` : '/api/admin/categories';
+            const method = origSlug ? 'PATCH' : 'POST';
+            const res = await fetch(url, { method, headers, credentials: 'same-origin', body: JSON.stringify(payload) });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.success || !data.category) throw new Error(data.error || 'Could not save category.');
+
+            if (window.HabibAuth && window.HabibAuth.db && window.HabibAuth.auth && window.HabibAuth.auth.currentUser) {
+              try {
+                await setDoc(doc(window.HabibAuth.db, 'categories', String(data.category.slug)), data.category, { merge: true });
+              } catch (fsErr) {
+                handleFirestoreError(fsErr, 'write', 'categories/' + data.category.slug);
+              }
+            }
+
+            closeShopAdminCategoryModal();
+            await loadStorefrontData(true);
+            showToast(origSlug ? 'ক্যাটাগরি আপডেট হয়েছে ✓' : 'নতুন ক্যাটাগরি শপে যুক্ত হয়েছে ✓');
+          } catch (err) {
+            if (errBox) {
+              errBox.textContent = err.message || 'Error saving category.';
+              errBox.classList.remove('hidden');
+            }
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> Save Category';
+          }
+        }
+
+        // ==================== UI DRAWER, SCROLL TOP & CLICK HANDLERS ====================
         function toggleSiteDrawer(open) {
           document.getElementById('siteNavDrawer')?.classList.toggle('hidden', !open);
         }
+
+        function syncScrollTopBtn() {
+          const btn = document.getElementById('ifixScrollTopBtn');
+          if (!btn) return;
+          const y = window.scrollY || document.documentElement.scrollTop || 0;
+          btn.classList.toggle('is-visible', y > 180);
+        }
+        window.addEventListener('scroll', syncScrollTopBtn, { passive: true });
 
         document.addEventListener('click', (e) => {
           if (!e.target.closest('#desktopSearchWrap')) {
@@ -2692,6 +3128,7 @@
           showPolicyInfo,
           openOrderHistoryModal,
           closeOrderHistoryModal,
+          trackSingleOrderByCode,
           openShopAdminProductModal,
           closeShopAdminProductModal,
           addShopAdminVariantRow,
@@ -2699,7 +3136,12 @@
           updateShopAdminImagePreview,
           handleShopAdminImageUpload,
           saveShopAdminProduct,
-          deleteShopAdminProduct
+          deleteShopAdminProduct,
+          autoFillShopCategorySlug,
+          openShopAdminCategoryModal,
+          closeShopAdminCategoryModal,
+          handleShopAdminCategoryUpload,
+          saveShopAdminCategory
         });
 
         window.addEventListener('habib-auth-state', () => {
@@ -2711,6 +3153,7 @@
           saveCartState();
           saveWishlistState();
           refreshAdminBarVisibility();
+          syncScrollTopBtn();
           testConnection().catch(() => {});
           renderStorefrontUI();
           loadStorefrontData();
@@ -2723,5 +3166,6 @@
           }
         });
     </script>
+    <script src="/js/help-assistant.js"></script>
 </body>
 </html>

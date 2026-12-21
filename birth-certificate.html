@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birth Certificate Verification | Habib iFix</title>
+<style>
+:root{font-family:Arial,"Noto Sans Bengali",sans-serif;color:#172033;background:#f3f6fb}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:22px 14px;display:grid;place-items:center}
+.card{width:min(100%,590px);background:#fff;border:1px solid #e1e7f0;border-radius:20px;padding:26px;box-shadow:0 15px 45px #14213d12}
+h1{font-size:25px;margin:0 0 8px}.lead{color:#64748b;line-height:1.6;margin:0 0 22px}
+label{display:block;font-weight:700;margin:16px 0 7px}
+input{width:100%;padding:14px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;background:#fff;color:#172033}
+input:focus{outline:3px solid #2563eb20;border-color:#2563eb}
+.hint{font-size:12px;color:#64748b;margin-top:6px}
+button{width:100%;border:0;border-radius:10px;background:#155eef;color:white;font-weight:700;font-size:16px;padding:15px;margin-top:22px;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.status{display:none;margin-top:18px;padding:13px;border-radius:10px;line-height:1.6;overflow-wrap:anywhere}
+.info{display:block;background:#eff6ff;color:#1d4ed8}.error{display:block;background:#fef2f2;color:#991b1b}.ok{display:block;background:#ecfdf5;color:#047857}
+.result{display:none;margin-top:18px}.result h2{font-size:18px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#101828;color:#e5e7eb;padding:15px;border-radius:10px;max-height:420px;overflow:auto;font-size:13px}
+.small{font-size:12px;color:#64748b;line-height:1.65;margin-top:18px}
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>জন্ম নিবন্ধন যাচাই</h1>
+  <p class="lead">১৭ সংখ্যার জন্ম নিবন্ধন নম্বর এবং জন্মতারিখ দিয়ে API response পরীক্ষা করুন।</p>
+
+  <form id="form" novalidate>
+    <label for="brn">Birth Registration Number (BRN)</label>
+    <input id="brn" type="text" inputmode="numeric" autocomplete="off" maxlength="17"
+           placeholder="১৭ সংখ্যার BRN লিখুন" required>
+    <div class="hint">শুধু ১৭টি ইংরেজি সংখ্যা লিখুন।</div>
+
+    <label for="dob">Date of Birth</label>
+    <input id="dob" type="text" inputmode="numeric" autocomplete="off"
+           placeholder="YYYY-MM-DD (যেমন 2018-10-12)" maxlength="10" required>
+    <div class="hint">তারিখ অবশ্যই YYYY-MM-DD ফরম্যাটে লিখুন।</div>
+
+    <button id="submit" type="submit">তথ্য যাচাই করুন</button>
+  </form>
+
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+  <section id="result" class="result">
+    <h2>API থেকে পাওয়া আসল Response</h2>
+    <pre id="output"></pre>
+  </section>
+  <p class="small">
+    নিরাপত্তা: BRN ও জন্মতারিখ ব্যক্তিগত তথ্য। নিজের বা অনুমতিপ্রাপ্ত তথ্য ছাড়া পরীক্ষা করবেন না।
+    এই পেজ তথ্য সংরক্ষণ করে না। Third-party API-তে CORS বা server-side access restriction থাকলে
+    শুধু HTML দিয়ে তা সমাধান করা যায় না; অনুমোদিত backend প্রয়োজন হবে।
+  </p>
+</main>
+
+<script>
+const API_ENDPOINT = "https://bangladesh.govt.hu/kapi/br.php";
+const REQUEST_TIMEOUT_MS = 60000;
+
+const form = document.getElementById("form");
+const brnInput = document.getElementById("brn");
+const dobInput = document.getElementById("dob");
+const button = document.getElementById("submit");
+const statusBox = document.getElementById("status");
+const resultBox = document.getElementById("result");
+const output = document.getElementById("output");
+
+function showStatus(message, kind) {
+  statusBox.className = "status " + kind;
+  statusBox.textContent = message;
+}
+function validCalendarDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const [y, m, d] = value.split("-").map(Number);
+  const date = new Date(Date.UTC(y, m - 1, d));
+  return date.getUTCFullYear() === y &&
+         date.getUTCMonth() === m - 1 &&
+         date.getUTCDate() === d;
+}
+function formatResponse(text, contentType) {
+  try {
+    return JSON.stringify(JSON.parse(text), null, 2);
+  } catch (_) {
+    return (contentType ? "Content-Type: " + contentType + "\n\n" : "") +
+           (text || "(API কোনো response body দেয়নি)");
+  }
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const brn = brnInput.value.trim();
+  const dob = dobInput.value.trim();
+
+  if (!/^\d{17}$/.test(brn)) {
+    showStatus("BRN সঠিক নয়। ১৭ সংখ্যার ইংরেজি সংখ্যা লিখুন।", "error");
+    brnInput.focus(); return;
+  }
+  if (!validCalendarDate(dob)) {
+    showStatus("জন্মতারিখ সঠিক নয়। YYYY-MM-DD ফরম্যাটে লিখুন, যেমন 2018-10-12।", "error");
+    dobInput.focus(); return;
+  }
+
+  const requestUrl = new URL(API_ENDPOINT);
+  requestUrl.searchParams.set("brn", brn);
+  requestUrl.searchParams.set("dob", dob);
+
+  button.disabled = true;
+  button.textContent = "যাচাই হচ্ছে...";
+  resultBox.style.display = "none";
+  showStatus("API-তে request পাঠানো হয়েছে। সর্বোচ্চ ৬০ সেকেন্ড অপেক্ষা করা হবে...", "info");
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+  try {
+    const response = await fetch(requestUrl.toString(), {
+      method: "GET",
+      headers: { "Accept": "application/json, text/plain, */*" },
+      cache: "no-store",
+      signal: controller.signal
+    });
+
+    const body = await response.text();
+    const contentType = response.headers.get("content-type") || "";
+
+    output.textContent = "HTTP Status: " + response.status + " " + response.statusText +
+                         "\n\n" + formatResponse(body, contentType);
+    resultBox.style.display = "block";
+
+    if (!response.ok) {
+      showStatus("API server HTTP error দিয়েছে (" + response.status + ")। নিচে response details দেখুন।", "error");
+    } else if (!body.trim()) {
+      showStatus("Server response দিয়েছে, কিন্তু response body খালি।", "error");
+    } else {
+      showStatus("API response পাওয়া গেছে। এটি API-এর raw response; তথ্যের সত্যতা API কর্তৃপক্ষের ওপর নির্ভরশীল।", "ok");
+    }
+  } catch (error) {
+    if (error.name === "AbortError") {
+      showStatus("৬০ সেকেন্ডেও API response আসেনি। এটি API server-এর ধীরগতি/বন্ধ থাকা বা network-level সমস্যা হতে পারে।", "error");
+    } else if (error instanceof TypeError) {
+      showStatus("Browser request সম্পন্ন করতে পারেনি। সম্ভাব্য কারণ: CORS restriction, DNS/network সমস্যা, TLS error অথবা API server browser request বন্ধ রেখেছে। HTML দিয়ে CORS bypass করা যায় না।", "error");
+    } else {
+      showStatus("Request error: " + (error.message || "অজানা সমস্যা"), "error");
+    }
+  } finally {
+    clearTimeout(timer);
+    button.disabled = false;
+    button.textContent = "তথ্য যাচাই করুন";
+  }
+});
+
+// Keep the date field predictable: users type YYYY-MM-DD, independent of Windows/Chrome locale.
+dobInput.addEventListener("input", () => {
+  dobInput.value = dobInput.value.replace(/[^\d-]/g, "").slice(0, 10);
+});
+</script>
+</body>
+</html>

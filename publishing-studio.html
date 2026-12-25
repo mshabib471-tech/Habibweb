@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publishing Studio | Habib iFix.Tech</title>
+    <meta name="description" content="Habib iFix Multi-Platform Content Publishing &amp; Management Platform.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <script>
+      tailwind = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'system-ui', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'monospace']
+            }
+          }
+        }
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      body {
+        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 45%, #f1f5f9 100%);
+        color: #0f172a;
+        font-family: "Plus Jakarta Sans", "Hind Siliguri", system-ui, sans-serif;
+      }
+      .glass {
+        background: rgba(255, 255, 255, 0.94);
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        box-shadow: 0 12px 32px -16px rgba(15, 23, 42, 0.12);
+        backdrop-filter: blur(12px);
+      }
+      .studio-input {
+        width: 100%;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 0.75rem;
+        padding: 0.625rem 0.875rem;
+        font-size: 0.875rem;
+        color: #0f172a;
+        transition: all 0.15s ease;
+      }
+      .studio-input:focus {
+        outline: none;
+        border-color: #0f172a;
+        box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.35);
+      }
+      .editor-area {
+        min-height: 280px;
+        outline: none;
+        line-height: 1.75;
+        font-size: 0.95rem;
+      }
+      .editor-area h2 { font-size: 1.35rem; font-weight: 800; margin: 0.8em 0 0.4em; }
+      .editor-area h3 { font-size: 1.12rem; font-weight: 700; margin: 0.7em 0 0.35em; }
+      .editor-area ul { list-style: disc; margin-left: 1.4rem; }
+      .editor-area ol { list-style: decimal; margin-left: 1.4rem; }
+      .editor-area blockquote { border-left: 4px solid #dc2626; background: #fef2f2; padding: 0.6rem 0.9rem; margin: 0.6rem 0; border-radius: 0 0.5rem 0.5rem 0; }
+      .editor-area pre { background: #0f172a; color: #f8fafc; padding: 0.75rem; border-radius: 0.5rem; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; overflow-x: auto; }
+      .editor-area a { color: #dc2626; text-decoration: underline; }
+      .editor-area img { max-width: 100%; border-radius: 0.65rem; margin: 0.75rem 0; }
+      .nav-item.active {
+        background: #0f172a;
+        color: #facc15;
+        box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.45);
+      }
+      .nav-item.active i { color: #facc15; }
+      .tb-btn {
+        width: 2rem;
+        height: 2rem;
+        border-radius: 0.5rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #e2e8f0;
+        background: #ffffff;
+        color: #0f172a;
+        font-size: 0.78rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.12s ease;
+      }
+      .tb-btn:hover { background: #fef9c3; border-color: #eab308; }
+    </style>
+</head>
+<body class="min-h-screen antialiased">
+
+    <!-- AUTH GATE -->
+    <div id="authGate" class="min-h-screen flex items-center justify-center p-4">
+        <div class="glass rounded-3xl p-8 max-w-md w-full text-center space-y-5 relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1.5 flex">
+                <div class="flex-1 bg-slate-900"></div>
+                <div class="flex-1 bg-red-600"></div>
+                <div class="flex-1 bg-yellow-400"></div>
+            </div>
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-900 text-yellow-400 flex items-center justify-center text-2xl shadow-lg">
+                <i class="fa-solid fa-clapperboard"></i>
+            </div>
+            <div class="space-y-1.5">
+                <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">Habib iFix Publishing Studio</h1>
+                <p id="authGateMessage" class="text-sm text-slate-600">Checking administrator authorization…</p>
+            </div>
+            <div id="authGateSpinner" class="flex justify-center py-2">
+                <i class="fa-solid fa-circle-notch fa-spin text-2xl text-red-600"></i>
+            </div>
+            <div id="authGateActions" class="hidden flex-col gap-3">
+                <button id="googleAdminLoginBtn" type="button" class="w-full py-3 px-4 rounded-xl bg-slate-900 text-yellow-400 hover:bg-red-600 hover:text-white font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-brands fa-google"></i><span>Sign In with Authorized Google Account</span>
+                </button>
+                <a href="/blog.html" class="text-xs font-bold text-slate-500 hover:text-slate-900 transition">← Return to Public Blog</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- STUDIO APPLICATION SHELL -->
+    <div id="studioShell" class="hidden min-h-screen flex">
+
+        <!-- Mobile Backdrop -->
+        <div id="mobileBackdrop" class="hidden fixed inset-0 z-40 bg-slate-950/50 backdrop-blur-xs lg:hidden"></div>
+
+        <!-- Sidebar -->
+        <aside id="studioSidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-64 shrink-0 bg-white border-r border-slate-200/90 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+            <div class="p-5 border-b border-slate-200 flex items-center justify-between gap-2">
+                <a href="/publishing-studio.html" class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-slate-900 text-yellow-400 flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-clapperboard"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="font-extrabold text-sm text-slate-900 truncate">Habib iFix</p>
+                        <p class="text-[11px] font-bold text-red-600 uppercase tracking-wider truncate">Publishing Studio</p>
+                    </div>
+                </a>
+                <button id="closeMobileNavBtn" type="button" class="lg:hidden p-2 text-slate-500 hover:text-red-600" aria-label="Close navigation">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto p-3 space-y-1">
+                <p class="px-3 pt-2 pb-1 text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Workspace</p>
+                <button type="button" data-view="dashboard" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+                    <i class="fa-solid fa-chart-pie w-4 text-center"></i><span>Overview Dashboard</span>
+                </button>
+                <button type="button" data-view="content" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+                    <i class="fa-solid fa-table-list w-4 text-center"></i><span>All Content</span>
+                </button>
+
+                <p class="px-3 pt-4 pb-1 text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Platform Studios</p>
+                <button type="button" data-view="blog" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+                    <i class="fa-solid fa-newspaper w-4 text-center text-slate-900"></i><span>Website Blog</span>
+                </button>
+                <button type="button" data-view="youtube" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+                    <i class="fa-brands fa-youtube w-4 text-center text-red-600"></i><span>YouTube Studio</span>
+                </button>
+                <button type="button" data-view="facebook" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+                    <i class="fa-brands fa-facebook w-4 text-center text-slate-900"></i><span>Facebook Page</span>
+                </button>
+                <button type="button" data-view="tiktok" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+                    <i class="fa-brands fa-tiktok w-4 text-center text-slate-900"></i><span>TikTok Studio</span>
+                </button>
+
+                <p class="px-3 pt-4 pb-1 text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Assets &amp; Integrations</p>
+                <button type="button" data-view="media" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+                    <i class="fa-solid fa-photo-film w-4 text-center"></i><span>Media Library</span>
+                </button>
+                <button type="button" data-view="history" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+                    <i class="fa-solid fa-clock-rotate-left w-4 text-center"></i><span>History &amp; Schedule</span>
+                </button>
+                <button type="button" data-view="connections" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+                    <i class="fa-solid fa-plug w-4 text-center"></i><span>Connections (OAuth)</span>
+                </button>
+            </nav>
+
+            <div class="p-3 border-t border-slate-200 space-y-2">
+                <a href="/blog.html" target="_blank" rel="noopener" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-yellow-100 border border-yellow-300 text-slate-900 hover:bg-yellow-200 text-xs font-bold transition">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i><span>View Public Blog</span>
+                </a>
+                <a href="/admin.html" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold transition">
+                    <i class="fa-solid fa-gauge"></i><span>Back to Admin Panel</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Column -->
+        <div class="flex-1 flex flex-col min-w-0">
+            <!-- Top Bar -->
+            <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200 px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3 min-w-0">
+                    <button id="openMobileNavBtn" type="button" class="lg:hidden p-2 rounded-xl bg-slate-100 text-slate-900 hover:bg-yellow-100" aria-label="Open navigation">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="min-w-0">
+                        <h1 id="topBarTitle" class="text-base sm:text-lg font-extrabold text-slate-900 truncate">Overview Dashboard</h1>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                    <button id="refreshStudioBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-yellow-100 border border-slate-200 text-xs font-bold text-slate-800 transition cursor-pointer">
+                        <i class="fa-solid fa-rotate mr-1"></i><span class="hidden sm:inline">Refresh</span>
+                    </button>
+                    <div class="hidden sm:flex items-center gap-2 pl-3 border-l border-slate-200">
+                        <span id="studioAdminEmail" class="text-xs font-semibold text-slate-600 max-w-[180px] truncate"></span>
+                        <button id="studioSignOutBtn" type="button" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-red-600 hover:text-white text-slate-600 flex items-center justify-center transition cursor-pointer" title="Sign Out">
+                            <i class="fa-solid fa-power-off text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Toast Banner -->
+            <div id="toastHost" class="fixed bottom-5 right-5 z-[140] space-y-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+            <!-- Views Container -->
+            <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+
+                <!-- 1. DASHBOARD -->
+                <section id="view-dashboard" class="studio-view space-y-6">
+                    <div class="grid grid-cols-2 lg:grid-cols-5 gap-4" id="kpiGrid">
+                        <div class="glass rounded-2xl p-5"><p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Posts</p><p id="kpiTotal" class="text-3xl font-extrabold font-mono text-slate-900 mt-1">0</p></div>
+                        <div class="glass rounded-2xl p-5"><p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Published</p><p id="kpiPublished" class="text-3xl font-extrabold font-mono text-slate-900 mt-1">0</p><div class="h-1 w-10 bg-yellow-400 rounded-full mt-2"></div></div>
+                        <div class="glass rounded-2xl p-5"><p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Drafts</p><p id="kpiDraft" class="text-3xl font-extrabold font-mono text-slate-900 mt-1">0</p></div>
+                        <div class="glass rounded-2xl p-5"><p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Scheduled</p><p id="kpiScheduled" class="text-3xl font-extrabold font-mono text-slate-900 mt-1">0</p></div>
+                        <div class="glass rounded-2xl p-5 col-span-2 lg:col-span-1"><p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Views</p><p id="kpiViews" class="text-3xl font-extrabold font-mono text-red-600 mt-1">0</p></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4" id="platformStatsGrid"></div>
+
+                    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+                        <div class="xl:col-span-7 glass rounded-2xl p-5 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <h2 class="font-extrabold text-sm text-slate-900">Recent Content</h2>
+                                <button type="button" data-jump="content" class="text-xs font-bold text-red-600 hover:underline cursor-pointer">View All →</button>
+                            </div>
+                            <div id="dashboardRecentPosts" class="divide-y divide-slate-100"></div>
+                        </div>
+                        <div class="xl:col-span-5 glass rounded-2xl p-5 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <h2 class="font-extrabold text-sm text-slate-900">Publishing Activity</h2>
+                                <button type="button" data-jump="history" class="text-xs font-bold text-red-600 hover:underline cursor-pointer">History →</button>
+                            </div>
+                            <div id="dashboardRecentHistory" class="space-y-2.5"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. WEBSITE BLOG STUDIO -->
+                <section id="view-blog" class="studio-view hidden space-y-6">
+                    <div class="glass rounded-2xl p-5 sm:p-7 space-y-6">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                            <div>
+                                <span class="px-2.5 py-0.5 rounded-full bg-slate-900 text-yellow-400 text-[10px] font-bold uppercase">Independent Channel</span>
+                                <h2 class="text-xl font-extrabold text-slate-900 mt-1">Website Blog Editor</h2>
+                            </div>
+                            <button type="button" id="blogResetBtn" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800 cursor-pointer">+ New Article</button>
+                        </div>
+
+                        <input type="hidden" id="blogEditId">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                            <!-- Left Column -->
+                            <div class="lg:col-span-8 space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Article Title *</label>
+                                    <input id="blogTitle" type="text" class="studio-input font-semibold" placeholder="e.g. How to Diagnose Shorted PMIC Rails on Modern Smartphones">
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1.5">URL Slug (optional)</label>
+                                        <input id="blogSlug" type="text" class="studio-input font-mono text-xs" placeholder="auto-generated-from-title">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Category</label>
+                                        <input id="blogCategory" type="text" class="studio-input" list="blogCatOptions" placeholder="Repair Guide">
+                                        <datalist id="blogCatOptions">
+                                            <option value="Repair Guide"></option>
+                                            <option value="Hardware Teardown"></option>
+                                            <option value="Firmware & FRP"></option>
+                                            <option value="Accessories Review"></option>
+                                            <option value="Lab Updates"></option>
+                                        </datalist>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Short Description / Excerpt</label>
+                                    <textarea id="blogShortDesc" rows="2" class="studio-input" placeholder="Concise summary displayed on article cards and search results..."></textarea>
+                                </div>
+
+                                <!-- Rich Text Editor -->
+                                <div class="space-y-1.5">
+                                    <div class="flex items-center justify-between">
+                                        <label class="text-xs font-bold text-slate-700">Full Content (Rich Text Editor)</label>
+                                        <button type="button" id="toggleHtmlSourceBtn" class="text-[11px] font-bold text-red-600 hover:underline cursor-pointer">Toggle HTML View</button>
+                                    </div>
+                                    <div class="border border-slate-300 rounded-2xl overflow-hidden bg-white">
+                                        <div class="flex flex-wrap items-center gap-1.5 p-2 bg-slate-50 border-b border-slate-200">
+                                            <button type="button" class="tb-btn" data-cmd="bold" title="Bold"><i class="fa-solid fa-bold"></i></button>
+                                            <button type="button" class="tb-btn" data-cmd="italic" title="Italic"><i class="fa-solid fa-italic"></i></button>
+                                            <button type="button" class="tb-btn" data-cmd="underline" title="Underline"><i class="fa-solid fa-underline"></i></button>
+                                            <button type="button" class="tb-btn" data-block="h2" title="Heading 2">H2</button>
+                                            <button type="button" class="tb-btn" data-block="h3" title="Heading 3">H3</button>
+                                            <button type="button" class="tb-btn" data-cmd="insertUnorderedList" title="Bullet List"><i class="fa-solid fa-list-ul"></i></button>
+                                            <button type="button" class="tb-btn" data-cmd="insertOrderedList" title="Numbered List"><i class="fa-solid fa-list-ol"></i></button>
+                                            <button type="button" class="tb-btn" data-block="blockquote" title="Quote"><i class="fa-solid fa-quote-left"></i></button>
+                                            <button type="button" class="tb-btn" data-block="pre" title="Code Block"><i class="fa-solid fa-code"></i></button>
+                                            <button type="button" class="tb-btn" id="editorInsertLinkBtn" title="Insert Link"><i class="fa-solid fa-link"></i></button>
+                                            <button type="button" class="tb-btn" id="editorInsertMediaBtn" title="Insert Image from Media Library"><i class="fa-regular fa-image"></i></button>
+                                        </div>
+                                        <div id="blogRichEditor" class="editor-area p-4" contenteditable="true" data-placeholder="Write your article here..."></div>
+                                        <textarea id="blogHtmlSource" class="hidden w-full min-h-[280px] p-4 font-mono text-xs bg-slate-900 text-yellow-200 focus:outline-none"></textarea>
+                                    </div>
+                                </div>
+
+                                <!-- SEO -->
+                                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                                    <p class="text-xs font-extrabold uppercase tracking-wider text-slate-800"><i class="fa-solid fa-magnifying-glass-chart text-red-600 mr-1.5"></i>SEO Settings</p>
+                                    <input id="blogSeoTitle" type="text" class="studio-input" placeholder="SEO Meta Title (defaults to Article Title)">
+                                    <textarea id="blogSeoDesc" rows="2" class="studio-input" placeholder="SEO Meta Description (150-160 characters recommended)"></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Right Column -->
+                            <div class="lg:col-span-4 space-y-4">
+                                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                                    <label class="block text-xs font-bold text-slate-800">Featured Image / Banner</label>
+                                    <input id="blogFeaturedImg" type="text" class="studio-input text-xs" placeholder="https://... or /public/assets/media/...">
+                                    <div class="flex gap-2">
+                                        <button type="button" data-pick-media="blogFeaturedImg|image" class="flex-1 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold hover:border-slate-900 cursor-pointer"><i class="fa-solid fa-photo-film mr-1"></i>Library</button>
+                                        <label class="flex-1 py-2 rounded-xl bg-slate-900 text-yellow-400 text-xs font-bold text-center cursor-pointer hover:bg-red-600 hover:text-white transition">
+                                            <i class="fa-solid fa-upload mr-1"></i>Upload
+                                            <input type="file" accept="image/*" class="hidden quick-upload" data-target="blogFeaturedImg">
+                                        </label>
+                                    </div>
+                                    <div id="blogFeaturedPreview" class="hidden rounded-xl overflow-hidden border border-slate-200 bg-white"></div>
+                                </div>
+
+                                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                                    <label class="block text-xs font-bold text-slate-800">Article Video (Optional)</label>
+                                    <input id="blogVideoUrl" type="text" class="studio-input text-xs" placeholder="MP4/WebM URL or upload">
+                                    <div class="flex gap-2">
+                                        <button type="button" data-pick-media="blogVideoUrl|video" class="flex-1 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold hover:border-slate-900 cursor-pointer"><i class="fa-solid fa-film mr-1"></i>Library</button>
+                                        <label class="flex-1 py-2 rounded-xl bg-slate-900 text-yellow-400 text-xs font-bold text-center cursor-pointer hover:bg-red-600 hover:text-white transition">
+                                            <i class="fa-solid fa-upload mr-1"></i>Upload
+                                            <input type="file" accept="video/mp4,video/webm,video/quicktime" class="hidden quick-upload" data-target="blogVideoUrl">
+                                        </label>
+                                    </div>
+                                    <div id="blogVideoPreview" class="hidden rounded-xl overflow-hidden border border-slate-200 bg-slate-950"></div>
+                                </div>
+
+                                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Tags (comma separated)</label>
+                                        <input id="blogTags" type="text" class="studio-input text-xs" placeholder="pmic, schematic, iphone">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Hashtags (comma separated)</label>
+                                        <input id="blogHashtags" type="text" class="studio-input text-xs" placeholder="#HabibiFix, #MobileRepair">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Schedule Date (optional)</label>
+                                        <input id="blogScheduleDate" type="datetime-local" class="studio-input text-xs">
+                                    </div>
+                                </div>
+
+                                <div class="space-y-2 pt-1">
+                                    <button type="button" id="blogPublishBtn" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-extrabold transition shadow-sm cursor-pointer">
+                                        <i class="fa-solid fa-paper-plane mr-1.5"></i>Publish to Website
+                                    </button>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <button type="button" id="blogDraftBtn" class="py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-yellow-400 text-xs font-bold transition cursor-pointer">Save Draft</button>
+                                        <button type="button" id="blogScheduleBtn" class="py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-900 text-xs font-extrabold transition cursor-pointer">Schedule</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. YOUTUBE STUDIO -->
+                <section id="view-youtube" class="studio-view hidden space-y-6">
+                    <div class="glass rounded-2xl p-5 sm:p-7 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                            <div>
+                                <span class="px-2.5 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-bold uppercase">YouTube Data API v3</span>
+                                <h2 class="text-xl font-extrabold text-slate-900 mt-1">YouTube Video Studio</h2>
+                            </div>
+                            <span id="ytConnBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">Checking…</span>
+                        </div>
+                        <input type="hidden" id="ytEditId">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                            <div class="lg:col-span-7 space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Video Title *</label>
+                                    <input id="ytTitle" type="text" maxlength="100" class="studio-input font-semibold" placeholder="Custom YouTube video title">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Video Description</label>
+                                    <textarea id="ytDesc" rows="5" class="studio-input" placeholder="Detailed description, chapters, links..."></textarea>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Tags (comma separated)</label>
+                                        <input id="ytTags" type="text" class="studio-input text-xs" placeholder="repair, tutorial, tech">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Visibility</label>
+                                        <select id="ytVisibility" class="studio-input text-xs font-semibold">
+                                            <option value="public">Public</option>
+                                            <option value="unlisted">Unlisted</option>
+                                            <option value="private">Private</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Schedule Date (optional)</label>
+                                    <input id="ytScheduleDate" type="datetime-local" class="studio-input text-xs">
+                                </div>
+                            </div>
+                            <div class="lg:col-span-5 space-y-4">
+                                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                                    <label class="block text-xs font-bold text-slate-800">Video Asset *</label>
+                                    <input id="ytVideoUrl" type="text" class="studio-input text-xs" placeholder="Upload or select from Media Library">
+                                    <div class="flex gap-2">
+                                        <button type="button" data-pick-media="ytVideoUrl|video" class="flex-1 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold cursor-pointer">Library</button>
+                                        <label class="flex-1 py-2 rounded-xl bg-slate-900 text-yellow-400 text-xs font-bold text-center cursor-pointer">Upload<input type="file" accept="video/mp4,video/webm,video/quicktime" class="hidden quick-upload" data-target="ytVideoUrl"></label>
+                                    </div>
+                                    <div id="ytVideoPreview" class="hidden rounded-xl overflow-hidden bg-slate-950"></div>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                                    <label class="block text-xs font-bold text-slate-800">Custom Thumbnail</label>
+                                    <input id="ytThumbUrl" type="text" class="studio-input text-xs" placeholder="1280×720 thumbnail URL">
+                                    <div class="flex gap-2">
+                                        <button type="button" data-pick-media="ytThumbUrl|image" class="flex-1 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold cursor-pointer">Library</button>
+                                        <label class="flex-1 py-2 rounded-xl bg-slate-900 text-yellow-400 text-xs font-bold text-center cursor-pointer">Upload<input type="file" accept="image/*" class="hidden quick-upload" data-target="ytThumbUrl"></label>
+                                    </div>
+                                    <div id="ytThumbPreview" class="hidden rounded-xl overflow-hidden border border-slate-200"></div>
+                                </div>
+                                <button type="button" id="ytPublishBtn" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-extrabold cursor-pointer"><i class="fa-brands fa-youtube mr-1.5"></i>Publish to YouTube</button>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button type="button" id="ytDraftBtn" class="py-2.5 rounded-xl bg-slate-900 text-yellow-400 text-xs font-bold cursor-pointer">Save Draft</button>
+                                    <button type="button" id="ytScheduleBtn" class="py-2.5 rounded-xl bg-yellow-400 text-slate-900 text-xs font-extrabold cursor-pointer">Schedule</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. FACEBOOK PAGE STUDIO -->
+                <section id="view-facebook" class="studio-view hidden space-y-6">
+                    <div class="glass rounded-2xl p-5 sm:p-7 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                            <div>
+                                <span class="px-2.5 py-0.5 rounded-full bg-slate-900 text-yellow-400 text-[10px] font-bold uppercase">Facebook Graph API</span>
+                                <h2 class="text-xl font-extrabold text-slate-900 mt-1">Facebook Page Studio</h2>
+                            </div>
+                            <span id="fbConnBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">Checking…</span>
+                        </div>
+                        <input type="hidden" id="fbEditId">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                            <div class="lg:col-span-7 space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Post Title (Internal Reference)</label>
+                                    <input id="fbTitle" type="text" class="studio-input" placeholder="Campaign or post label">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Post Caption *</label>
+                                    <textarea id="fbCaption" rows="5" class="studio-input" placeholder="Write your Facebook Page post..."></textarea>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Link Attachment (optional)</label>
+                                        <input id="fbLinkUrl" type="url" class="studio-input text-xs" placeholder="https://www.habibifix.tech/...">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Hashtags</label>
+                                        <input id="fbHashtags" type="text" class="studio-input text-xs" placeholder="#HabibiFix #TechBangladesh">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                                        <label class="block text-xs font-bold text-slate-700">Image URL</label>
+                                        <input id="fbImageUrl" type="text" class="studio-input text-xs" placeholder="Optional image">
+                                        <div class="flex gap-2">
+                                            <button type="button" data-pick-media="fbImageUrl|image" class="flex-1 py-1.5 rounded-lg bg-white border border-slate-300 text-[11px] font-bold cursor-pointer">Library</button>
+                                            <label class="flex-1 py-1.5 rounded-lg bg-slate-900 text-yellow-400 text-[11px] font-bold text-center cursor-pointer">Upload<input type="file" accept="image/*" class="hidden quick-upload" data-target="fbImageUrl"></label>
+                                        </div>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                                        <label class="block text-xs font-bold text-slate-700">Video URL</label>
+                                        <input id="fbVideoUrl" type="text" class="studio-input text-xs" placeholder="Optional video">
+                                        <div class="flex gap-2">
+                                            <button type="button" data-pick-media="fbVideoUrl|video" class="flex-1 py-1.5 rounded-lg bg-white border border-slate-300 text-[11px] font-bold cursor-pointer">Library</button>
+                                            <label class="flex-1 py-1.5 rounded-lg bg-slate-900 text-yellow-400 text-[11px] font-bold text-center cursor-pointer">Upload<input type="file" accept="video/mp4,video/webm,video/quicktime" class="hidden quick-upload" data-target="fbVideoUrl"></label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Schedule Date (optional)</label>
+                                    <input id="fbScheduleDate" type="datetime-local" class="studio-input text-xs">
+                                </div>
+                            </div>
+                            <div class="lg:col-span-5 space-y-4">
+                                <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm">
+                                    <div class="p-3.5 border-b border-slate-100 flex items-center gap-2.5">
+                                        <div class="w-9 h-9 rounded-full bg-slate-900 text-yellow-400 flex items-center justify-center text-xs font-black">HF</div>
+                                        <div>
+                                            <p class="text-xs font-extrabold text-slate-900">Habib iFix.Tech</p>
+                                            <p class="text-[10px] text-slate-500">Live Preview</p>
+                                        </div>
+                                    </div>
+                                    <div class="p-3.5 space-y-2">
+                                        <p id="fbPreviewCaption" class="text-xs text-slate-800 whitespace-pre-line">Your Facebook caption preview will appear here…</p>
+                                        <p id="fbPreviewTags" class="text-[11px] font-semibold text-red-600"></p>
+                                        <div id="fbPreviewMedia" class="hidden rounded-xl overflow-hidden bg-slate-100"></div>
+                                        <p id="fbPreviewLink" class="hidden text-[11px] font-mono text-slate-500 truncate border-t border-slate-100 pt-2"></p>
+                                    </div>
+                                </div>
+                                <button type="button" id="fbPublishBtn" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-extrabold cursor-pointer"><i class="fa-brands fa-facebook mr-1.5"></i>Publish to Facebook Page</button>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button type="button" id="fbDraftBtn" class="py-2.5 rounded-xl bg-slate-900 text-yellow-400 text-xs font-bold cursor-pointer">Save Draft</button>
+                                    <button type="button" id="fbScheduleBtn" class="py-2.5 rounded-xl bg-yellow-400 text-slate-900 text-xs font-extrabold cursor-pointer">Schedule</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. TIKTOK STUDIO -->
+                <section id="view-tiktok" class="studio-view hidden space-y-6">
+                    <div class="glass rounded-2xl p-5 sm:p-7 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                            <div>
+                                <span class="px-2.5 py-0.5 rounded-full bg-slate-900 text-yellow-400 text-[10px] font-bold uppercase">TikTok Content Posting API</span>
+                                <h2 class="text-xl font-extrabold text-slate-900 mt-1">TikTok Video Studio</h2>
+                            </div>
+                            <span id="ttConnBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">Checking…</span>
+                        </div>
+                        <input type="hidden" id="ttEditId">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                            <div class="lg:col-span-7 space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Video Asset (HTTPS URL recommended for TikTok API) *</label>
+                                    <input id="ttVideoUrl" type="text" class="studio-input text-xs" placeholder="Upload to Firebase Storage or paste public HTTPS MP4 URL">
+                                    <div class="flex gap-2 mt-2">
+                                        <button type="button" data-pick-media="ttVideoUrl|video" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold cursor-pointer">Library</button>
+                                        <label class="px-4 py-2 rounded-xl bg-slate-900 text-yellow-400 text-xs font-bold cursor-pointer">Upload<input type="file" accept="video/mp4,video/webm,video/quicktime" class="hidden quick-upload" data-target="ttVideoUrl"></label>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Caption *</label>
+                                    <textarea id="ttCaption" rows="4" class="studio-input" placeholder="Short, punchy TikTok caption..."></textarea>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Hashtags</label>
+                                        <input id="ttHashtags" type="text" class="studio-input text-xs" placeholder="#phonerepair #habibifix">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Privacy</label>
+                                        <select id="ttVisibility" class="studio-input text-xs font-semibold">
+                                            <option value="public">Public to Everyone</option>
+                                            <option value="friends">Friends Only</option>
+                                            <option value="private">Private (Self Only)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap gap-5 pt-1 text-xs font-bold text-slate-800">
+                                    <label class="inline-flex items-center gap-2 cursor-pointer"><input id="ttComments" type="checkbox" checked class="accent-red-600 w-4 h-4">Allow Comments</label>
+                                    <label class="inline-flex items-center gap-2 cursor-pointer"><input id="ttDuet" type="checkbox" checked class="accent-red-600 w-4 h-4">Allow Duet</label>
+                                    <label class="inline-flex items-center gap-2 cursor-pointer"><input id="ttStitch" type="checkbox" checked class="accent-red-600 w-4 h-4">Allow Stitch</label>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Schedule Date (optional)</label>
+                                    <input id="ttScheduleDate" type="datetime-local" class="studio-input text-xs">
+                                </div>
+                            </div>
+                            <div class="lg:col-span-5 flex flex-col items-center gap-4">
+                                <div class="w-60 aspect-[9/16] rounded-3xl bg-slate-900 border-4 border-slate-800 overflow-hidden relative flex items-center justify-center shadow-xl">
+                                    <div id="ttPreviewVideo" class="w-full h-full flex items-center justify-center text-slate-500 text-xs p-4 text-center">Vertical video preview</div>
+                                    <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 to-transparent text-white space-y-1">
+                                        <p class="text-[11px] font-extrabold">@habibifix</p>
+                                        <p id="ttPreviewCaption" class="text-[10px] leading-snug line-clamp-3">Caption preview…</p>
+                                    </div>
+                                </div>
+                                <div class="w-full space-y-2">
+                                    <button type="button" id="ttPublishBtn" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-extrabold cursor-pointer"><i class="fa-brands fa-tiktok mr-1.5"></i>Publish to TikTok</button>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <button type="button" id="ttDraftBtn" class="py-2.5 rounded-xl bg-slate-900 text-yellow-400 text-xs font-bold cursor-pointer">Save Draft</button>
+                                        <button type="button" id="ttScheduleBtn" class="py-2.5 rounded-xl bg-yellow-400 text-slate-900 text-xs font-extrabold cursor-pointer">Schedule</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. ALL CONTENT MANAGEMENT TABLE -->
+                <section id="view-content" class="studio-view hidden space-y-5">
+                    <div class="glass rounded-2xl p-5 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <h2 class="text-lg font-extrabold text-slate-900">All Content Management</h2>
+                            <div class="flex flex-wrap gap-2">
+                                <input id="contentSearch" type="search" placeholder="Search title..." class="studio-input !w-48 !py-1.5 text-xs">
+                                <select id="contentFilterPlatform" class="studio-input !w-36 !py-1.5 text-xs font-semibold">
+                                    <option value="all">All Platforms</option>
+                                    <option value="website">Website Blog</option>
+                                    <option value="youtube">YouTube</option>
+                                    <option value="facebook">Facebook</option>
+                                    <option value="tiktok">TikTok</option>
+                                </select>
+                                <select id="contentFilterStatus" class="studio-input !w-32 !py-1.5 text-xs font-semibold">
+                                    <option value="all">All Status</option>
+                                    <option value="published">Published</option>
+                                    <option value="draft">Draft</option>
+                                    <option value="scheduled">Scheduled</option>
+                                    <option value="processing">Processing</option>
+                                    <option value="failed">Failed</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="border-b border-slate-200 text-slate-500 uppercase tracking-wider text-[10px]">
+                                        <th class="py-3 pr-3">Content</th>
+                                        <th class="py-3 px-2">Platform</th>
+                                        <th class="py-3 px-2">Type</th>
+                                        <th class="py-3 px-2">Status</th>
+                                        <th class="py-3 px-2">Date</th>
+                                        <th class="py-3 pl-2 text-right">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="contentTableBody" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. CENTRALIZED MEDIA LIBRARY -->
+                <section id="view-media" class="studio-view hidden space-y-5">
+                    <div class="glass rounded-2xl p-5 sm:p-6 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h2 class="text-lg font-extrabold text-slate-900">Centralized Media Library</h2>
+                                <p class="text-xs text-slate-500">Images (JPG, PNG, WebP, GIF max 10MB) &amp; Videos (MP4, WebM, MOV max 50MB).</p>
+                            </div>
+                            <label class="px-4 py-2.5 rounded-xl bg-slate-900 text-yellow-400 hover:bg-red-600 hover:text-white text-xs font-extrabold transition cursor-pointer">
+                                <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Upload Media
+                                <input id="libraryFileInput" type="file" accept="image/*,video/mp4,video/webm,video/quicktime" multiple class="hidden">
+                            </label>
+                        </div>
+
+                        <div id="uploadProgressBar" class="hidden p-3 rounded-xl bg-yellow-50 border border-yellow-300 space-y-1.5">
+                            <div class="flex justify-between text-xs font-bold text-slate-800"><span id="uploadProgressLabel">Uploading…</span><span id="uploadProgressPct">0%</span></div>
+                            <div class="h-2 rounded-full bg-yellow-200 overflow-hidden"><div id="uploadProgressFill" class="h-full bg-red-600 w-0 transition-all"></div></div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <input id="mediaSearch" type="search" placeholder="Search file name..." class="studio-input !w-60 !py-1.5 text-xs">
+                            <select id="mediaTypeFilter" class="studio-input !w-36 !py-1.5 text-xs font-semibold">
+                                <option value="all">All Media</option>
+                                <option value="image">Images Only</option>
+                                <option value="video">Videos Only</option>
+                            </select>
+                        </div>
+
+                        <div id="mediaGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+                    </div>
+                </section>
+
+                <!-- 8. PUBLISHING HISTORY & SCHEDULE -->
+                <section id="view-history" class="studio-view hidden space-y-6">
+                    <div class="glass rounded-2xl p-5 space-y-4">
+                        <h2 class="text-lg font-extrabold text-slate-900"><i class="fa-regular fa-calendar-check text-yellow-500 mr-2"></i>Scheduled Queue</h2>
+                        <div id="scheduledList" class="divide-y divide-slate-100"></div>
+                    </div>
+                    <div class="glass rounded-2xl p-5 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <h2 class="text-lg font-extrabold text-slate-900"><i class="fa-solid fa-clock-rotate-left text-red-600 mr-2"></i>Publishing History</h2>
+                            <div class="flex gap-2">
+                                <select id="historyFilterPlatform" class="studio-input !w-36 !py-1.5 text-xs font-semibold">
+                                    <option value="all">All Platforms</option>
+                                    <option value="website">Website Blog</option>
+                                    <option value="youtube">YouTube</option>
+                                    <option value="facebook">Facebook</option>
+                                    <option value="tiktok">TikTok</option>
+                                </select>
+                                <select id="historyFilterStatus" class="studio-input !w-32 !py-1.5 text-xs font-semibold">
+                                    <option value="all">All Status</option>
+                                    <option value="published">Published</option>
+                                    <option value="processing">Processing</option>
+                                    <option value="failed">Failed</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="historyTableWrap" class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="border-b border-slate-200 text-slate-500 uppercase tracking-wider text-[10px]">
+                                        <th class="py-2.5 pr-3">Platform</th>
+                                        <th class="py-2.5 px-2">Title</th>
+                                        <th class="py-2.5 px-2">Date</th>
+                                        <th class="py-2.5 px-2">Status</th>
+                                        <th class="py-2.5 px-2">Message</th>
+                                        <th class="py-2.5 pl-2 text-right">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="historyTableBody" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 9. OAUTH CONNECTIONS -->
+                <section id="view-connections" class="studio-view hidden space-y-5">
+                    <div class="glass rounded-2xl p-5 bg-yellow-50/70 border-yellow-300 flex items-start gap-3">
+                        <i class="fa-solid fa-shield-halved text-slate-900 text-lg mt-0.5"></i>
+                        <div class="text-xs text-slate-800 space-y-1">
+                            <p class="font-extrabold">Official OAuth 2.0 Security Notice</p>
+                            <p>Tokens and client secrets are exchanged and stored strictly on the server. Platforms without configured API credentials remain honestly marked <strong>Not Configured</strong> until environment variables are added.</p>
+                        </div>
+                    </div>
+                    <div id="connectionsGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-5"></div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- MEDIA PICKER MODAL -->
+    <div id="mediaPickerModal" class="hidden fixed inset-0 z-[130] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[85vh] flex flex-col overflow-hidden border border-slate-200 shadow-2xl">
+            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+                <h3 class="font-extrabold text-base text-slate-900">Select from Media Library</h3>
+                <button id="closeMediaPickerBtn" type="button" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-red-600 hover:text-white flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="mediaPickerGrid" class="p-6 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"></div>
+        </div>
+    </div>
+
+    <script type="module">
+      import {
+        auth,
+        waitForAuthReady,
+        isAuthorizedAdminEmail,
+        loginWithGoogle,
+        logoutUser,
+        getSessionToken
+      } from "/js/site-auth.js";
+      import {
+        testConnection,
+        uploadToFirebaseStorage,
+        deleteFromFirebaseStorage,
+        syncBlogPostToFirestore,
+        deleteBlogPostFromFirestore,
+        syncSocialPostToFirestore,
+        deleteSocialPostFromFirestore,
+        syncMediaToFirestore,
+        deleteMediaFromFirestore
+      } from "/js/publishing-firebase.js";
+
+      const el = (id) => document.getElementById(id);
+
+      const studioState = {
+        view: "dashboard",
+        stats: null,
+        blogPosts: [],
+        legacyPosts: [],
+        socialPosts: [],
+        media: [],
+        history: [],
+        scheduled: [],
+        connections: [],
+        pickerCallback: null,
+        oauthPopup: null,
+        oauthPollTimer: null
+      };
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function safeUrl(url) {
+        if (!url || typeof url !== "string") return "";
+        const val = url.trim();
+        if (val.startsWith("/") && !val.startsWith("//")) return val;
+        try {
+          const p = new URL(val);
+          return p.protocol === "https:" || p.protocol === "http:" ? p.href : "";
+        } catch (e) { return ""; }
+      }
+
+      function fmtDate(iso) {
+        if (!iso) return "—";
+        const d = new Date(iso);
+        return Number.isNaN(d.getTime()) ? "—" : d.toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit" });
+      }
+
+      function fmtBytes(b) {
+        const n = Number(b || 0);
+        if (n < 1024) return `${n} B`;
+        if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+        return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+      }
+
+      function statusBadge(status) {
+        const s = String(status || "draft").toLowerCase();
+        const map = {
+          published: "bg-slate-900 text-yellow-400",
+          connected: "bg-slate-900 text-yellow-400",
+          scheduled: "bg-yellow-100 text-slate-900 border border-yellow-400",
+          processing: "bg-yellow-100 text-slate-900 border border-yellow-300",
+          draft: "bg-slate-100 text-slate-700 border border-slate-200",
+          failed: "bg-red-100 text-red-700 border border-red-300",
+          expired: "bg-red-100 text-red-700 border border-red-300",
+          not_configured: "bg-slate-100 text-slate-600 border border-slate-300",
+          disconnected: "bg-slate-100 text-slate-600 border border-slate-300"
+        };
+        const label = s.replace(/_/g, " ");
+        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wide ${map[s] || map.draft}">${esc(label)}</span>`;
+      }
+
+      function platformIcon(platform) {
+        if (platform === "youtube") return `<span class="inline-flex items-center gap-1.5 font-bold text-red-600"><i class="fa-brands fa-youtube"></i>YouTube</span>`;
+        if (platform === "facebook") return `<span class="inline-flex items-center gap-1.5 font-bold text-slate-900"><i class="fa-brands fa-facebook"></i>Facebook</span>`;
+        if (platform === "tiktok") return `<span class="inline-flex items-center gap-1.5 font-bold text-slate-900"><i class="fa-brands fa-tiktok"></i>TikTok</span>`;
+        return `<span class="inline-flex items-center gap-1.5 font-bold text-slate-900"><i class="fa-solid fa-newspaper text-yellow-500"></i>Website</span>`;
+      }
+
+      function toast(message, type = "info") {
+        const host = el("toastHost");
+        const node = document.createElement("div");
+        const styles = type === "error"
+          ? "bg-red-600 text-white border-red-700"
+          : type === "success"
+            ? "bg-slate-900 text-yellow-400 border-slate-800"
+            : "bg-white text-slate-900 border-slate-300";
+        node.className = `pointer-events-auto rounded-2xl border shadow-xl px-4 py-3 text-xs font-bold flex items-start justify-between gap-3 ${styles}`;
+        node.innerHTML = `<span>${esc(message)}</span><button type="button" class="opacity-80 hover:opacity-100 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>`;
+        node.querySelector("button").addEventListener("click", () => node.remove());
+        host.appendChild(node);
+        setTimeout(() => { if (node.isConnected) node.remove(); }, 5000);
+      }
+
+      async function getAuthHeaders(isJson = true) {
+        const headers = { "X-Requested-With": "XMLHttpRequest" };
+        if (isJson) headers["Content-Type"] = "application/json";
+        let token = getSessionToken();
+        if (!token && auth.currentUser) {
+          try { token = await auth.currentUser.getIdToken(); } catch (e) {}
+        }
+        if (token) headers["Authorization"] = `Bearer ${token}`;
+        return headers;
+      }
+
+      async function apiFetch(url, options = {}) {
+        const isForm = options.body instanceof FormData;
+        const headers = await getAuthHeaders(!isForm);
+        const res = await fetch(url, {
+          credentials: "include",
+          ...options,
+          headers: { ...headers, ...(options.headers || {}) }
+        });
+        const data = await res.json().catch(() => ({}));
+        return { ok: res.ok, status: res.status, data };
+      }
+
+      const VIEW_TITLES = {
+        dashboard: "Overview Dashboard",
+        blog: "Website Blog Studio",
+        youtube: "YouTube Studio",
+        facebook: "Facebook Page Studio",
+        tiktok: "TikTok Studio",
+        content: "All Content Management",
+        media: "Centralized Media Library",
+        history: "Publishing History & Schedule",
+        connections: "OAuth 2.0 Connections"
+      };
+
+      function switchView(viewName) {
+        studioState.view = viewName;
+        document.querySelectorAll(".studio-view").forEach(v => v.classList.add("hidden"));
+        const target = el(`view-${viewName}`);
+        if (target) target.classList.remove("hidden");
+        document.querySelectorAll(".nav-item").forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-view") === viewName);
+        });
+        el("topBarTitle").textContent = VIEW_TITLES[viewName] || "Publishing Studio";
+        el("studioSidebar").classList.add("-translate-x-full");
+        el("mobileBackdrop").classList.add("hidden");
+      }
+
+      async function loadAllData() {
+        const [statsRes, blogRes, socRes, medRes, histRes, schedRes, connRes] = await Promise.all([
+          apiFetch("/api/publishing/stats"),
+          apiFetch("/api/publishing/blog-posts"),
+          apiFetch("/api/publishing/social-posts"),
+          apiFetch("/api/publishing/media"),
+          apiFetch("/api/publishing/history"),
+          apiFetch("/api/publishing/scheduled"),
+          apiFetch("/api/publishing/connections")
+        ]);
+        if (statsRes.ok && statsRes.data.stats) studioState.stats = statsRes.data.stats;
+        if (blogRes.ok) {
+          studioState.blogPosts = blogRes.data.posts || [];
+          studioState.legacyPosts = blogRes.data.legacyPosts || [];
+        }
+        if (socRes.ok) studioState.socialPosts = socRes.data.posts || [];
+        if (medRes.ok) studioState.media = medRes.data.media || [];
+        if (histRes.ok) studioState.history = histRes.data.history || [];
+        if (schedRes.ok) studioState.scheduled = schedRes.data.scheduled || [];
+        if (connRes.ok) studioState.connections = connRes.data.connections || [];
+
+        renderDashboard();
+        renderContentTable();
+        renderMediaGrid();
+        renderHistoryAndSchedule();
+        renderConnections();
+        renderConnectionBadges();
+      }
+
+      function renderConnectionBadges() {
+        const map = { youtube: "ytConnBadge", facebook: "fbConnBadge", tiktok: "ttConnBadge" };
+        for (const [plat, badgeId] of Object.entries(map)) {
+          const c = studioState.connections.find(x => x.platform === plat);
+          const node = el(badgeId);
+          if (!node) continue;
+          const st = c ? c.status : "not_configured";
+          node.outerHTML = statusBadge(st).replace("<span ", `<span id="${badgeId}" `);
+        }
+      }
+
+      function renderDashboard() {
+        const s = studioState.stats || { totalPosts: 0, publishedPosts: 0, draftPosts: 0, scheduledPosts: 0, totalViews: 0, byPlatform: {}, recentPosts: [], recentHistory: [] };
+        el("kpiTotal").textContent = String(s.totalPosts || 0);
+        el("kpiPublished").textContent = String(s.publishedPosts || 0);
+        el("kpiDraft").textContent = String(s.draftPosts || 0);
+        el("kpiScheduled").textContent = String(s.scheduledPosts || 0);
+        el("kpiViews").textContent = String(s.totalViews || 0);
+
+        const plats = [
+          { key: "website", label: "Website Blog", view: "blog", icon: "fa-solid fa-newspaper", accent: "bg-slate-900 text-yellow-400" },
+          { key: "youtube", label: "YouTube", view: "youtube", icon: "fa-brands fa-youtube", accent: "bg-red-600 text-white" },
+          { key: "facebook", label: "Facebook Page", view: "facebook", icon: "fa-brands fa-facebook", accent: "bg-slate-900 text-white" },
+          { key: "tiktok", label: "TikTok", view: "tiktok", icon: "fa-brands fa-tiktok", accent: "bg-yellow-400 text-slate-900" }
+        ];
+        el("platformStatsGrid").innerHTML = plats.map(p => {
+          const b = (s.byPlatform && s.byPlatform[p.key]) || { total: 0, published: 0, draft: 0, scheduled: 0, failed: 0 };
+          return `<div class="glass rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="w-9 h-9 rounded-xl ${p.accent} flex items-center justify-center text-sm"><i class="${p.icon}"></i></div>
+              <button type="button" data-jump="${p.view}" class="text-[11px] font-bold text-red-600 hover:underline cursor-pointer">Open Studio →</button>
+            </div>
+            <div>
+              <p class="font-extrabold text-sm text-slate-900">${p.label}</p>
+              <p class="text-[11px] text-slate-500 font-semibold">${b.total} total • ${b.published} published • ${b.draft} draft</p>
+            </div>
+          </div>`;
+        }).join("");
+
+        const rp = s.recentPosts || [];
+        el("dashboardRecentPosts").innerHTML = rp.length
+          ? rp.map(item => `<div class="py-2.5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="text-xs font-extrabold text-slate-900 truncate">${esc(item.title)}</p>
+                <div class="flex items-center gap-2 mt-0.5 text-[10px]">${platformIcon(item.platform)}<span class="text-slate-400">${fmtDate(item.updatedAt)}</span></div>
+              </div>
+              ${statusBadge(item.status)}
+            </div>`).join("")
+          : `<p class="text-xs text-slate-500 py-4">No posts created yet. Start with Website Blog or a social channel.</p>`;
+
+        const rh = s.recentHistory || [];
+        el("dashboardRecentHistory").innerHTML = rh.length
+          ? rh.slice(0, 6).map(h => `<div class="p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
+              <div class="flex items-center justify-between gap-2">${platformIcon(h.platform)}${statusBadge(h.status)}</div>
+              <p class="text-xs font-bold text-slate-900 truncate">${esc(h.title)}</p>
+              ${h.errorMessage ? `<p class="text-[10px] text-red-600 truncate">${esc(h.errorMessage)}</p>` : `<p class="text-[10px] text-slate-400">${fmtDate(h.publishDate)}</p>`}
+            </div>`).join("")
+          : `<p class="text-xs text-slate-500 py-4">No publishing activity logged yet.</p>`;
+
+        document.querySelectorAll("[data-jump]").forEach(btn => {
+          btn.addEventListener("click", () => switchView(btn.getAttribute("data-jump")));
+        });
+      }
+
+      // Unified Content Table
+      function renderContentTable() {
+        const search = (el("contentSearch").value || "").trim().toLowerCase();
+        const pf = el("contentFilterPlatform").value;
+        const sf = el("contentFilterStatus").value;
+
+        let rows = [
+          ...studioState.blogPosts.map(p => ({ ...p, platform: "website", contentType: "blog", thumb: p.featuredImage })),
+          ...studioState.socialPosts.map(p => ({ ...p, thumb: p.thumbnailUrl || p.imageUrl }))
+        ];
+        if (pf !== "all") rows = rows.filter(r => r.platform === pf);
+        if (sf !== "all") rows = rows.filter(r => r.status === sf);
+        if (search) rows = rows.filter(r => `${r.title || ""} ${r.caption || ""}`.toLowerCase().includes(search));
+        rows.sort((a, b) => new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0));
+
+        const tbody = el("contentTableBody");
+        if (!rows.length) {
+          tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-500">No content matches your current filters.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = rows.map(r => {
+          const title = r.title || (r.caption || "").slice(0, 60) || "Untitled";
+          const thumb = safeUrl(r.thumb);
+          const viewHref = r.platform === "website" ? `/blog.html?post=${encodeURIComponent(r.slug || r.id)}` : safeUrl(r.externalUrl);
+          return `<tr class="hover:bg-slate-50/80">
+            <td class="py-3 pr-3">
+              <div class="flex items-center gap-3">
+                ${thumb ? `<img src="${esc(thumb)}" class="w-10 h-10 rounded-lg object-cover border border-slate-200 shrink-0">` : `<div class="w-10 h-10 rounded-lg bg-slate-900 text-yellow-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-file-lines"></i></div>`}
+                <span class="font-bold text-slate-900 max-w-[240px] truncate">${esc(title)}</span>
+              </div>
+            </td>
+            <td class="py-3 px-2 whitespace-nowrap">${platformIcon(r.platform)}</td>
+            <td class="py-3 px-2 uppercase text-[10px] font-bold text-slate-500">${esc(r.contentType || "post")}</td>
+            <td class="py-3 px-2 whitespace-nowrap">${statusBadge(r.status)}</td>
+            <td class="py-3 px-2 whitespace-nowrap text-slate-500">${fmtDate(r.publishedAt || r.scheduledFor || r.updatedAt)}</td>
+            <td class="py-3 pl-2 text-right whitespace-nowrap space-x-1">
+              ${viewHref ? `<a href="${esc(viewHref)}" target="_blank" rel="noopener" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-yellow-100 text-slate-800 font-bold" title="View"><i class="fa-solid fa-eye"></i></a>` : ""}
+              <button type="button" data-act="edit" data-plat="${esc(r.platform)}" data-id="${esc(r.id)}" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-yellow-100 text-slate-800 font-bold cursor-pointer" title="Edit"><i class="fa-solid fa-pen"></i></button>
+              <button type="button" data-act="dup" data-plat="${esc(r.platform)}" data-id="${esc(r.id)}" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-yellow-100 text-slate-800 font-bold cursor-pointer" title="Duplicate"><i class="fa-solid fa-copy"></i></button>
+              <button type="button" data-act="pub" data-plat="${esc(r.platform)}" data-id="${esc(r.id)}" class="px-2 py-1 rounded-lg bg-slate-900 text-yellow-400 hover:bg-red-600 hover:text-white font-bold cursor-pointer" title="Publish Now"><i class="fa-solid fa-paper-plane"></i></button>
+              <button type="button" data-act="del" data-plat="${esc(r.platform)}" data-id="${esc(r.id)}" class="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white font-bold cursor-pointer" title="Delete"><i class="fa-solid fa-trash"></i></button>
+            </td>
+          </tr>`;
+        }).join("");
+
+        tbody.querySelectorAll("button[data-act]").forEach(btn => {
+          btn.addEventListener("click", () => handleContentAction(btn.dataset.act, btn.dataset.plat, btn.dataset.id));
+        });
+      }
+
+      async function handleContentAction(act, plat, id) {
+        const isBlog = plat === "website";
+        const base = isBlog ? "/api/publishing/blog-posts" : "/api/publishing/social-posts";
+
+        if (act === "edit") {
+          if (isBlog) {
+            const p = studioState.blogPosts.find(x => x.id === id);
+            if (!p) return;
+            loadBlogIntoEditor(p);
+            switchView("blog");
+          } else {
+            const p = studioState.socialPosts.find(x => x.id === id);
+            if (!p) return;
+            loadSocialIntoEditor(p);
+            switchView(p.platform);
+          }
+          return;
+        }
+        if (act === "dup") {
+          const r = await apiFetch(`${base}/${encodeURIComponent(id)}/duplicate`, { method: "POST" });
+          if (r.ok) { toast("Duplicated as draft.", "success"); await loadAllData(); }
+          else toast(r.data.error || "Duplicate failed.", "error");
+          return;
+        }
+        if (act === "pub") {
+          const r = await apiFetch(`${base}/${encodeURIComponent(id)}/publish`, { method: "POST" });
+          if (r.ok) {
+            toast(`Published to ${plat}.`, "success");
+            if (isBlog && r.data.post) syncBlogPostToFirestore(r.data.post);
+            if (!isBlog && r.data.post) syncSocialPostToFirestore(r.data.post);
+          } else {
+            toast(r.data.error || "Publish failed.", "error");
+          }
+          await loadAllData();
+          return;
+        }
+        if (act === "del") {
+          if (!confirm("Delete this content item permanently?")) return;
+          const r = await apiFetch(`${base}/${encodeURIComponent(id)}`, { method: "DELETE" });
+          if (r.ok) {
+            toast("Deleted.", "success");
+            if (isBlog) deleteBlogPostFromFirestore(id);
+            else deleteSocialPostFromFirestore(id);
+            await loadAllData();
+          } else toast(r.data.error || "Delete failed.", "error");
+        }
+      }
+
+      // Blog Editor Helpers
+      let isHtmlMode = false;
+      function getBlogContentHtml() {
+        return isHtmlMode ? el("blogHtmlSource").value : el("blogRichEditor").innerHTML;
+      }
+      function setBlogContentHtml(html) {
+        el("blogRichEditor").innerHTML = html || "";
+        el("blogHtmlSource").value = html || "";
+      }
+      function updateBlogPreviews() {
+        const img = safeUrl(el("blogFeaturedImg").value);
+        const fp = el("blogFeaturedPreview");
+        if (img) { fp.classList.remove("hidden"); fp.innerHTML = `<img src="${esc(img)}" class="w-full h-36 object-cover">`; }
+        else { fp.classList.add("hidden"); fp.innerHTML = ""; }
+
+        const vid = safeUrl(el("blogVideoUrl").value);
+        const vp = el("blogVideoPreview");
+        if (vid) { vp.classList.remove("hidden"); vp.innerHTML = `<video src="${esc(vid)}" controls class="w-full h-36 object-contain"></video>`; }
+        else { vp.classList.add("hidden"); vp.innerHTML = ""; }
+      }
+      function resetBlogEditor() {
+        el("blogEditId").value = "";
+        ["blogTitle", "blogSlug", "blogShortDesc", "blogSeoTitle", "blogSeoDesc", "blogFeaturedImg", "blogVideoUrl", "blogTags", "blogHashtags", "blogScheduleDate"].forEach(i => el(i).value = "");
+        el("blogCategory").value = "Repair Guide";
+        setBlogContentHtml("");
+        updateBlogPreviews();
+      }
+      function loadBlogIntoEditor(p) {
+        el("blogEditId").value = p.id || "";
+        el("blogTitle").value = p.title || "";
+        el("blogSlug").value = p.slug || "";
+        el("blogCategory").value = p.category || "Repair Guide";
+        el("blogShortDesc").value = p.shortDescription || "";
+        setBlogContentHtml(p.contentHtml || "");
+        el("blogSeoTitle").value = p.seoTitle || "";
+        el("blogSeoDesc").value = p.seoDescription || "";
+        el("blogFeaturedImg").value = p.featuredImage || "";
+        el("blogVideoUrl").value = p.videoUrl || "";
+        el("blogTags").value = (p.tags || []).join(", ");
+        el("blogHashtags").value = (p.hashtags || []).join(", ");
+        el("blogScheduleDate").value = p.scheduledFor ? p.scheduledFor.slice(0, 16) : "";
+        updateBlogPreviews();
+      }
+      async function saveBlog(targetStatus) {
+        const title = el("blogTitle").value.trim();
+        if (!title) return toast("Article title is required.", "error");
+        if (targetStatus === "scheduled" && !el("blogScheduleDate").value) {
+          return toast("Select a schedule date and time first.", "error");
+        }
+        const payload = {
+          title,
+          slug: el("blogSlug").value.trim(),
+          category: el("blogCategory").value.trim() || "Repair Guide",
+          shortDescription: el("blogShortDesc").value.trim(),
+          contentHtml: getBlogContentHtml(),
+          seoTitle: el("blogSeoTitle").value.trim(),
+          seoDescription: el("blogSeoDesc").value.trim(),
+          featuredImage: el("blogFeaturedImg").value.trim(),
+          videoUrl: el("blogVideoUrl").value.trim(),
+          tags: el("blogTags").value,
+          hashtags: el("blogHashtags").value,
+          status: targetStatus,
+          scheduledFor: targetStatus === "scheduled" ? new Date(el("blogScheduleDate").value).toISOString() : null
+        };
+        const id = el("blogEditId").value.trim();
+        const r = await apiFetch(id ? `/api/publishing/blog-posts/${encodeURIComponent(id)}` : "/api/publishing/blog-posts", {
+          method: id ? "PUT" : "POST",
+          body: JSON.stringify(payload)
+        });
+        if (!r.ok) return toast(r.data.error || "Could not save blog article.", "error");
+        el("blogEditId").value = r.data.post.id;
+        syncBlogPostToFirestore(r.data.post);
+        toast(targetStatus === "published" ? "Article published to Website Blog!" : targetStatus === "scheduled" ? "Article scheduled." : "Draft saved.", "success");
+        await loadAllData();
+      }
+
+      // Social Studio Helpers (independent)
+      function loadSocialIntoEditor(p) {
+        if (p.platform === "youtube") {
+          el("ytEditId").value = p.id || "";
+          el("ytTitle").value = p.title || "";
+          el("ytDesc").value = p.description || p.caption || "";
+          el("ytTags").value = (p.tags || []).join(", ");
+          el("ytVisibility").value = p.visibility || "public";
+          el("ytVideoUrl").value = p.videoUrl || "";
+          el("ytThumbUrl").value = p.thumbnailUrl || "";
+          el("ytScheduleDate").value = p.scheduledFor ? p.scheduledFor.slice(0, 16) : "";
+          updateYoutubePreview();
+        } else if (p.platform === "facebook") {
+          el("fbEditId").value = p.id || "";
+          el("fbTitle").value = p.title || "";
+          el("fbCaption").value = p.caption || "";
+          el("fbLinkUrl").value = p.linkUrl || "";
+          el("fbHashtags").value = (p.hashtags || []).join(", ");
+          el("fbImageUrl").value = p.imageUrl || "";
+          el("fbVideoUrl").value = p.videoUrl || "";
+          el("fbScheduleDate").value = p.scheduledFor ? p.scheduledFor.slice(0, 16) : "";
+          updateFacebookPreview();
+        } else if (p.platform === "tiktok") {
+          el("ttEditId").value = p.id || "";
+          el("ttVideoUrl").value = p.videoUrl || "";
+          el("ttCaption").value = p.caption || "";
+          el("ttHashtags").value = (p.hashtags || []).join(", ");
+          el("ttVisibility").value = p.visibility || "public";
+          el("ttComments").checked = p.allowComments !== false;
+          el("ttDuet").checked = p.allowDuet !== false;
+          el("ttStitch").checked = p.allowStitch !== false;
+          el("ttScheduleDate").value = p.scheduledFor ? p.scheduledFor.slice(0, 16) : "";
+          updateTikTokPreview();
+        }
+      }
+
+      async function saveAndMaybePublishSocial(platform, mode) {
+        let id = "";
+        let payload = { platform };
+        if (platform === "youtube") {
+          id = el("ytEditId").value.trim();
+          payload = { ...payload, title: el("ytTitle").value.trim(), description: el("ytDesc").value.trim(), caption: el("ytDesc").value.trim(), tags: el("ytTags").value, visibility: el("ytVisibility").value, videoUrl: el("ytVideoUrl").value.trim(), thumbnailUrl: el("ytThumbUrl").value.trim(), scheduledFor: mode === "scheduled" && el("ytScheduleDate").value ? new Date(el("ytScheduleDate").value).toISOString() : null };
+        } else if (platform === "facebook") {
+          id = el("fbEditId").value.trim();
+          payload = { ...payload, title: el("fbTitle").value.trim(), caption: el("fbCaption").value.trim(), linkUrl: el("fbLinkUrl").value.trim(), hashtags: el("fbHashtags").value, imageUrl: el("fbImageUrl").value.trim(), videoUrl: el("fbVideoUrl").value.trim(), scheduledFor: mode === "scheduled" && el("fbScheduleDate").value ? new Date(el("fbScheduleDate").value).toISOString() : null };
+        } else {
+          id = el("ttEditId").value.trim();
+          payload = { ...payload, videoUrl: el("ttVideoUrl").value.trim(), caption: el("ttCaption").value.trim(), hashtags: el("ttHashtags").value, visibility: el("ttVisibility").value, allowComments: el("ttComments").checked, allowDuet: el("ttDuet").checked, allowStitch: el("ttStitch").checked, scheduledFor: mode === "scheduled" && el("ttScheduleDate").value ? new Date(el("ttScheduleDate").value).toISOString() : null };
+        }
+        if (mode === "scheduled" && !payload.scheduledFor) return toast("Select a schedule date first.", "error");
+        payload.status = mode === "scheduled" ? "scheduled" : "draft";
+
+        const saveRes = await apiFetch(id ? `/api/publishing/social-posts/${encodeURIComponent(id)}` : "/api/publishing/social-posts", {
+          method: id ? "PUT" : "POST",
+          body: JSON.stringify(payload)
+        });
+        if (!saveRes.ok) return toast(saveRes.data.error || "Could not save post.", "error");
+        const saved = saveRes.data.post;
+        if (platform === "youtube") el("ytEditId").value = saved.id;
+        if (platform === "facebook") el("fbEditId").value = saved.id;
+        if (platform === "tiktok") el("ttEditId").value = saved.id;
+        syncSocialPostToFirestore(saved);
+
+        if (mode === "publish") {
+          const pubRes = await apiFetch(`/api/publishing/social-posts/${encodeURIComponent(saved.id)}/publish`, { method: "POST" });
+          if (pubRes.ok) {
+            syncSocialPostToFirestore(pubRes.data.post);
+            toast(`Submitted to ${platform}!`, "success");
+          } else {
+            if (pubRes.data.post) syncSocialPostToFirestore(pubRes.data.post);
+            toast(pubRes.data.error || `Failed to publish to ${platform}.`, "error");
+          }
+        } else {
+          toast(mode === "scheduled" ? "Post scheduled." : "Draft saved.", "success");
+        }
+        await loadAllData();
+      }
+
+      function updateYoutubePreview() {
+        const v = safeUrl(el("ytVideoUrl").value);
+        el("ytVideoPreview").classList.toggle("hidden", !v);
+        el("ytVideoPreview").innerHTML = v ? `<video src="${esc(v)}" controls class="w-full h-36 object-contain"></video>` : "";
+        const t = safeUrl(el("ytThumbUrl").value);
+        el("ytThumbPreview").classList.toggle("hidden", !t);
+        el("ytThumbPreview").innerHTML = t ? `<img src="${esc(t)}" class="w-full h-32 object-cover">` : "";
+      }
+      function updateFacebookPreview() {
+        el("fbPreviewCaption").textContent = el("fbCaption").value.trim() || "Your Facebook caption preview will appear here…";
+        el("fbPreviewTags").textContent = el("fbHashtags").value.trim();
+        const img = safeUrl(el("fbImageUrl").value);
+        const vid = safeUrl(el("fbVideoUrl").value);
+        const pm = el("fbPreviewMedia");
+        if (vid) { pm.classList.remove("hidden"); pm.innerHTML = `<video src="${esc(vid)}" controls class="w-full h-44 object-contain bg-slate-950"></video>`; }
+        else if (img) { pm.classList.remove("hidden"); pm.innerHTML = `<img src="${esc(img)}" class="w-full h-44 object-cover">`; }
+        else { pm.classList.add("hidden"); pm.innerHTML = ""; }
+        const lnk = el("fbLinkUrl").value.trim();
+        el("fbPreviewLink").classList.toggle("hidden", !lnk);
+        el("fbPreviewLink").textContent = lnk;
+      }
+      function updateTikTokPreview() {
+        el("ttPreviewCaption").textContent = `${el("ttCaption").value.trim() || "Caption preview…"} ${el("ttHashtags").value.trim()}`.trim();
+        const vid = safeUrl(el("ttVideoUrl").value);
+        el("ttPreviewVideo").innerHTML = vid ? `<video src="${esc(vid)}" controls class="w-full h-full object-cover"></video>` : "Vertical video preview";
+      }
+
+      // Media Upload & Library
+      async function uploadMediaFile(file) {
+        const isVideo = String(file.type || "").startsWith("video/");
+        const bar = el("uploadProgressBar");
+        bar.classList.remove("hidden");
+        el("uploadProgressLabel").textContent = `Uploading ${file.name}…`;
+        el("uploadProgressPct").textContent = "5%";
+        el("uploadProgressFill").style.width = "5%";
+
+        try {
+          // Try Firebase Storage first for durable HTTPS URLs (especially required for TikTok & serverless)
+          try {
+            const fbRes = await uploadToFirebaseStorage(file, isVideo ? "publishing/videos" : "publishing/images", (pct) => {
+              el("uploadProgressPct").textContent = `${pct}%`;
+              el("uploadProgressFill").style.width = `${pct}%`;
+            });
+            const regRes = await apiFetch("/api/publishing/media/register", {
+              method: "POST",
+              body: JSON.stringify({
+                fileName: file.name,
+                mediaType: isVideo ? "video" : "image",
+                mimeType: file.type,
+                sizeBytes: file.size,
+                url: fbRes.url,
+                storagePath: fbRes.storagePath
+              })
+            });
+            if (regRes.ok && regRes.data.media) {
+              syncMediaToFirestore(regRes.data.media);
+              toast(`Uploaded ${file.name} to cloud storage.`, "success");
+              return regRes.data.media;
+            }
+          } catch (fbErr) {
+            // Fall through to authenticated server upload
+          }
+
+          const fd = new FormData();
+          fd.append("file", file);
+          const srvRes = await apiFetch("/api/publishing/media/upload", { method: "POST", body: fd });
+          if (!srvRes.ok) {
+            throw new Error(srvRes.data.error || `Upload failed (HTTP ${srvRes.status})`);
+          }
+          el("uploadProgressPct").textContent = "100%";
+          el("uploadProgressFill").style.width = "100%";
+          syncMediaToFirestore(srvRes.data.media);
+          toast(`Uploaded ${file.name}.`, "success");
+          return srvRes.data.media;
+        } finally {
+          setTimeout(() => { bar.classList.add("hidden"); }, 800);
+        }
+      }
+
+      function renderMediaGrid() {
+        const search = (el("mediaSearch").value || "").trim().toLowerCase();
+        const type = el("mediaTypeFilter").value;
+        let items = [...studioState.media];
+        if (type !== "all") items = items.filter(m => m.mediaType === type);
+        if (search) items = items.filter(m => (m.fileName || "").toLowerCase().includes(search));
+
+        const grid = el("mediaGrid");
+        if (!items.length) {
+          grid.innerHTML = `<div class="col-span-full py-10 text-center text-xs text-slate-500">No media files uploaded yet.</div>`;
+          return;
+        }
+        grid.innerHTML = items.map(m => {
+          const url = safeUrl(m.url);
+          const preview = m.mediaType === "video"
+            ? `<video src="${esc(url)}" preload="metadata" class="w-full h-36 object-cover bg-slate-950"></video>`
+            : `<img src="${esc(url)}" alt="${esc(m.fileName)}" loading="lazy" class="w-full h-36 object-cover bg-slate-100">`;
+          return `<div class="rounded-2xl border border-slate-200 bg-white overflow-hidden flex flex-col">
+            <div class="relative">${preview}<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-slate-900/90 text-yellow-400 text-[9px] font-bold uppercase">${esc(m.mediaType)}</span></div>
+            <div class="p-3 space-y-1.5 flex-1 flex flex-col justify-between">
+              <div>
+                <p class="text-xs font-bold text-slate-900 truncate" title="${esc(m.fileName)}">${esc(m.fileName)}</p>
+                <p class="text-[10px] text-slate-500">${fmtBytes(m.sizeBytes)} • ${fmtDate(m.uploadedAt)}</p>
+              </div>
+              <div class="flex gap-1.5 pt-1">
+                <button type="button" data-copy-url="${esc(url)}" class="flex-1 py-1.5 rounded-lg bg-slate-100 hover:bg-yellow-100 text-[10px] font-bold cursor-pointer">Copy URL</button>
+                <button type="button" data-del-media="${esc(m.id)}" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white text-[10px] font-bold cursor-pointer"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </div>
+          </div>`;
+        }).join("");
+
+        grid.querySelectorAll("[data-copy-url]").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            try { await navigator.clipboard.writeText(btn.dataset.copyUrl); toast("Media URL copied.", "success"); } catch (e) {}
+          });
+        });
+        grid.querySelectorAll("[data-del-media]").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            if (!confirm("Delete this media file?")) return;
+            const r = await apiFetch(`/api/publishing/media/${encodeURIComponent(btn.dataset.delMedia)}`, { method: "DELETE" });
+            if (r.ok) {
+              if (r.data.deletedStoragePath) deleteFromFirebaseStorage(r.data.deletedStoragePath);
+              deleteMediaFromFirestore(btn.dataset.delMedia);
+              toast("Media deleted.", "success");
+              await loadAllData();
+            } else toast(r.data.error || "Delete failed.", "error");
+          });
+        });
+      }
+
+      function openMediaPicker(filterType, onPick) {
+        studioState.pickerCallback = onPick;
+        const items = studioState.media.filter(m => !filterType || m.mediaType === filterType);
+        const grid = el("mediaPickerGrid");
+        grid.innerHTML = items.length
+          ? items.map(m => {
+              const url = safeUrl(m.url);
+              return `<button type="button" data-picked-url="${esc(url)}" class="text-left rounded-2xl border border-slate-200 hover:border-slate-900 overflow-hidden bg-white transition cursor-pointer">
+                ${m.mediaType === "video" ? `<video src="${esc(url)}" class="w-full h-28 object-cover bg-slate-950"></video>` : `<img src="${esc(url)}" class="w-full h-28 object-cover bg-slate-100">`}
+                <p class="p-2 text-[11px] font-bold text-slate-900 truncate">${esc(m.fileName)}</p>
+              </button>`;
+            }).join("")
+          : `<p class="col-span-full text-center text-xs text-slate-500 py-8">No matching media in library yet. Upload a file first.</p>`;
+        grid.querySelectorAll("[data-picked-url]").forEach(b => {
+          b.addEventListener("click", () => {
+            if (typeof studioState.pickerCallback === "function") studioState.pickerCallback(b.dataset.pickedUrl);
+            el("mediaPickerModal").classList.add("hidden");
+          });
+        });
+        el("mediaPickerModal").classList.remove("hidden");
+      }
+
+      // History & Schedule
+      function renderHistoryAndSchedule() {
+        const sList = el("scheduledList");
+        sList.innerHTML = studioState.scheduled.length
+          ? studioState.scheduled.map(s => `<div class="py-3 flex items-center justify-between gap-3">
+              <div class="space-y-0.5 min-w-0">
+                <div class="flex items-center gap-2">${platformIcon(s.platform)}<span class="text-[11px] font-mono text-slate-500">${fmtDate(s.scheduledFor)}</span></div>
+                <p class="text-xs font-bold text-slate-900 truncate">${esc(s.title)}</p>
+              </div>
+              <button type="button" data-cancel-sched="${esc(s.id)}" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white text-[11px] font-bold cursor-pointer">Cancel</button>
+            </div>`).join("")
+          : `<p class="py-4 text-xs text-slate-500">No posts currently scheduled.</p>`;
+        sList.querySelectorAll("[data-cancel-sched]").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const r = await apiFetch(`/api/publishing/scheduled/${encodeURIComponent(btn.dataset.cancelSched)}`, { method: "DELETE" });
+            if (r.ok) { toast("Schedule cancelled.", "success"); await loadAllData(); }
+            else toast(r.data.error || "Failed to cancel.", "error");
+          });
+        });
+
+        const pf = el("historyFilterPlatform").value;
+        const sf = el("historyFilterStatus").value;
+        let items = [...studioState.history];
+        if (pf !== "all") items = items.filter(h => h.platform === pf);
+        if (sf !== "all") items = items.filter(h => h.status === sf);
+        const body = el("historyTableBody");
+        body.innerHTML = items.length
+          ? items.map(h => `<tr>
+              <td class="py-2.5 pr-3 whitespace-nowrap">${platformIcon(h.platform)}</td>
+              <td class="py-2.5 px-2 font-bold text-slate-900 max-w-[220px] truncate">${esc(h.title)}</td>
+              <td class="py-2.5 px-2 whitespace-nowrap text-slate-500">${fmtDate(h.publishDate)}</td>
+              <td class="py-2.5 px-2 whitespace-nowrap">${statusBadge(h.status)}</td>
+              <td class="py-2.5 px-2 text-[11px] text-red-600 max-w-[220px] truncate" title="${esc(h.errorMessage)}">${esc(h.errorMessage || "—")}</td>
+              <td class="py-2.5 pl-2 text-right whitespace-nowrap space-x-1">
+                ${safeUrl(h.externalUrl) ? `<a href="${esc(safeUrl(h.externalUrl))}" target="_blank" rel="noopener" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-yellow-100 font-bold"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : ""}
+                ${h.status === "failed" ? `<button type="button" data-retry-hist="${esc(h.id)}" class="px-2.5 py-1 rounded-lg bg-slate-900 text-yellow-400 hover:bg-red-600 hover:text-white font-bold cursor-pointer">Retry</button>` : ""}
+              </td>
+            </tr>`).join("")
+          : `<tr><td colspan="6" class="py-6 text-center text-slate-500">No publishing history entries yet.</td></tr>`;
+
+        body.querySelectorAll("[data-retry-hist]").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const r = await apiFetch(`/api/publishing/history/${encodeURIComponent(btn.dataset.retryHist)}/retry`, { method: "POST" });
+            if (r.ok) toast("Retry succeeded.", "success");
+            else toast(r.data.error || "Retry failed.", "error");
+            await loadAllData();
+          });
+        });
+      }
+
+      // Connections & Popup OAuth 2.0
+      function renderConnections() {
+        const grid = el("connectionsGrid");
+        const iconMap = {
+          youtube: "fa-brands fa-youtube text-red-600",
+          facebook: "fa-brands fa-facebook text-slate-900",
+          tiktok: "fa-brands fa-tiktok text-slate-900"
+        };
+        grid.innerHTML = studioState.connections.map(c => `
+          <div class="glass rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center text-lg"><i class="${iconMap[c.platform] || "fa-solid fa-plug"}"></i></div>
+                  <div>
+                    <h3 class="font-extrabold text-sm text-slate-900">${esc(c.displayName)}</h3>
+                    <p class="text-[10px] font-semibold text-slate-500">${esc(c.apiLabel)}</p>
+                  </div>
+                </div>
+                ${statusBadge(c.status)}
+              </div>
+              ${c.accountName ? `<p class="text-xs font-bold text-slate-800">Account: <span class="text-red-600">${esc(c.accountName)}</span></p>` : ""}
+              ${c.expiresAt ? `<p class="text-[11px] text-slate-500">Token expires: ${fmtDate(c.expiresAt)}</p>` : ""}
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-[11px]">
+                <p class="font-bold text-slate-700">Redirect URI:</p>
+                <div class="flex items-center gap-2">
+                  <code class="flex-1 truncate font-mono text-[10px] bg-white border border-slate-200 px-2 py-1 rounded">${esc(c.redirectUri)}</code>
+                  <button type="button" data-copy-uri="${esc(c.redirectUri)}" class="px-2 py-1 rounded bg-slate-900 text-yellow-400 text-[10px] font-bold cursor-pointer">Copy</button>
+                </div>
+                ${!c.configured ? `<p class="text-red-600 font-semibold pt-1">Missing env vars: <span class="font-mono">${esc((c.requiredEnvVars || []).join(", "))}</span></p>` : ""}
+              </div>
+            </div>
+            <div class="flex gap-2">
+              ${c.connected
+                ? `<button type="button" data-disconnect="${esc(c.platform)}" class="flex-1 py-2.5 rounded-xl bg-red-50 hover:bg-red-600 text-red-600 hover:text-white text-xs font-extrabold transition cursor-pointer">Disconnect</button>`
+                : `<button type="button" data-connect="${esc(c.platform)}" ${!c.configured ? "disabled" : ""} class="flex-1 py-2.5 rounded-xl ${c.configured ? "bg-slate-900 text-yellow-400 hover:bg-red-600 hover:text-white cursor-pointer" : "bg-slate-200 text-slate-500 cursor-not-allowed"} text-xs font-extrabold transition">${c.configured ? `Connect ${esc(c.displayName)}` : "Configure API Keys First"}</button>`}
+            </div>
+          </div>
+        `).join("");
+
+        grid.querySelectorAll("[data-copy-uri]").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            try { await navigator.clipboard.writeText(btn.dataset.copyUri); toast("Redirect URI copied.", "success"); } catch (e) {}
+          });
+        });
+        grid.querySelectorAll("[data-connect]").forEach(btn => {
+          btn.addEventListener("click", () => startOAuthConnect(btn.dataset.connect));
+        });
+        grid.querySelectorAll("[data-disconnect]").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const r = await apiFetch(`/api/publishing/connections/${encodeURIComponent(btn.dataset.disconnect)}/disconnect`, { method: "POST" });
+            if (r.ok) { toast("Account disconnected.", "success"); await loadAllData(); }
+            else toast(r.data.error || "Disconnect failed.", "error");
+          });
+        });
+      }
+
+      async function startOAuthConnect(platform) {
+        const res = await apiFetch(`/api/publishing/oauth/${encodeURIComponent(platform)}/url`);
+        if (!res.ok || !res.data.url) {
+          return toast(res.data.error || "OAuth authorization URL unavailable.", "error");
+        }
+        const popup = window.open(res.data.url, `oauth_${platform}`, "width=600,height=720");
+        if (!popup) {
+          return toast("Popup blocked by browser. Allow popups for this site and retry.", "error");
+        }
+        studioState.oauthPopup = popup;
+        if (studioState.oauthPollTimer) clearInterval(studioState.oauthPollTimer);
+        studioState.oauthPollTimer = setInterval(async () => {
+          if (popup.closed) {
+            clearInterval(studioState.oauthPollTimer);
+            studioState.oauthPollTimer = null;
+            studioState.oauthPopup = null;
+            await loadAllData();
+          }
+        }, 700);
+      }
+
+      window.addEventListener("message", async (event) => {
+        if (event.origin !== window.location.origin) return;
+        if (studioState.oauthPopup && event.source !== studioState.oauthPopup) return;
+        const data = event.data || {};
+        if (data.type === "OAUTH_AUTH_SUCCESS") {
+          toast(`${data.platform} connected${data.accountName ? `: ${data.accountName}` : ""}!`, "success");
+          await loadAllData();
+        } else if (data.type === "OAUTH_AUTH_ERROR") {
+          toast(data.error || "OAuth authorization failed.", "error");
+          await loadAllData();
+        }
+      });
+
+      // Bind Static Events
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        btn.addEventListener("click", () => switchView(btn.dataset.view));
+      });
+      el("openMobileNavBtn").addEventListener("click", () => {
+        el("studioSidebar").classList.remove("-translate-x-full");
+        el("mobileBackdrop").classList.remove("hidden");
+      });
+      el("closeMobileNavBtn").addEventListener("click", () => {
+        el("studioSidebar").classList.add("-translate-x-full");
+        el("mobileBackdrop").classList.add("hidden");
+      });
+      el("mobileBackdrop").addEventListener("click", () => {
+        el("studioSidebar").classList.add("-translate-x-full");
+        el("mobileBackdrop").classList.add("hidden");
+      });
+      el("refreshStudioBtn").addEventListener("click", async () => { await loadAllData(); toast("Dashboard refreshed.", "success"); });
+      el("studioSignOutBtn").addEventListener("click", async () => { await logoutUser(); window.location.href = "/blog.html"; });
+
+      // Editor Toolbar
+      document.querySelectorAll("[data-cmd]").forEach(btn => {
+        btn.addEventListener("click", () => { el("blogRichEditor").focus(); document.execCommand(btn.dataset.cmd, false, null); });
+      });
+      document.querySelectorAll("[data-block]").forEach(btn => {
+        btn.addEventListener("click", () => { el("blogRichEditor").focus(); document.execCommand("formatBlock", false, `<${btn.dataset.block}>`); });
+      });
+      el("editorInsertLinkBtn").addEventListener("click", () => {
+        const url = prompt("Enter HTTPS link URL:");
+        if (url && safeUrl(url)) { el("blogRichEditor").focus(); document.execCommand("createLink", false, url); }
+      });
+      el("editorInsertMediaBtn").addEventListener("click", () => {
+        openMediaPicker("image", (url) => { el("blogRichEditor").focus(); document.execCommand("insertImage", false, url); });
+      });
+      el("toggleHtmlSourceBtn").addEventListener("click", () => {
+        isHtmlMode = !isHtmlMode;
+        if (isHtmlMode) {
+          el("blogHtmlSource").value = el("blogRichEditor").innerHTML;
+          el("blogRichEditor").classList.add("hidden");
+          el("blogHtmlSource").classList.remove("hidden");
+        } else {
+          el("blogRichEditor").innerHTML = el("blogHtmlSource").value;
+          el("blogHtmlSource").classList.add("hidden");
+          el("blogRichEditor").classList.remove("hidden");
+        }
+      });
+
+      // Blog Buttons
+      el("blogResetBtn").addEventListener("click", resetBlogEditor);
+      el("blogDraftBtn").addEventListener("click", () => saveBlog("draft"));
+      el("blogScheduleBtn").addEventListener("click", () => saveBlog("scheduled"));
+      el("blogPublishBtn").addEventListener("click", () => saveBlog("published"));
+      el("blogFeaturedImg").addEventListener("input", updateBlogPreviews);
+      el("blogVideoUrl").addEventListener("input", updateBlogPreviews);
+
+      // Social Studio Buttons
+      el("ytDraftBtn").addEventListener("click", () => saveAndMaybePublishSocial("youtube", "draft"));
+      el("ytScheduleBtn").addEventListener("click", () => saveAndMaybePublishSocial("youtube", "scheduled"));
+      el("ytPublishBtn").addEventListener("click", () => saveAndMaybePublishSocial("youtube", "publish"));
+      el("ytVideoUrl").addEventListener("input", updateYoutubePreview);
+      el("ytThumbUrl").addEventListener("input", updateYoutubePreview);
+
+      el("fbDraftBtn").addEventListener("click", () => saveAndMaybePublishSocial("facebook", "draft"));
+      el("fbScheduleBtn").addEventListener("click", () => saveAndMaybePublishSocial("facebook", "scheduled"));
+      el("fbPublishBtn").addEventListener("click", () => saveAndMaybePublishSocial("facebook", "publish"));
+      ["fbCaption", "fbHashtags", "fbImageUrl", "fbVideoUrl", "fbLinkUrl"].forEach(id => el(id).addEventListener("input", updateFacebookPreview));
+
+      el("ttDraftBtn").addEventListener("click", () => saveAndMaybePublishSocial("tiktok", "draft"));
+      el("ttScheduleBtn").addEventListener("click", () => saveAndMaybePublishSocial("tiktok", "scheduled"));
+      el("ttPublishBtn").addEventListener("click", () => saveAndMaybePublishSocial("tiktok", "publish"));
+      ["ttCaption", "ttHashtags", "ttVideoUrl"].forEach(id => el(id).addEventListener("input", updateTikTokPreview));
+
+      // Media Pickers & Uploads
+      document.querySelectorAll("[data-pick-media]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const [targetId, filterType] = btn.dataset.pickMedia.split("|");
+          openMediaPicker(filterType, (url) => {
+            el(targetId).value = url;
+            el(targetId).dispatchEvent(new Event("input"));
+          });
+        });
+      });
+      el("closeMediaPickerBtn").addEventListener("click", () => el("mediaPickerModal").classList.add("hidden"));
+      document.querySelectorAll(".quick-upload").forEach(input => {
+        input.addEventListener("change", async () => {
+          const file = input.files && input.files[0];
+          if (!file) return;
+          try {
+            const media = await uploadMediaFile(file);
+            if (media && media.url) {
+              el(input.dataset.target).value = media.url;
+              el(input.dataset.target).dispatchEvent(new Event("input"));
+            }
+            await loadAllData();
+          } catch (err) {
+            toast(err.message || "Upload failed.", "error");
+          } finally { input.value = ""; }
+        });
+      });
+      el("libraryFileInput").addEventListener("change", async () => {
+        const files = Array.from(el("libraryFileInput").files || []);
+        for (const f of files) {
+          try { await uploadMediaFile(f); } catch (err) { toast(err.message || "Upload failed.", "error"); }
+        }
+        el("libraryFileInput").value = "";
+        await loadAllData();
+      });
+
+      // Filters
+      ["contentSearch", "contentFilterPlatform", "contentFilterStatus"].forEach(id => el(id).addEventListener("input", renderContentTable));
+      ["mediaSearch", "mediaTypeFilter"].forEach(id => el(id).addEventListener("input", renderMediaGrid));
+      ["historyFilterPlatform", "historyFilterStatus"].forEach(id => el(id).addEventListener("change", renderHistoryAndSchedule));
+
+      // Boot Auth Gate
+      async function boot() {
+        el("googleAdminLoginBtn").addEventListener("click", async () => {
+          try {
+            await loginWithGoogle();
+            window.location.reload();
+          } catch (err) {
+            toast(err?.message || "Google sign-in failed.", "error");
+          }
+        });
+
+        const user = await waitForAuthReady();
+        el("authGateSpinner").classList.add("hidden");
+        if (!user || !isAuthorizedAdminEmail(user.email)) {
+          el("authGateMessage").textContent = user
+            ? `Signed in as ${user.email}, which is not authorized to access Publishing Studio.`
+            : "Sign in with an authorized Habib iFix administrator Google account to manage content.";
+          el("authGateActions").classList.remove("hidden");
+          el("authGateActions").classList.add("flex");
+          return;
+        }
+
+        el("authGate").classList.add("hidden");
+        el("studioShell").classList.remove("hidden");
+        el("studioAdminEmail").textContent = user.email || "";
+        testConnection().catch(() => {});
+        await loadAllData();
+      }
+
+      boot();
+    </script>
+</body>
+</html>

@@ -4,7 +4,7 @@
   "cleanUrls": true,
   "functions": {
     "api/index.js": {
-      "includeFiles": "{firebase-applet-config.json,database.example.json}"
+      "includeFiles": "{firebase-applet-config.json,database.example.json,server/publishing-routes.js}"
     }
   },
   "rewrites": [

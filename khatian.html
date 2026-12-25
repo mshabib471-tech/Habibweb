@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="bn" class="light">
+<head>
+    <script>
+      (function() {
+        window.addEventListener("error", function(e) {
+          if ((e.filename && e.filename.indexOf("chrome-extension://") !== -1) ||
+              (e.message && e.message.indexOf("fetch of #<Window>") !== -1)) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            return true;
+          }
+        }, true);
+        try {
+          var _f = window.fetch;
+          Object.defineProperty(window, "fetch", {
+            get: function() { return _f; },
+            set: function(v) { _f = v; },
+            configurable: true,
+            enumerable: true
+          });
+          if (typeof Window !== "undefined" && Window.prototype) {
+            Object.defineProperty(Window.prototype, "fetch", {
+              get: function() { return _f; },
+              set: function(v) { _f = v; },
+              configurable: true,
+              enumerable: true
+            });
+          }
+        } catch(err) {}
+      })();
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GL7V4KQXC1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-GL7V4KQXC1');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>খতিয়ান এক্সপ্লোরার ও পরচা ডাউনলোড - 𝐇𝐚𝐛𝐢𝐛 𝐢𝐅𝐢𝐱.𝐓𝐞𝐜𝐡</title>
+    <meta name="description" content="বাংলাদেশের যেকোনো মৌজার আরএস, সিএস, এসএ, বিএস, বিডিএস, বিআরএস, দিয়ারা ও পেটি খতিয়ান অনুসন্ধান এবং ফর্ম ৫৪৬৩ প্রিন্ট / PDF ও HTML কপি ডাউনলোড করুন।">
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.habibifix.tech/khatian.html">
+    <meta property="og:site_name" content="𝐇𝐚𝐛𝐢𝐛 𝐢𝐅𝐢𝐱.𝐓𝐞𝐜𝐡">
+    <meta property="og:title" content="খতিয়ান এক্সপ্লোরার ও পরচা ডাউনলোড - 𝐇𝐚𝐛𝐢𝐛 𝐢𝐅𝐢𝐱.𝐓𝐞𝐜𝐡">
+    <meta property="og:description" content="আরএস, সিএস, এসএ, বিএস, বিডিএস ও দিয়ারা খতিয়ান অনুসন্ধান এবং ফর্ম ৫৪৬৩ কপি ডাউনলোড সেবা।">
+    <meta property="og:image" content="https://www.habibifix.tech/logo.png">
+
+    <script>tailwind = { darkMode: 'class' };</script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script src="/js/theme.js"></script>
+    <script src="/js/global-layout.js"></script>
+    <script src="/js/bd-geo-data.js"></script>
+
+    <style>
+      html, body {
+        font-family: 'Hind Siliguri', 'Plus Jakarta Sans', system-ui, sans-serif;
+        color: #0f172a;
+        background-color: #f4f7f6 !important;
+        overflow-x: hidden;
+      }
+      .font-mono-num {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-variant-numeric: tabular-nums;
+      }
+      .khatian-surface {
+        background: #ffffff;
+        border: 1px solid #d5e0db;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+      }
+      .khatian-input, .khatian-select {
+        width: 100%;
+        height: 44px;
+        padding: 0 12px;
+        border-radius: 10px;
+        border: 1.5px solid #cbd5e1;
+        background-color: #f8fafc;
+        color: #0f172a !important;
+        font-size: 14px;
+        font-weight: 500;
+        outline: none;
+        transition: border-color 0.16s ease, background-color 0.16s ease;
+      }
+      .khatian-input:focus, .khatian-select:focus {
+        border-color: #047857;
+        background-color: #ffffff;
+        box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.12);
+      }
+      .survey-card {
+        border: 1.5px solid #d5e0db;
+        border-radius: 12px;
+        padding: 12px 10px;
+        background: #f8fafc;
+        cursor: pointer;
+        text-align: center;
+        transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+        user-select: none;
+        min-height: 66px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .survey-card:hover {
+        border-color: #059669;
+        background: #ecfdf5;
+      }
+      .survey-card.active {
+        background: #047857 !important;
+        border-color: #047857 !important;
+        color: #ffffff !important;
+        box-shadow: 0 6px 14px rgba(4, 120, 87, 0.22);
+      }
+      .survey-card.active .survey-title-bn,
+      .survey-card.active .survey-desc-bn {
+        color: #ffffff !important;
+      }
+      .survey-title-bn {
+        font-size: 16px;
+        font-weight: 700;
+        color: #0f172a;
+        line-height: 1.25;
+      }
+      .survey-desc-bn {
+        font-size: 11.5px;
+        color: #475569;
+        margin-top: 2px;
+        line-height: 1.2;
+      }
+      .mode-seg-btn {
+        padding: 10px 14px;
+        border-radius: 9px;
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #334155;
+        background: transparent;
+        border: 0;
+        cursor: pointer;
+        transition: background-color 0.15s ease, color 0.15s ease;
+        min-height: 42px;
+      }
+      .mode-seg-btn.active {
+        background: #ffffff;
+        color: #047857;
+        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+      }
+      .btn-emerald-primary {
+        background-color: #047857 !important;
+        color: #ffffff !important;
+        border: 0;
+        border-radius: 11px;
+        min-height: 46px;
+        font-size: 15px;
+        font-weight: 700;
+        padding: 10px 20px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        cursor: pointer;
+        transition: background-color 0.15s ease, transform 0.12s ease;
+        box-shadow: 0 6px 16px rgba(4, 120, 87, 0.22);
+      }
+      .btn-emerald-primary:hover {
+        background-color: #065f46 !important;
+      }
+      .btn-emerald-primary:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .btn-emerald-primary *,
+      .btn-sky-action *,
+      a.btn-emerald-primary,
+      a.btn-sky-action {
+        color: #ffffff !important;
+      }
+      .btn-sky-action {
+        background-color: #0369a1 !important;
+        color: #ffffff !important;
+        border: 0;
+        border-radius: 10px;
+        min-height: 42px;
+        font-size: 13.5px;
+        font-weight: 700;
+        padding: 8px 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+      }
+      .btn-sky-action:hover {
+        background-color: #075985 !important;
+      }
+      .btn-outline-slate {
+        background-color: #ffffff;
+        color: #0f172a !important;
+        border: 1.5px solid #cbd5e1;
+        border-radius: 10px;
+        min-height: 42px;
+        font-size: 13.5px;
+        font-weight: 700;
+        padding: 8px 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+      }
+      .btn-outline-slate:hover {
+        border-color: #047857;
+        background-color: #f0fdf4;
+        color: #047857 !important;
+      }
+      /* Official Form 5463 Sheet */
+      .porcha-sheet {
+        background: #ffffff;
+        color: #0f172a;
+        border: 2px solid #0f172a;
+        padding: 24px 28px;
+        border-radius: 4px;
+      }
+      .porcha-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      .porcha-table th, .porcha-table td {
+        border: 1px solid #334155;
+        padding: 7px 9px;
+        vertical-align: top;
+      }
+      .porcha-table th {
+        background: #f1f5f9;
+        color: #0f172a;
+        font-weight: 700;
+        text-align: left;
+      }
+      @media print {
+        body {
+          background: #ffffff !important;
+          color: #000000 !important;
+        }
+        .no-print, #global-sidebar-root, #global-header-root, #globalScrollTopBtn, #adminUniversalQuickBar, footer {
+          display: none !important;
+        }
+        #mainContent {
+          margin-left: 0 !important;
+          padding: 0 !important;
+        }
+        #workspaceStudio {
+          display: block !important;
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+        #printPorchaRoot {
+          display: block !important;
+          position: static !important;
+          background: #fff !important;
+          padding: 0 !important;
+        }
+        .porcha-sheet {
+          border: 1.5px solid #000 !important;
+          box-shadow: none !important;
+          width: 100% !important;
+          max-width: 100% !important;
+          padding: 16px 20px !important;
+          border-radius: 0 !important;
+        }
+        @page {
+          size: A4 portrait;
+          margin: 1cm;
+        }
+      }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Global Sidebar Mount -->
+    <div id="global-sidebar-root" class="no-print"></div>
+
+    <!-- Main Content Wrapper -->
+    <div id="mainContent" class="lg:ml-64 transition-all duration-300 flex flex-col min-h-screen">
+        <!-- Global Header Mount -->
+        <div id="global-header-root" class="no-print"></div>
+        <script>if (window.HabibLayout) window.HabibLayout.mount();</script>
+
+        <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-9 pb-20 flex-1 w-full">
+
+            <!-- Clean Editorial Page Header -->
+            <section class="no-print mb-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-300/80 pb-5">
+                    <div>
+                        <p class="text-xs font-semibold text-emerald-800 mb-1.5">
+                            গণপ্রজাতন্ত্রী বাংলাদেশ সরকার · ভূমি মন্ত্রণালয় · DLRMS / e-Porcha সহায়ক
+                        </p>
+                        <h1 class="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-tight">
+                            খতিয়ান এক্সপ্লোরার ও পরচা ডাউনলোড
+                        </h1>
+                        <p class="text-sm text-slate-600 mt-2 max-w-2xl leading-relaxed">
+                            আরএস, সিএস, এসএ, বিএস, বিডিএস, বিআরএস, দিয়ারা ও পেটি খতিয়ান অনুসন্ধান, সরকারি পোর্টালে সরাসরি আবেদন এবং ফর্ম ৫৪৬৩ (PDF / HTML / CSV) ডাউনলোড করুন।
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5 shrink-0">
+                        <button type="button" onclick="openDownloadStudioTab()" class="btn-emerald-primary !text-sm !min-h-[42px] !px-4">
+                            <i class="fa-solid fa-file-arrow-down"></i>
+                            <span>খতিয়ান ডাউনলোড</span>
+                        </button>
+                        <a href="https://dlrms.land.gov.bd/" target="_blank" rel="noopener noreferrer" class="btn-outline-slate">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-emerald-700 text-xs"></i>
+                            <span>dlrms.land.gov.bd</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Primary Workspace Tabs -->
+                <div class="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="inline-flex p-1 rounded-xl bg-slate-200/80 border border-slate-300/70 self-start">
+                        <button type="button" id="tabBtnSearch" class="mode-seg-btn active" onclick="switchWorkspaceTab('search')">
+                            <i class="fa-solid fa-magnifying-glass mr-1.5"></i>অনুসন্ধান পোর্টাল
+                        </button>
+                        <button type="button" id="tabBtnStudio" class="mode-seg-btn" onclick="switchWorkspaceTab('studio')">
+                            <i class="fa-solid fa-download mr-1.5"></i>খতিয়ান ডাউনলোড (ফর্ম ৫৪৬৩)
+                        </button>
+                    </div>
+                    <p id="apiStatusNote" class="text-xs font-medium text-slate-600">
+                        <i class="fa-solid fa-circle-info text-emerald-700 mr-1"></i>স্ট্যাটাস যাচাই হচ্ছে...
+                    </p>
+                </div>
+            </section>
+
+            <!-- TAB 1: SEARCH PORTAL -->
+            <section id="workspaceSearch" class="no-print space-y-6">
+                <!-- Search Form Card -->
+                <div class="khatian-surface p-5 sm:p-7">
+                    <!-- Step 1 -->
+                    <div class="mb-6">
+                        <h2 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2.5">
+                            <span class="w-6 h-6 rounded-full bg-emerald-700 text-white text-xs font-bold inline-flex items-center justify-center font-mono-num">১</span>
+                            প্রশাসনিক এলাকা ও মৌজা নির্বাচন
+                        </h2>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                            <div>
+                                <label for="divisionSelect" class="block text-xs font-semibold text-slate-700 mb-1.5">বিভাগ (Division)</label>
+                                <select id="divisionSelect" class="khatian-select"></select>
+                            </div>
+                            <div>
+                                <label for="districtSelect" class="block text-xs font-semibold text-slate-700 mb-1.5">জেলা (District)</label>
+                                <select id="districtSelect" class="khatian-select"></select>
+                            </div>
+                            <div>
+                                <label for="upazilaSelect" class="block text-xs font-semibold text-slate-700 mb-1.5">উপজেলা / থানা</label>
+                                <select id="upazilaSelect" class="khatian-select"></select>
+                            </div>
+                        </div>
+
+                        <!-- Mouza Dual Mode -->
+                        <div class="pt-3 border-t border-slate-200">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                                <span class="text-xs font-semibold text-slate-700">মৌজা নির্বাচনের পদ্ধতি</span>
+                                <span id="mouzaCountBadge" class="text-xs font-medium text-emerald-800"></span>
+                            </div>
+
+                            <div class="inline-flex flex-wrap p-1 rounded-xl bg-slate-100 border border-slate-200 mb-3">
+                                <button type="button" class="mode-seg-btn active" id="btnModeMouzaName" onclick="setMouzaMode('name')">
+                                    <i class="fa-solid fa-magnifying-glass mr-1"></i>মৌজার নাম দিয়ে নির্বাচন
+                                </button>
+                                <button type="button" class="mode-seg-btn" id="btnModeMouzaCode" onclick="setMouzaMode('code')">
+                                    <i class="fa-solid fa-hashtag mr-1"></i>জে.এল. / মৌজা কোড সরাসরি লিখুন
+                                </button>
+                            </div>
+
+                            <div id="mouzaNameBlock" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <input type="text" id="mouzaSearchInput" class="khatian-input" placeholder="মৌজার নাম লিখুন (যেমন: গাছবাড়িয়া বা গোলাপনগর)...">
+                                <select id="mouzaSelect" class="khatian-select"></select>
+                            </div>
+
+                            <div id="mouzaCodeBlock" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <input type="text" id="manualJlInput" class="khatian-input font-mono-num" placeholder="জে.এল. নম্বর বা মৌজা কোড (যেমন: 90750 বা ৯০৭৫০)">
+                                <input type="text" id="manualMouzaNameInput" class="khatian-input" placeholder="মৌজার নাম (ঐচ্ছিক, যেমন: গোলাপনগর)">
+                            </div>
+                            <input type="hidden" id="jlNumberId" value="">
+                        </div>
+                    </div>
+
+                    <!-- Step 2: 8 Surveys -->
+                    <div class="mb-6 pt-5 border-t border-slate-200">
+                        <h2 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2.5">
+                            <span class="w-6 h-6 rounded-full bg-emerald-700 text-white text-xs font-bold inline-flex items-center justify-center font-mono-num">২</span>
+                            খতিয়ানের ধরন (জরিপ নির্বাচন)
+                        </h2>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5" id="surveyGrid">
+                            <button type="button" class="survey-card" data-survey="CS" data-surveyid="1">
+                                <div class="survey-title-bn">সি এস</div>
+                                <div class="survey-desc-bn">পুরাতন জরিপ</div>
+                            </button>
+                            <button type="button" class="survey-card active" data-survey="RS" data-surveyid="2">
+                                <div class="survey-title-bn">আর এস</div>
+                                <div class="survey-desc-bn">সংশোধিত জরিপ</div>
+                            </button>
+                            <button type="button" class="survey-card" data-survey="SA" data-surveyid="3">
+                                <div class="survey-title-bn">এস এ</div>
+                                <div class="survey-desc-bn">অধিগ্রহণ জরিপ</div>
+                            </button>
+                            <button type="button" class="survey-card" data-survey="BS" data-surveyid="4">
+                                <div class="survey-title-bn">বি এস</div>
+                                <div class="survey-desc-bn">বাংলাদেশ জরিপ</div>
+                            </button>
+                            <button type="button" class="survey-card" data-survey="BDS" data-surveyid="8">
+                                <div class="survey-title-bn">বি ডি এস</div>
+                                <div class="survey-desc-bn">ডিজিটাল জরিপ</div>
+                            </button>
+                            <button type="button" class="survey-card" data-survey="BRS" data-surveyid="7">
+                                <div class="survey-title-bn">বি আর এস</div>
+                                <div class="survey-desc-bn">সিটি / মহানগর</div>
+                            </button>
+                            <button type="button" class="survey-card" data-survey="DIARA" data-surveyid="5">
+                                <div class="survey-title-bn">দিয়ারা</div>
+                                <div class="survey-desc-bn">নদী ও চর এলাকা</div>
+                            </button>
+                            <button type="button" class="survey-card" data-survey="PETY" data-surveyid="6">
+                                <div class="survey-title-bn">পেটি</div>
+                                <div class="survey-desc-bn">বিশেষ এলাকা</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Search Criteria -->
+                    <div class="pt-5 border-t border-slate-200">
+                        <h2 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2.5">
+                            <span class="w-6 h-6 rounded-full bg-emerald-700 text-white text-xs font-bold inline-flex items-center justify-center font-mono-num">৩</span>
+                            অনুসন্ধানের মাধ্যম (খতিয়ান / দাগ / মালিকের নাম)
+                        </h2>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1 rounded-xl bg-slate-100 border border-slate-200 mb-4">
+                            <button type="button" class="mode-seg-btn active search-mode-btn" data-mode="khatian"><i class="fa-regular fa-file-lines mr-1"></i>খতিয়ান নং</button>
+                            <button type="button" class="mode-seg-btn search-mode-btn" data-mode="dag"><i class="fa-solid fa-location-dot mr-1"></i>দাগ নং</button>
+                            <button type="button" class="mode-seg-btn search-mode-btn" data-mode="owner"><i class="fa-regular fa-user mr-1"></i>মালিকের নাম</button>
+                            <button type="button" class="mode-seg-btn search-mode-btn" data-mode="all"><i class="fa-solid fa-layer-group mr-1"></i>সকল খতিয়ান</button>
+                        </div>
+
+                        <form id="searchForm" class="space-y-4">
+                            <div id="searchFieldGroup">
+                                <label id="searchFieldLabel" for="searchValueInput" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                    খতিয়ান নম্বর লিখুন (যেমন: ১, ৯৬৮ বা ১২৫০)
+                                </label>
+                                <input type="text" id="searchValueInput" class="khatian-input font-mono-num" placeholder="যেমন: ৯৬৮ বা 968">
+                                <p id="searchFieldHelp" class="text-xs text-slate-500 mt-1.5">
+                                    বাংলা বা ইংরেজি যেকোনো সংখ্যা লিখতে পারবেন — অনুসন্ধানের সময় স্বয়ংক্রিয়ভাবে যাচাই হবে।
+                                </p>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row gap-3">
+                                <button type="submit" class="btn-emerald-primary flex-1" id="btnExecute">
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                    <span>খতিয়ান ও পরচা অনুসন্ধান করুন</span>
+                                </button>
+                                <button type="button" onclick="transferSearchToStudio()" class="btn-sky-action sm:w-auto">
+                                    <i class="fa-solid fa-file-arrow-down"></i>
+                                    <span>ফর্ম ৫৪৬৩ ডাউনলোড করুন</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Results & Official Guidance Container -->
+                <div id="resultsSection" class="khatian-surface p-5 sm:p-6 hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 mb-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900">
+                                খতিয়ান অনুসন্ধান ফলাফল
+                                <span id="statBadgeCount" class="text-sm font-medium text-emerald-800 ml-1"></span>
+                            </h3>
+                            <p id="statSelectedLocation" class="text-xs text-slate-600 mt-0.5"></p>
+                        </div>
+
+                        <div id="resultsControls" class="hidden flex flex-wrap items-center gap-2">
+                            <input type="text" id="filterInput" class="khatian-input !h-9 !w-48 !text-xs" placeholder="ফলাফলে খুঁজুন...">
+                            <div class="inline-flex p-0.5 rounded-lg bg-slate-100 border border-slate-200">
+                                <button type="button" class="mode-seg-btn !min-h-[34px] !py-1 !px-3 !text-xs active view-toggle-btn" data-view="cards">কার্ড</button>
+                                <button type="button" class="mode-seg-btn !min-h-[34px] !py-1 !px-3 !text-xs view-toggle-btn" data-view="table">টেবিল</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Loading -->
+                    <div id="loadingState" class="hidden py-10 text-center">
+                        <i class="fa-solid fa-circle-notch fa-spin text-2xl text-emerald-700 mb-2"></i>
+                        <p class="text-sm font-semibold text-slate-800">খতিয়ান রেকর্ড অনুসন্ধান চলছে...</p>
+                    </div>
+
+                    <!-- Official Notice / Unconfigured API Guidance -->
+                    <div id="officialNoticeState" class="hidden space-y-4">
+                        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-sm leading-relaxed">
+                            <p class="font-bold mb-1"><i class="fa-solid fa-circle-info mr-1.5 text-amber-700"></i>অফিসিয়াল সরকারি পোর্টালে সরাসরি অনুসন্ধান ও সার্টিফায়েড ডাউনলোড</p>
+                            <p id="officialNoticeMessage" class="text-amber-900"></p>
+                        </div>
+                        <div id="searchSummaryRow" class="text-xs sm:text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded-xl p-4"></div>
+                        <div class="flex flex-wrap gap-3">
+                            <a href="https://dlrms.land.gov.bd/" target="_blank" rel="noopener noreferrer" class="btn-emerald-primary !text-sm !min-h-[42px]">
+                                <i class="fa-solid fa-globe"></i>
+                                <span>DLRMS অফিসিয়াল পোর্টাল খুলুন</span>
+                            </a>
+                            <button type="button" onclick="transferSearchToStudio()" class="btn-sky-action">
+                                <i class="fa-solid fa-file-arrow-down"></i>
+                                <span>এই তথ্যে খতিয়ান (ফর্ম ৫৪৬৩) ডাউনলোড করুন</span>
+                            </button>
+                            <button type="button" onclick="copyQuerySummary()" class="btn-outline-slate">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>অনুসন্ধানের তথ্য কপি করুন</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Error State -->
+                    <div id="errorState" class="hidden py-8 text-center">
+                        <p class="text-base font-bold text-rose-700" id="errTitle">রেকর্ড পাওয়া যায়নি</p>
+                        <p class="text-sm text-slate-600 mt-1" id="errDesc"></p>
+                    </div>
+
+                    <!-- Cards View -->
+                    <div id="cardsView" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+                    <!-- Table View -->
+                    <div id="tableView" class="hidden overflow-x-auto">
+                        <table class="porcha-table">
+                            <thead>
+                                <tr>
+                                    <th style="width:95px;">খতিয়ান নং</th>
+                                    <th>মালিকগণের নাম</th>
+                                    <th style="width:140px;">পিতা / স্বামী</th>
+                                    <th style="width:95px;">দাগ নং</th>
+                                    <th style="width:110px;">মোট জমি</th>
+                                    <th style="width:140px;text-align:center;">অ্যাকশন</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div id="paginationBar" class="hidden mt-5 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                        <span id="paginationSummary" class="text-xs font-semibold text-slate-600"></span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="btnPrevPage" class="btn-outline-slate !min-h-[36px] !py-1 !px-3 !text-xs" onclick="changePage(-1)">&larr; পূর্ববর্তী</button>
+                            <span id="pageIndicator" class="text-xs font-bold text-emerald-800 font-mono-num px-2">পৃষ্ঠা ১</span>
+                            <button type="button" id="btnNextPage" class="btn-outline-slate !min-h-[36px] !py-1 !px-3 !text-xs" onclick="changePage(1)">পরবর্তী &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Official Bangladesh Land Portals Directory -->
+                <div class="khatian-surface p-5 sm:p-6">
+                    <h2 class="text-base font-bold text-slate-900 mb-3">অফিসিয়াল সরকারি ভূমি সেবা লিংকসমূহ</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <a href="https://dlrms.land.gov.bd/" target="_blank" rel="noopener noreferrer" class="block p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-600 transition-colors">
+                            <div class="text-sm font-bold text-slate-900 flex items-center justify-between gap-2">
+                                <span>ই-পর্চা ও খতিয়ান (DLRMS)</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-emerald-700 text-xs"></i>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">CS, RS, SA, BS, BRS, দিয়ারা খতিয়ান ও মৌজা ম্যাপ সার্টিফায়েড কপির আবেদন।</p>
+                        </a>
+                        <a href="https://mutation.land.gov.bd/" target="_blank" rel="noopener noreferrer" class="block p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-600 transition-colors">
+                            <div class="text-sm font-bold text-slate-900 flex items-center justify-between gap-2">
+                                <span>ই-নামজারি (Mutation)</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-emerald-700 text-xs"></i>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">অনলাইনে নামজারি খতিয়ান আবেদন, ডিসিআর ফি পেমেন্ট ও কপি ডাউনলোড।</p>
+                        </a>
+                        <a href="https://ldtax.gov.bd/" target="_blank" rel="noopener noreferrer" class="block p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-600 transition-colors">
+                            <div class="text-sm font-bold text-slate-900 flex items-center justify-between gap-2">
+                                <span>ভূমি উন্নয়ন কর (LD Tax)</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-emerald-700 text-xs"></i>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">অনলাইনে খাজনা পরিশোধ ও দাখিলা (রসিদ) PDF ডাউনলোড করুন।</p>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: KHATIAN DOWNLOAD STUDIO (FORM 5463 GENERATOR & EXPORT) -->
+            <section id="workspaceStudio" class="hidden space-y-6">
+                <div class="khatian-surface p-5 sm:p-7 no-print">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 mb-5">
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900">খতিয়ান ডাউনলোড ও ফর্ম ৫৪৬৩ প্রস্তুতকারক</h2>
+                            <p class="text-xs text-slate-600 mt-0.5">আপনার সংগৃহীত খতিয়ানের তথ্য দিয়ে সাথে সাথে A4 PDF, অফলাইন HTML, CSV বা TXT কপি ডাউনলোড করুন।</p>
+                        </div>
+                        <button type="button" onclick="resetStudioForm()" class="btn-outline-slate !min-h-[36px] !py-1.5 !px-3 !text-xs self-start">
+                            <i class="fa-solid fa-rotate-left"></i>রিসেট
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">বিভাগ</label>
+                            <input type="text" id="stDivision" class="khatian-input !h-10" placeholder="যেমন: চট্টগ্রাম">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">জেলা</label>
+                            <input type="text" id="stDistrict" class="khatian-input !h-10" placeholder="যেমন: চট্টগ্রাম">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">উপজেলা / থানা</label>
+                            <input type="text" id="stUpazila" class="khatian-input !h-10" placeholder="যেমন: চন্দনাইশ">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">মৌজা ও জে.এল. নং</label>
+                            <div class="grid grid-cols-3 gap-1.5">
+                                <input type="text" id="stMouza" class="khatian-input !h-10 col-span-2" placeholder="মৌজা">
+                                <input type="text" id="stJl" class="khatian-input !h-10 font-mono-num" placeholder="জে.এল.">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">জরিপের ধরন</label>
+                            <select id="stSurvey" class="khatian-select !h-10">
+                                <option value="RS">RS (আর এস)</option>
+                                <option value="BS">BS (বি এস)</option>
+                                <option value="CS">CS (সি এস)</option>
+                                <option value="SA">SA (এস এ)</option>
+                                <option value="BDS">BDS (বি ডি এস)</option>
+                                <option value="BRS">BRS (বি আর এস)</option>
+                                <option value="DIARA">DIARA (দিয়ারা)</option>
+                                <option value="PETY">PETY (পেটি)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">খতিয়ান নম্বর</label>
+                            <input type="text" id="stKhatianNo" class="khatian-input !h-10 font-mono-num" placeholder="যেমন: 968">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">মোট জমি (শতক / একর)</label>
+                            <input type="text" id="stTotalLand" class="khatian-input !h-10 font-mono-num" placeholder="যেমন: 45.50 শতক">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">খাজনা / রাজস্ব (ঐচ্ছিক)</label>
+                            <input type="text" id="stRevenue" class="khatian-input !h-10" placeholder="যেমন: ৳25.00">
+                        </div>
+                    </div>
+
+                    <!-- Owners Section -->
+                    <div class="mb-5 pt-4 border-t border-slate-200">
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <h3 class="text-sm font-bold text-slate-900">১. মালিকগণের তালিকা ও অংশ (হিস্যা)</h3>
+                            <button type="button" onclick="addStudioOwnerRow()" class="btn-outline-slate !min-h-[34px] !py-1 !px-3 !text-xs">
+                                <i class="fa-solid fa-plus text-emerald-700"></i>মালিক যোগ করুন
+                            </button>
+                        </div>
+                        <div id="studioOwnersContainer" class="space-y-2"></div>
+                    </div>
+
+                    <!-- Dags Section -->
+                    <div class="mb-5 pt-4 border-t border-slate-200">
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <h3 class="text-sm font-bold text-slate-900">২. দাগ নম্বর, জমির শ্রেণি ও পরিমাণ</h3>
+                            <button type="button" onclick="addStudioDagRow()" class="btn-outline-slate !min-h-[34px] !py-1 !px-3 !text-xs">
+                                <i class="fa-solid fa-plus text-emerald-700"></i>দাগ যোগ করুন
+                            </button>
+                        </div>
+                        <div id="studioDagsContainer" class="space-y-2"></div>
+                    </div>
+
+                    <div class="mb-5">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">বিশেষ মন্তব্য (ঐচ্ছিক)</label>
+                        <input type="text" id="stRemarks" class="khatian-input !h-10" placeholder="যেকোনো দখল বা সংশোধনী নোট...">
+                    </div>
+
+                    <!-- Primary Download Actions Bar -->
+                    <div class="flex flex-wrap gap-2.5 pt-4 border-t border-slate-200">
+                        <button type="button" onclick="printActivePorcha()" class="btn-emerald-primary !text-sm !min-h-[42px]">
+                            <i class="fa-solid fa-print"></i>
+                            <span>প্রিন্ট / PDF ডাউনলোড</span>
+                        </button>
+                        <button type="button" onclick="downloadActiveKhatianHtml()" class="btn-sky-action">
+                            <i class="fa-solid fa-file-arrow-down"></i>
+                            <span>খতিয়ান ডাউনলোড (.HTML)</span>
+                        </button>
+                        <button type="button" onclick="downloadActiveKhatianCsv()" class="btn-outline-slate">
+                            <i class="fa-solid fa-file-csv text-emerald-700"></i>
+                            <span>দাগ সূচি (.CSV)</span>
+                        </button>
+                        <button type="button" onclick="downloadActiveKhatianTxt()" class="btn-outline-slate">
+                            <i class="fa-regular fa-file-lines text-slate-700"></i>
+                            <span>টেক্সট (.TXT)</span>
+                        </button>
+                        <button type="button" onclick="copyActiveKhatianText()" class="btn-outline-slate">
+                            <i class="fa-regular fa-copy text-slate-700"></i>
+                            <span>সনদ কপি</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Printable Form 5463 Sheet Preview -->
+                <div id="printPorchaRoot" class="porcha-sheet"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Official Form 5463 Detail Modal (for Search Results) -->
+    <div id="detailModal" class="no-print hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-3 bg-slate-50">
+                <h3 id="modalTopTitle" class="text-base font-bold text-slate-900">খতিয়ান ও স্বত্বলিপি সনদ (ফর্ম ৫৪৬৩)</h3>
+                <button type="button" onclick="closeDetailModal()" class="btn-outline-slate !min-h-[34px] !py-1 !px-3 !text-xs">✕ বন্ধ</button>
+            </div>
+            <div id="modalBody" class="p-4 sm:p-6 overflow-y-auto flex-1 bg-slate-100/70"></div>
+            <div class="px-5 py-3.5 border-t border-slate-200 bg-white flex flex-wrap gap-2.5 items-center justify-between">
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="printActivePorcha()" class="btn-emerald-primary !text-xs sm:!text-sm !min-h-[40px] !px-4">
+                        <i class="fa-solid fa-print"></i>প্রিন্ট / PDF ডাউনলোড
+                    </button>
+                    <button type="button" onclick="downloadActiveKhatianHtml()" class="btn-sky-action !text-xs sm:!text-sm !min-h-[40px] !px-4">
+                        <i class="fa-solid fa-file-arrow-down"></i>খতিয়ান ডাউনলোড (.HTML)
+                    </button>
+                    <button type="button" onclick="downloadActiveKhatianCsv()" class="btn-outline-slate !text-xs !min-h-[40px] !px-3">
+                        <i class="fa-solid fa-file-csv text-emerald-700"></i>.CSV
+                    </button>
+                    <button type="button" onclick="copyActiveKhatianText()" class="btn-outline-slate !text-xs !min-h-[40px] !px-3">
+                        <i class="fa-regular fa-copy"></i>কপি
+                    </button>
+                </div>
+                <button type="button" onclick="closeDetailModal()" class="btn-outline-slate !min-h-[40px] !px-4 !text-xs">বন্ধ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="khatianToast" class="no-print fixed bottom-20 left-1/2 -translate-x-1/2 z-[70] px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-xl hidden"></div>
+
+    <script>
+      (function () {
+        const GEO = (window.BD_GEO_DATA && Array.isArray(window.BD_GEO_DATA.divisions)) ? window.BD_GEO_DATA.divisions : [];
+        let selectedSurvey = 'RS';
+        let selectedSearchMode = 'khatian';
+        let mouzaInputMode = 'name';
+        let currentPage = 1;
+        let currentRecords = [];
+        let filteredRecords = [];
+        let currentViewMode = 'cards';
+        let lastSearchQuery = null;
+        let activeModalRecord = null;
+        let studioOwners = [{ name: '', guardian: '', address: '', share: '1.000' }];
+        let studioDags = [{ dagNo: '', landClass: 'নাল / ভিটি', areaDecimal: '', share: '1.000', note: '' }];
+
+        function esc(str) {
+          return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        function normalizeBnToEn(val) {
+          const bn = '০১২৩৪৫৬৭৮৯';
+          return String(val || '').replace(/[০-৯]/g, d => String(bn.indexOf(d)));
+        }
+
+        function showToast(msg) {
+          const t = document.getElementById('khatianToast');
+          if (!t) return;
+          t.textContent = msg;
+          t.classList.remove('hidden');
+          clearTimeout(window.__ktTimer);
+          window.__ktTimer = setTimeout(() => t.classList.add('hidden'), 3000);
+        }
+
+        function getSelectedGeo() {
+          const divEl = document.getElementById('divisionSelect');
+          const distEl = document.getElementById('districtSelect');
+          const upEl = document.getElementById('upazilaSelect');
+          const div = GEO.find(d => d.id === divEl.value) || GEO[0];
+          const dist = div && div.districts ? (div.districts.find(d => d.id === distEl.value) || div.districts[0]) : null;
+          const up = dist && dist.upazilas ? (dist.upazilas.find(u => u.id === upEl.value) || dist.upazilas[0]) : null;
+          return { div, dist, up };
+        }
+
+        function populateDivisions() {
+          const divEl = document.getElementById('divisionSelect');
+          divEl.innerHTML = GEO.map(d => `<option value="${esc(d.id)}">${esc(d.nameBn)} (${esc(d.nameEn)})</option>`).join('');
+          populateDistricts();
+        }
+
+        function populateDistricts() {
+          const divEl = document.getElementById('divisionSelect');
+          const distEl = document.getElementById('districtSelect');
+          const div = GEO.find(d => d.id === divEl.value) || GEO[0];
+          const districts = (div && div.districts) || [];
+          distEl.innerHTML = districts.map(d => `<option value="${esc(d.id)}">${esc(d.nameBn)} (${esc(d.nameEn)})</option>`).join('');
+          populateUpazilas();
+        }
+
+        function populateUpazilas() {
+          const { dist } = getSelectedGeo();
+          const upEl = document.getElementById('upazilaSelect');
+          const upazilas = (dist && dist.upazilas) || [];
+          upEl.innerHTML = upazilas.map(u => `<option value="${esc(u.id)}">${esc(u.nameBn)} (${esc(u.nameEn)})</option>`).join('');
+          populateMouzas('');
+        }
+
+        function populateMouzas(searchText) {
+          const { up } = getSelectedGeo();
+          const mouzaSel = document.getElementById('mouzaSelect');
+          const badge = document.getElementById('mouzaCountBadge');
+          const list = (up && Array.isArray(up.mouzas)) ? up.mouzas : [];
+          const q = String(searchText || '').trim().toLowerCase();
+          const filtered = list.filter(m => !q || m.name.toLowerCase().includes(q) || String(m.jl).includes(normalizeBnToEn(q)));
+
+          if (filtered.length > 0) {
+            mouzaSel.innerHTML = filtered.map(m => `<option value="${esc(m.jl)}" data-name="${esc(m.name)}">${esc(m.name)} (জে.এল. ${esc(m.jl)})</option>`).join('');
+            document.getElementById('jlNumberId').value = filtered[0].jl;
+            badge.textContent = `${filtered.length}টি পরিচিত মৌজা পাওয়া গেছে`;
+          } else {
+            mouzaSel.innerHTML = `<option value="">তালিকায় নেই — জে.এল. কোড মোডে সরাসরি লিখুন</option>`;
+            badge.textContent = list.length ? 'কোনো মিল পাওয়া যায়নি' : 'সরাসরি জে.এল. কোড মোড ব্যবহার করুন';
+          }
+        }
+
+        function setMouzaMode(mode) {
+          mouzaInputMode = mode;
+          document.getElementById('btnModeMouzaName').classList.toggle('active', mode === 'name');
+          document.getElementById('btnModeMouzaCode').classList.toggle('active', mode === 'code');
+          document.getElementById('mouzaNameBlock').classList.toggle('hidden', mode !== 'name');
+          document.getElementById('mouzaCodeBlock').classList.toggle('hidden', mode !== 'code');
+        }
+
+        function getActiveMouzaSelection() {
+          if (mouzaInputMode === 'code') {
+            const jl = normalizeBnToEn(document.getElementById('manualJlInput').value.trim());
+            const name = document.getElementById('manualMouzaNameInput').value.trim();
+            return { jlNumber: jl, mouza: name || (jl ? `জে.এল. ${jl}` : '') };
+          }
+          const sel = document.getElementById('mouzaSelect');
+          const opt = sel && sel.options[sel.selectedIndex];
+          const jl = sel ? sel.value : '';
+          const name = opt ? (opt.getAttribute('data-name') || '') : '';
+          const typedName = document.getElementById('mouzaSearchInput').value.trim();
+          return { jlNumber: normalizeBnToEn(jl), mouza: name || typedName };
+        }
+
+        function updateSearchFieldLabels() {
+          const group = document.getElementById('searchFieldGroup');
+          const label = document.getElementById('searchFieldLabel');
+          const input = document.getElementById('searchValueInput');
+          if (selectedSearchMode === 'all') {
+            group.classList.add('hidden');
+            return;
+          }
+          group.classList.remove('hidden');
+          if (selectedSearchMode === 'khatian') {
+            label.textContent = 'খতিয়ান নম্বর লিখুন (যেমন: ১, ৯৬৮ বা ১২৫০)';
+            input.placeholder = 'যেমন: ৯৬৮ বা 968';
+          } else if (selectedSearchMode === 'dag') {
+            label.textContent = 'দাগ নম্বর লিখুন (যেমন: ১০৪, ২৫০)';
+            input.placeholder = 'যেমন: ১০৪ বা 104';
+          } else {
+            label.textContent = 'মালিকের নাম লিখুন';
+            input.placeholder = 'যেমন: মোঃ করিম উদ্দিন';
+          }
+        }
+
+        function switchWorkspaceTab(tab) {
+          const isStudio = tab === 'studio';
+          document.getElementById('workspaceSearch').classList.toggle('hidden', isStudio);
+          document.getElementById('workspaceStudio').classList.toggle('hidden', !isStudio);
+          document.getElementById('tabBtnSearch').classList.toggle('active', !isStudio);
+          document.getElementById('tabBtnStudio').classList.toggle('active', isStudio);
+          if (isStudio) renderStudioPreview();
+        }
+
+        function openDownloadStudioTab() {
+          const hasFilled = document.getElementById('stDistrict').value.trim() || document.getElementById('stKhatianNo').value.trim();
+          if (!hasFilled) transferSearchToStudio(true);
+          switchWorkspaceTab('studio');
+        }
+
+        function transferSearchToStudio(silent) {
+          const { div, dist, up } = getSelectedGeo();
+          const { jlNumber, mouza } = getActiveMouzaSelection();
+          if (div) document.getElementById('stDivision').value = div.nameBn;
+          if (dist) document.getElementById('stDistrict').value = dist.nameBn;
+          if (up) document.getElementById('stUpazila').value = up.nameBn;
+          if (mouza) document.getElementById('stMouza').value = mouza;
+          if (jlNumber) document.getElementById('stJl').value = jlNumber;
+          document.getElementById('stSurvey').value = selectedSurvey;
+          const qVal = document.getElementById('searchValueInput').value.trim();
+          if (selectedSearchMode === 'khatian' && qVal) {
+            document.getElementById('stKhatianNo').value = normalizeBnToEn(qVal);
+          } else if (selectedSearchMode === 'dag' && qVal) {
+            studioDags[0].dagNo = normalizeBnToEn(qVal);
+            renderStudioDagInputs();
+          } else if (selectedSearchMode === 'owner' && qVal) {
+            studioOwners[0].name = qVal;
+            renderStudioOwnerInputs();
+          }
+          if (!silent) {
+            switchWorkspaceTab('studio');
+            showToast('তথ্যগুলো ফর্ম ৫৪৬৩ ডাউনলোড স্টুডিওতে যুক্ত হয়েছে।');
+          } else {
+            renderStudioPreview();
+          }
+        }
+
+        async function executeSearch(resetPage) {
+          if (resetPage) currentPage = 1;
+          const { div, dist, up } = getSelectedGeo();
+          const { jlNumber, mouza } = getActiveMouzaSelection();
+          const rawQ = document.getElementById('searchValueInput').value.trim();
+
+          if (!div || !dist || !up) {
+            showToast('বিভাগ, জেলা ও উপজেলা নির্বাচন করুন।');
+            return;
+          }
+          if (selectedSearchMode !== 'all' && !rawQ) {
+            showToast('খতিয়ান নং, দাগ নং অথবা মালিকের নাম লিখুন।');
+            document.getElementById('searchValueInput').focus();
+            return;
+          }
+
+          const resultsSection = document.getElementById('resultsSection');
+          const loadingState = document.getElementById('loadingState');
+          const noticeState = document.getElementById('officialNoticeState');
+          const errorState = document.getElementById('errorState');
+          const cardsView = document.getElementById('cardsView');
+          const tableView = document.getElementById('tableView');
+          const paginationBar = document.getElementById('paginationBar');
+          const resultsControls = document.getElementById('resultsControls');
+
+          resultsSection.classList.remove('hidden');
+          loadingState.classList.remove('hidden');
+          noticeState.classList.add('hidden');
+          errorState.classList.add('hidden');
+          cardsView.classList.add('hidden');
+          tableView.classList.add('hidden');
+          paginationBar.classList.add('hidden');
+          resultsControls.classList.add('hidden');
+
+          const locLabel = `${mouza || 'সব মৌজা'}${jlNumber ? ` (জে.এল. ${jlNumber})` : ''}, ${up.nameBn}, ${dist.nameBn} · ${selectedSurvey} জরিপ`;
+          document.getElementById('statSelectedLocation').textContent = locLabel;
+
+          try {
+            const payload = {
+              division: div.nameBn,
+              district: dist.nameBn,
+              upazila: up.nameBn,
+              mouza,
+              jlNumber,
+              surveyType: selectedSurvey,
+              searchMode: selectedSearchMode,
+              query: rawQ,
+              page: currentPage
+            };
+            lastSearchQuery = payload;
+
+            const res = await fetch('/api/khatian/search', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            loadingState.classList.add('hidden');
+
+            if (!res.ok || !data.success) {
+              errorState.classList.remove('hidden');
+              document.getElementById('errTitle').textContent = 'অনুসন্ধান সম্পন্ন হয়নি';
+              document.getElementById('errDesc').textContent = data.error || 'অনুগ্রহ করে পুনরায় চেষ্টা করুন।';
+              document.getElementById('statBadgeCount').textContent = '';
+              return;
+            }
+
+            if (!data.liveApiConfigured) {
+              noticeState.classList.remove('hidden');
+              document.getElementById('statBadgeCount').textContent = '';
+              document.getElementById('officialNoticeMessage').textContent = data.message;
+              document.getElementById('searchSummaryRow').innerHTML =
+                `<strong>নির্বাচিত এলাকা:</strong> ${esc(div.nameBn)} &rarr; ${esc(dist.nameBn)} &rarr; ${esc(up.nameBn)}` +
+                ` · <strong>মৌজা:</strong> ${esc(mouza || 'নির্ধারিত নয়')}` +
+                (jlNumber ? ` (জে.এল. <span class="font-mono-num">${esc(jlNumber)}</span>)` : '') +
+                ` · <strong>জরিপ:</strong> ${esc(selectedSurvey)}` +
+                (rawQ ? ` · <strong>খোঁজা হয়েছে:</strong> <span class="font-mono-num">${esc(rawQ)}</span>` : '');
+              resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              return;
+            }
+
+            currentRecords = Array.isArray(data.records) ? data.records : [];
+            filteredRecords = currentRecords.slice();
+            if (!currentRecords.length) {
+              errorState.classList.remove('hidden');
+              document.getElementById('errTitle').textContent = 'কোনো খতিয়ান রেকর্ড পাওয়া যায়নি';
+              document.getElementById('errDesc').textContent = 'খতিয়ান নম্বর, দাগ নম্বর বা মৌজা কোড যাচাই করে আবার চেষ্টা করুন।';
+              document.getElementById('statBadgeCount').textContent = '(০টি রেকর্ড)';
+              return;
+            }
+
+            document.getElementById('statBadgeCount').textContent = `(${data.total || currentRecords.length}টি রেকর্ড)`;
+            resultsControls.classList.remove('hidden');
+            paginationBar.classList.remove('hidden');
+            document.getElementById('paginationSummary').textContent = `${filteredRecords.length}টি রেকর্ড প্রদর্শিত`;
+            document.getElementById('pageIndicator').textContent = `পৃষ্ঠা ${currentPage}`;
+            document.getElementById('btnPrevPage').disabled = currentPage <= 1;
+            renderRecordsView();
+            resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } catch (err) {
+            loadingState.classList.add('hidden');
+            errorState.classList.remove('hidden');
+            document.getElementById('errTitle').textContent = 'নেটওয়ার্ক ত্রুটি';
+            document.getElementById('errDesc').textContent = 'সার্ভারের সাথে সংযোগ স্থাপন করা যায়নি।';
+          }
+        }
+
+        function normalizeRecord(rec) {
+          const owners = Array.isArray(rec.owners)
+            ? rec.owners
+            : (rec.ownerName ? [{ name: rec.ownerName, guardian: rec.guardian || '', address: rec.address || '', share: rec.share || '' }] : []);
+          const dags = Array.isArray(rec.dags)
+            ? rec.dags
+            : (rec.dagNo ? [{ dagNo: rec.dagNo, landClass: rec.landClass || '', areaDecimal: rec.totalLand || '', share: rec.share || '', note: '' }] : []);
+          return {
+            division: rec.division || (lastSearchQuery && lastSearchQuery.division) || '',
+            district: rec.district || (lastSearchQuery && lastSearchQuery.district) || '',
+            upazila: rec.upazila || (lastSearchQuery && lastSearchQuery.upazila) || '',
+            mouza: rec.mouza || (lastSearchQuery && lastSearchQuery.mouza) || '',
+            jlNumber: rec.jlNumber || (lastSearchQuery && lastSearchQuery.jlNumber) || '',
+            surveyType: rec.surveyType || selectedSurvey,
+            khatianNo: String(rec.khatianNo || rec.khatian_no || '—'),
+            totalLand: rec.totalLand || rec.total_land || '',
+            revenue: rec.revenue || '',
+            remarks: rec.remarks || '',
+            owners,
+            dags
+          };
+        }
+
+        function renderRecordsView() {
+          const cardsView = document.getElementById('cardsView');
+          const tableView = document.getElementById('tableView');
+          const tableBody = document.getElementById('tableBody');
+
+          if (currentViewMode === 'cards') {
+            cardsView.classList.remove('hidden');
+            tableView.classList.add('hidden');
+            cardsView.innerHTML = filteredRecords.map((raw, idx) => {
+              const r = normalizeRecord(raw);
+              const firstOwner = r.owners[0] || {};
+              const dagList = r.dags.map(d => d.dagNo).filter(Boolean).join(', ') || '—';
+              return `
+                <article class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-3">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200">
+                      <span class="text-sm font-bold text-emerald-800 font-mono-num">খতিয়ান নং: ${esc(r.khatianNo)}</span>
+                      <span class="text-xs font-semibold text-slate-600">${esc(r.surveyType)}</span>
+                    </div>
+                    <div class="mt-2.5 space-y-1 text-xs text-slate-700">
+                      <p><strong>মালিক:</strong> ${esc(firstOwner.name || '—')}</p>
+                      <p><strong>পিতা/স্বামী:</strong> ${esc(firstOwner.guardian || '—')}</p>
+                      <p><strong>দাগ নম্বর:</strong> <span class="font-mono-num">${esc(dagList)}</span></p>
+                      <p><strong>মোট জমি:</strong> <span class="font-mono-num">${esc(r.totalLand || '—')}</span></p>
+                    </div>
+                  </div>
+                  <div class="flex gap-2 pt-2 border-t border-slate-200">
+                    <button type="button" onclick="openRecordModal(${idx})" class="btn-outline-slate !flex-1 !min-h-[36px] !py-1 !text-xs">দেখুন</button>
+                    <button type="button" onclick="downloadRecordByIndex(${idx})" class="btn-emerald-primary !flex-1 !min-h-[36px] !py-1 !text-xs">
+                      <i class="fa-solid fa-download"></i>ডাউনলোড
+                    </button>
+                  </div>
+                </article>
+              `;
+            }).join('');
+          } else {
+            cardsView.classList.add('hidden');
+            tableView.classList.remove('hidden');
+            tableBody.innerHTML = filteredRecords.map((raw, idx) => {
+              const r = normalizeRecord(raw);
+              const firstOwner = r.owners[0] || {};
+              const dagList = r.dags.map(d => d.dagNo).filter(Boolean).join(', ') || '—';
+              return `
+                <tr>
+                  <td class="font-mono-num font-bold text-emerald-800">${esc(r.khatianNo)}</td>
+                  <td>${esc(firstOwner.name || '—')}</td>
+                  <td>${esc(firstOwner.guardian || '—')}</td>
+                  <td class="font-mono-num">${esc(dagList)}</td>
+                  <td class="font-mono-num">${esc(r.totalLand || '—')}</td>
+                  <td style="text-align:center;">
+                    <div class="inline-flex gap-1.5">
+                      <button type="button" onclick="openRecordModal(${idx})" class="btn-outline-slate !min-h-[32px] !py-1 !px-2 !text-xs">দেখুন</button>
+                      <button type="button" onclick="downloadRecordByIndex(${idx})" class="btn-emerald-primary !min-h-[32px] !py-1 !px-2 !text-xs"><i class="fa-solid fa-download"></i></button>
+                    </div>
+                  </td>
+                </tr>
+              `;
+            }).join('');
+          }
+        }
+
+        function buildPorchaSheetHtml(rec) {
+          const ownersRows = rec.owners && rec.owners.length
+            ? rec.owners.map(o => `
+                <tr>
+                  <td>${esc(o.name || '—')}</td>
+                  <td>${esc(o.guardian || '—')}</td>
+                  <td>${esc(o.address || '—')}</td>
+                  <td class="font-mono-num" style="text-align:center;">${esc(o.share || '—')}</td>
+                </tr>
+              `).join('')
+            : `<tr><td colspan="4" style="text-align:center;color:#64748b;">মালিকের তথ্য যোগ করা হয়নি</td></tr>`;
+
+          const dagRows = rec.dags && rec.dags.length
+            ? rec.dags.map(d => `
+                <tr>
+                  <td class="font-mono-num" style="text-align:center;">${esc(d.dagNo || '—')}</td>
+                  <td>${esc(d.landClass || '—')}</td>
+                  <td class="font-mono-num" style="text-align:right;">${esc(d.areaDecimal || '—')}</td>
+                  <td class="font-mono-num" style="text-align:right;">${esc(d.share || '—')}</td>
+                  <td>${esc(d.note || '')}</td>
+                </tr>
+              `).join('')
+            : `<tr><td colspan="5" style="text-align:center;color:#64748b;">দাগ ও জমির তফসিল যোগ করা হয়নি</td></tr>`;
+
+          const qrLink = `https://dlrms.land.gov.bd/`;
+          const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(qrLink)}`;
+
+          return `
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-slate-900 pb-3 mb-4">
+              <div>
+                <p class="text-xs font-semibold text-slate-600">বাংলাদেশ ফরম নং ৫৪৬৩ (সংশোধিত)</p>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900">খতিয়ান ও স্বত্বলিপি (${esc(rec.surveyType || 'RS')})</h2>
+                <p class="text-xs text-slate-600">ভূমি রেকর্ড ও পরচা প্রিন্ট কপি · dlrms.land.gov.bd সহায়ক</p>
+              </div>
+              <img src="${qrSrc}" alt="DLRMS QR" class="w-16 h-16 border border-slate-300 p-0.5 bg-white shrink-0">
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-5 gap-y-2 text-xs sm:text-sm mb-4">
+              <div class="border-b border-dashed border-slate-400 py-1"><strong>বিভাগ:</strong> ${esc(rec.division || '—')}</div>
+              <div class="border-b border-dashed border-slate-400 py-1"><strong>জেলা:</strong> ${esc(rec.district || '—')}</div>
+              <div class="border-b border-dashed border-slate-400 py-1"><strong>উপজেলা / থানা:</strong> ${esc(rec.upazila || '—')}</div>
+              <div class="border-b border-dashed border-slate-400 py-1"><strong>মৌজা:</strong> ${esc(rec.mouza || '—')}</div>
+              <div class="border-b border-dashed border-slate-400 py-1"><strong>জে.এল. নং:</strong> <span class="font-mono-num">${esc(rec.jlNumber || '—')}</span></div>
+              <div class="border-b border-dashed border-slate-400 py-1"><strong>খতিয়ান নং:</strong> <span class="font-mono-num font-bold">${esc(rec.khatianNo || '—')}</span></div>
+              <div class="border-b border-dashed border-slate-400 py-1"><strong>জরিপের ধরন:</strong> ${esc(rec.surveyType || 'RS')}</div>
+              <div class="border-b border-dashed border-slate-400 py-1"><strong>মোট জমি:</strong> <span class="font-mono-num">${esc(rec.totalLand || '—')}</span></div>
+              <div class="border-b border-dashed border-slate-400 py-1"><strong>খাজনা / রাজস্ব:</strong> ${esc(rec.revenue || '—')}</div>
+            </div>
+
+            <h3 class="text-xs sm:text-sm font-bold text-slate-900 mb-1.5">১. মালিক, অকৃষি প্রজা বা ইজারাদারের নাম ও হিস্যা</h3>
+            <div class="overflow-x-auto mb-4">
+              <table class="porcha-table">
+                <thead><tr><th>মালিকের নাম</th><th>পিতা / স্বামীর নাম</th><th>ঠিকানা / সাং</th><th style="width:90px;text-align:center;">অংশ</th></tr></thead>
+                <tbody>${ownersRows}</tbody>
+              </table>
+            </div>
+
+            <h3 class="text-xs sm:text-sm font-bold text-slate-900 mb-1.5">২. দাগ নম্বর, জমির শ্রেণি ও পরিমাণ</h3>
+            <div class="overflow-x-auto mb-3">
+              <table class="porcha-table">
+                <thead><tr><th style="width:90px;text-align:center;">দাগ নং</th><th>জমির শ্রেণি</th><th style="width:120px;text-align:right;">পরিমাণ (শতক)</th><th style="width:95px;text-align:right;">দাগে অংশ</th><th>মন্তব্য</th></tr></thead>
+                <tbody>${dagRows}</tbody>
+              </table>
+            </div>
+
+            ${rec.remarks ? `<p class="text-xs sm:text-sm mt-2 text-slate-800"><strong>মন্তব্য:</strong> ${esc(rec.remarks)}</p>` : ''}
+
+            <div class="mt-4 pt-3 border-t border-slate-300 flex flex-wrap justify-between gap-2 text-[11px] text-slate-600">
+              <span>প্রস্তুতির তারিখ: ${new Date().toISOString().slice(0, 10)}</span>
+              <span>সার্টিফায়েড কপির জন্য: https://dlrms.land.gov.bd/</span>
+            </div>
+          `;
+        }
+
+        function getStudioRecord() {
+          return {
+            division: document.getElementById('stDivision').value.trim(),
+            district: document.getElementById('stDistrict').value.trim(),
+            upazila: document.getElementById('stUpazila').value.trim(),
+            mouza: document.getElementById('stMouza').value.trim(),
+            jlNumber: normalizeBnToEn(document.getElementById('stJl').value.trim()),
+            surveyType: document.getElementById('stSurvey').value,
+            khatianNo: normalizeBnToEn(document.getElementById('stKhatianNo').value.trim()) || '—',
+            totalLand: document.getElementById('stTotalLand').value.trim(),
+            revenue: document.getElementById('stRevenue').value.trim(),
+            remarks: document.getElementById('stRemarks').value.trim(),
+            owners: studioOwners.filter(o => o.name || o.guardian || o.address),
+            dags: studioDags.filter(d => d.dagNo || d.landClass || d.areaDecimal)
+          };
+        }
+
+        function getActiveRecord() {
+          if (activeModalRecord && !document.getElementById('detailModal').classList.contains('hidden')) {
+            return activeModalRecord;
+          }
+          return getStudioRecord();
+        }
+
+        function renderStudioOwnerInputs() {
+          const box = document.getElementById('studioOwnersContainer');
+          box.innerHTML = studioOwners.map((o, i) => `
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+              <input type="text" data-owner="${i}" data-field="name" value="${esc(o.name)}" class="khatian-input !h-10 sm:col-span-4" placeholder="মালিকের নাম">
+              <input type="text" data-owner="${i}" data-field="guardian" value="${esc(o.guardian)}" class="khatian-input !h-10 sm:col-span-3" placeholder="পিতা / স্বামী">
+              <input type="text" data-owner="${i}" data-field="address" value="${esc(o.address)}" class="khatian-input !h-10 sm:col-span-3" placeholder="ঠিকানা / সাং">
+              <div class="flex gap-1.5 sm:col-span-2">
+                <input type="text" data-owner="${i}" data-field="share" value="${esc(o.share)}" class="khatian-input !h-10 font-mono-num" placeholder="অংশ">
+                ${studioOwners.length > 1 ? `<button type="button" onclick="removeStudioOwner(${i})" class="btn-outline-slate !min-h-[40px] !px-2.5 !text-rose-700" aria-label="Remove"><i class="fa-solid fa-trash text-xs"></i></button>` : ''}
+              </div>
+            </div>
+          `).join('');
+          box.querySelectorAll('input[data-owner]').forEach(inp => {
+            inp.addEventListener('input', () => {
+              const idx = Number(inp.getAttribute('data-owner'));
+              const field = inp.getAttribute('data-field');
+              studioOwners[idx][field] = inp.value;
+              renderStudioPreview();
+            });
+          });
+        }
+
+        function renderStudioDagInputs() {
+          const box = document.getElementById('studioDagsContainer');
+          box.innerHTML = studioDags.map((d, i) => `
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+              <input type="text" data-dag="${i}" data-field="dagNo" value="${esc(d.dagNo)}" class="khatian-input !h-10 font-mono-num sm:col-span-2" placeholder="দাগ নং">
+              <input type="text" data-dag="${i}" data-field="landClass" value="${esc(d.landClass)}" class="khatian-input !h-10 sm:col-span-3" placeholder="শ্রেণি (ভিটি/নাল)">
+              <input type="text" data-dag="${i}" data-field="areaDecimal" value="${esc(d.areaDecimal)}" class="khatian-input !h-10 font-mono-num sm:col-span-2" placeholder="পরিমাণ (শতক)">
+              <input type="text" data-dag="${i}" data-field="share" value="${esc(d.share)}" class="khatian-input !h-10 font-mono-num sm:col-span-2" placeholder="দাগে অংশ">
+              <div class="flex gap-1.5 sm:col-span-3">
+                <input type="text" data-dag="${i}" data-field="note" value="${esc(d.note)}" class="khatian-input !h-10" placeholder="মন্তব্য">
+                ${studioDags.length > 1 ? `<button type="button" onclick="removeStudioDag(${i})" class="btn-outline-slate !min-h-[40px] !px-2.5 !text-rose-700" aria-label="Remove"><i class="fa-solid fa-trash text-xs"></i></button>` : ''}
+              </div>
+            </div>
+          `).join('');
+          box.querySelectorAll('input[data-dag]').forEach(inp => {
+            inp.addEventListener('input', () => {
+              const idx = Number(inp.getAttribute('data-dag'));
+              const field = inp.getAttribute('data-field');
+              studioDags[idx][field] = inp.value;
+              renderStudioPreview();
+            });
+          });
+        }
+
+        function addStudioOwnerRow() {
+          studioOwners.push({ name: '', guardian: '', address: '', share: '' });
+          renderStudioOwnerInputs();
+        }
+        function removeStudioOwner(i) {
+          studioOwners.splice(i, 1);
+          renderStudioOwnerInputs();
+          renderStudioPreview();
+        }
+        function addStudioDagRow() {
+          studioDags.push({ dagNo: '', landClass: 'নাল', areaDecimal: '', share: '1.000', note: '' });
+          renderStudioDagInputs();
+        }
+        function removeStudioDag(i) {
+          studioDags.splice(i, 1);
+          renderStudioDagInputs();
+          renderStudioPreview();
+        }
+
+        function renderStudioPreview() {
+          const rec = getStudioRecord();
+          document.getElementById('printPorchaRoot').innerHTML = buildPorchaSheetHtml(rec);
+        }
+
+        function resetStudioForm() {
+          ['stDivision', 'stDistrict', 'stUpazila', 'stMouza', 'stJl', 'stKhatianNo', 'stTotalLand', 'stRevenue', 'stRemarks'].forEach(id => {
+            document.getElementById(id).value = '';
+          });
+          studioOwners = [{ name: '', guardian: '', address: '', share: '1.000' }];
+          studioDags = [{ dagNo: '', landClass: 'নাল / ভিটি', areaDecimal: '', share: '1.000', note: '' }];
+          renderStudioOwnerInputs();
+          renderStudioDagInputs();
+          renderStudioPreview();
+          showToast('ফর্ম রিসেট করা হয়েছে।');
+        }
+
+        function openRecordModal(idx) {
+          const raw = filteredRecords[idx];
+          if (!raw) return;
+          activeModalRecord = normalizeRecord(raw);
+          document.getElementById('modalTopTitle').textContent = `খতিয়ান নং ${activeModalRecord.khatianNo} (${activeModalRecord.surveyType}) — ফর্ম ৫৪৬৩`;
+          document.getElementById('modalBody').innerHTML = `<div class="porcha-sheet">${buildPorchaSheetHtml(activeModalRecord)}</div>`;
+          document.getElementById('printPorchaRoot').innerHTML = buildPorchaSheetHtml(activeModalRecord);
+          document.getElementById('detailModal').classList.remove('hidden');
+        }
+
+        function closeDetailModal() {
+          document.getElementById('detailModal').classList.add('hidden');
+          activeModalRecord = null;
+          renderStudioPreview();
+        }
+
+        async function downloadRecordByIndex(idx) {
+          const raw = filteredRecords[idx];
+          if (!raw) return;
+          activeModalRecord = normalizeRecord(raw);
+          await downloadKhatianHtmlForRecord(activeModalRecord);
+        }
+
+        function printActivePorcha() {
+          const rec = getActiveRecord();
+          document.getElementById('printPorchaRoot').innerHTML = buildPorchaSheetHtml(rec);
+          window.print();
+        }
+
+        async function downloadKhatianHtmlForRecord(rec) {
+          const safeBase = `khatian-${(rec.surveyType || 'RS').replace(/[^a-zA-Z0-9_-]/g, '')}-${normalizeBnToEn(rec.khatianNo || 'copy').replace(/[^a-zA-Z0-9_-]/g, '')}`;
+          try {
+            const res = await fetch('/api/khatian/export-html', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(rec)
+            });
+            if (!res.ok) throw new Error('export failed');
+            const blob = await res.blob();
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${safeBase}.html`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast('খতিয়ান (.HTML ফর্ম ৫৪৬৩) ডাউনলোড শুরু হয়েছে!');
+          } catch (e) {
+            showToast('ডাউনলোড ব্যর্থ হয়েছে। অনুগ্রহ করে প্রিন্ট / PDF ব্যবহার করুন।');
+          }
+        }
+
+        function downloadActiveKhatianHtml() {
+          return downloadKhatianHtmlForRecord(getActiveRecord());
+        }
+
+        function downloadActiveKhatianCsv() {
+          const rec = getActiveRecord();
+          const lines = [
+            ['Survey', 'Division', 'District', 'Upazila', 'Mouza', 'JL', 'Khatian', 'Dag', 'Class', 'Area(Decimal)', 'Share', 'Note'].join(',')
+          ];
+          const csvCell = (v) => `"${String(v || '').replace(/"/g, '""')}"`;
+          const dags = rec.dags && rec.dags.length ? rec.dags : [{ dagNo: '', landClass: '', areaDecimal: '', share: '', note: '' }];
+          dags.forEach(d => {
+            lines.push([
+              rec.surveyType, rec.division, rec.district, rec.upazila, rec.mouza, rec.jlNumber, rec.khatianNo,
+              d.dagNo, d.landClass, d.areaDecimal, d.share, d.note
+            ].map(csvCell).join(','));
+          });
+          const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          const safeBase = `khatian-${(rec.surveyType || 'RS').replace(/[^a-zA-Z0-9_-]/g, '')}-${normalizeBnToEn(rec.khatianNo || 'schedule').replace(/[^a-zA-Z0-9_-]/g, '') || 'schedule'}`;
+          a.download = `${safeBase}.csv`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('দাগ সূচি (.CSV) ডাউনলোড সম্পন্ন!');
+        }
+
+        function formatKhatianText(rec) {
+          const owners = (rec.owners || []).map((o, i) => `  ${i + 1}. ${o.name || '—'} (পিতা/স্বামী: ${o.guardian || '—'}, অংশ: ${o.share || '—'})`).join('\n') || '  —';
+          const dags = (rec.dags || []).map((d, i) => `  ${i + 1}. দাগ নং ${d.dagNo || '—'} | শ্রেণি: ${d.landClass || '—'} | পরিমাণ: ${d.areaDecimal || '—'} শতক | অংশ: ${d.share || '—'}`).join('\n') || '  —';
+          return [
+            `বাংলাদেশ ফরম নং ৫৪৬৩ — খতিয়ান (${rec.surveyType || 'RS'})`,
+            `বিভাগ: ${rec.division || '—'} | জেলা: ${rec.district || '—'} | উপজেলা: ${rec.upazila || '—'}`,
+            `মৌজা: ${rec.mouza || '—'} (জে.এল. ${rec.jlNumber || '—'}) | খতিয়ান নং: ${rec.khatianNo || '—'}`,
+            `মোট জমি: ${rec.totalLand || '—'} | খাজনা: ${rec.revenue || '—'}`,
+            '',
+            'মালিকগণ:',
+            owners,
+            '',
+            'দাগ ও জমির বিবরণ:',
+            dags,
+            rec.remarks ? `\nমন্তব্য: ${rec.remarks}` : '',
+            '',
+            'অফিসিয়াল সার্টিফায়েড কপির জন্য: https://dlrms.land.gov.bd/'
+          ].join('\n');
+        }
+
+        function downloadActiveKhatianTxt() {
+          const rec = getActiveRecord();
+          const blob = new Blob([formatKhatianText(rec)], { type: 'text/plain;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          const safeBase = `khatian-${(rec.surveyType || 'RS').replace(/[^a-zA-Z0-9_-]/g, '')}-${normalizeBnToEn(rec.khatianNo || 'copy').replace(/[^a-zA-Z0-9_-]/g, '') || 'copy'}`;
+          a.download = `${safeBase}.txt`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('খতিয়ান (.TXT) ডাউনলোড সম্পন্ন!');
+        }
+
+        function copyActiveKhatianText() {
+          const txt = formatKhatianText(getActiveRecord());
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(() => showToast('খতিয়ানের তথ্য কপি করা হয়েছে!')).catch(() => showToast('কপি করা যায়নি।'));
+          } else {
+            showToast('কপি সাপোর্ট করে না।');
+          }
+        }
+
+        function copyQuerySummary() {
+          if (!lastSearchQuery) return;
+          const q = lastSearchQuery;
+          const txt = `বিভাগ: ${q.division}, জেলা: ${q.district}, উপজেলা: ${q.upazila}, মৌজা: ${q.mouza || '—'} (জে.এল. ${q.jlNumber || '—'}), জরিপ: ${q.surveyType}, খুঁজুন (${q.searchMode}): ${q.query || 'সকল'}`;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(() => showToast('অনুসন্ধানের তথ্য কপি হয়েছে!'));
+          }
+        }
+
+        function changePage(delta) {
+          const next = currentPage + delta;
+          if (next < 1) return;
+          currentPage = next;
+          executeSearch(false);
+        }
+
+        async function loadStatus() {
+          try {
+            const res = await fetch('/api/khatian/status');
+            const data = await res.json();
+            const el = document.getElementById('apiStatusNote');
+            if (data.liveApiConfigured) {
+              el.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-700 mr-1"></i>অনুমোদিত লাইভ API সংযুক্ত';
+            } else {
+              el.innerHTML = '<i class="fa-solid fa-circle-info text-amber-700 mr-1"></i>অফিসিয়াল পোর্টাল গাইড ও ফর্ম ৫৪৬৩ ডাউনলোড সক্রিয়';
+            }
+          } catch (e) {}
+        }
+
+        // Event Bindings
+        document.getElementById('divisionSelect').addEventListener('change', populateDistricts);
+        document.getElementById('districtSelect').addEventListener('change', populateUpazilas);
+        document.getElementById('upazilaSelect').addEventListener('change', () => populateMouzas(document.getElementById('mouzaSearchInput').value));
+        document.getElementById('mouzaSearchInput').addEventListener('input', (e) => populateMouzas(e.target.value));
+        document.getElementById('mouzaSelect').addEventListener('change', (e) => {
+          document.getElementById('jlNumberId').value = e.target.value || '';
+        });
+
+        document.querySelectorAll('.survey-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.survey-card').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedSurvey = btn.getAttribute('data-survey') || 'RS';
+          });
+        });
+
+        document.querySelectorAll('.search-mode-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.search-mode-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedSearchMode = btn.getAttribute('data-mode') || 'khatian';
+            updateSearchFieldLabels();
+          });
+        });
+
+        document.querySelectorAll('.view-toggle-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.view-toggle-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentViewMode = btn.getAttribute('data-view') || 'cards';
+            renderRecordsView();
+          });
+        });
+
+        document.getElementById('filterInput').addEventListener('input', (e) => {
+          const q = String(e.target.value || '').trim().toLowerCase();
+          filteredRecords = currentRecords.filter(r => !q || JSON.stringify(r).toLowerCase().includes(q));
+          renderRecordsView();
+        });
+
+        document.getElementById('searchForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          executeSearch(true);
+        });
+
+        ['stDivision', 'stDistrict', 'stUpazila', 'stMouza', 'stJl', 'stSurvey', 'stKhatianNo', 'stTotalLand', 'stRevenue', 'stRemarks'].forEach(id => {
+          document.getElementById(id).addEventListener('input', renderStudioPreview);
+          document.getElementById(id).addEventListener('change', renderStudioPreview);
+        });
+
+        Object.assign(window, {
+          setMouzaMode,
+          switchWorkspaceTab,
+          openDownloadStudioTab,
+          transferSearchToStudio,
+          executeSearch,
+          openRecordModal,
+          closeDetailModal,
+          downloadRecordByIndex,
+          printActivePorcha,
+          downloadActiveKhatianHtml,
+          downloadActiveKhatianCsv,
+          downloadActiveKhatianTxt,
+          copyActiveKhatianText,
+          copyQuerySummary,
+          changePage,
+          addStudioOwnerRow,
+          removeStudioOwner,
+          addStudioDagRow,
+          removeStudioDag,
+          resetStudioForm
+        });
+
+        populateDivisions();
+        updateSearchFieldLabels();
+        renderStudioOwnerInputs();
+        renderStudioDagInputs();
+        renderStudioPreview();
+        loadStatus();
+      })();
+    </script>
+    <script type="module" src="/js/site-auth.js"></script>
+</body>
+</html>

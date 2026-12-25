@@ -12,23 +12,6 @@
             return true;
           }
         }, true);
-        try {
-          var _f = window.fetch;
-          Object.defineProperty(window, "fetch", {
-            get: function() { return _f; },
-            set: function(v) { _f = v; },
-            configurable: true,
-            enumerable: true
-          });
-          if (typeof Window !== "undefined" && Window.prototype) {
-            Object.defineProperty(Window.prototype, "fetch", {
-              get: function() { return _f; },
-              set: function(v) { _f = v; },
-              configurable: true,
-              enumerable: true
-            });
-          }
-        } catch(err) {}
       })();
     </script>
 
@@ -38,15 +21,15 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-
       gtag('config', 'G-GL7V4KQXC1');
     </script>
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title data-en="Technical Blog & Repair Guides - 𝐇𝐚𝐛𝐢𝐛 𝐢𝐅𝐢𝐱.𝐓𝐞𝐜𝐡" data-bn="টেকনিক্যাল ব্লগ ও রিপেয়ার গাইড - হাবিব আইফিক্স .Tech">Technical Blog & Repair Guides - 𝐇𝐚𝐛𝐢𝐛 𝐢𝐅𝐢𝐱.𝐓𝐞𝐜𝐡</title>
-    
-    <!-- Google Search Favicons & App Icons -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Feed - Habib iFix.Tech</title>
+    <meta name="description" content="Official Habib iFix social video feed — watch our latest repair clips, tips, and updates from YouTube, Facebook, TikTok, and Instagram.">
+
+    <!-- Favicons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
@@ -56,294 +39,978 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="𝐇𝐚𝐛𝐢𝐛 𝐢𝐅𝐢𝐱.𝐓𝐞𝐜𝐡">
+    <meta property="og:site_name" content="Habib iFix.Tech">
+    <meta property="og:title" content="Video Feed - Habib iFix.Tech">
+    <meta property="og:description" content="Watch Habib iFix's latest shared videos from YouTube, Facebook, TikTok, and Instagram.">
     <meta property="og:image" content="https://www.habibifix.tech/logo.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://www.habibifix.tech/logo.png">
-
-        </div>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6358115896801136" crossorigin="anonymous"></script>
 
     <script>
-        tailwind = { darkMode: "class" };
+      tailwind = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'system-ui', 'sans-serif']
+            }
+          }
+        }
+      };
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <script src="/js/theme.js"></script>
     <script src="/js/global-layout.js"></script>
+
+    <style>
+      body {
+        background: #f0f2f5;
+        color: #0f172a;
+      }
+      .feed-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px -16px rgba(15, 23, 42, 0.08);
+      }
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      .aspect-video-box {
+        position: relative;
+        width: 100%;
+        padding-top: 56.25%;
+        background: #0f172a;
+        overflow: hidden;
+      }
+      .aspect-video-box iframe,
+      .aspect-video-box video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      .vertical-player-wrap {
+        background: #0f172a;
+        display: flex;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .vertical-player-inner {
+        position: relative;
+        width: 100%;
+        max-width: 360px;
+        height: 580px;
+        background: #0f172a;
+      }
+      .vertical-player-inner.tiktok-frame {
+        height: 620px;
+      }
+      .vertical-player-inner iframe,
+      .vertical-player-inner video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      .square-player-inner {
+        position: relative;
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+        height: 540px;
+        background: #ffffff;
+      }
+      .square-player-inner iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      @media (max-width: 480px) {
+        .vertical-player-inner { max-width: 100%; height: 500px; }
+        .vertical-player-inner.tiktok-frame { height: 560px; }
+      }
+    </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white font-sans">
+<body class="min-h-screen flex flex-col font-sans antialiased">
 
-    
-
-            <!-- Global Sidebar Mount -->
+    <!-- Global Sidebar Mount -->
     <div id="global-sidebar-root"></div>
 
     <!-- Main Content Wrapper -->
-    <div id="mainContent" class="lg:ml-64 transition-all duration-300 flex flex-col min-h-screen">
+    <div id="mainContent" class="lg:ml-64 transition-all duration-300 flex flex-col min-h-screen bg-[#f0f2f5]">
         <!-- Global Header Mount -->
         <div id="global-header-root"></div>
         <script>if (window.HabibLayout) window.HabibLayout.mount();</script>
 
-    <script>
-        function toggleSidebar() {
-            const sidebar = document.getElementById('sidebar');
-            sidebar.classList.toggle('-translate-x-full');
-        }
-    </script>
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-20 flex-1 w-full">
-        <!-- Header Hero -->
-        <div class="text-center mb-10">
-            <span class="inline-flex items-center gap-2 bg-indigo-500/15 text-indigo-400 border border-indigo-500/30 px-3.5 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider mb-3">
-                <i class="fa-solid fa-microchip"></i> HABIB IFIX TECH HUB & GUIDES
-            </span>
-            <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-3">
-                Technical <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-indigo-400 to-purple-400">Knowledge & Repair Guides</span>
-            </h1>
-            <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">
-                Explore real diagnostic teardowns, micro-soldering solutions, OCA lamination procedures, and Android 2026 security unlocks.
-            </p>
-        </div>
+        <!-- Clean Social Video Feed Container -->
+        <main class="flex-1 w-full max-w-[640px] mx-auto px-3 sm:px-4 py-5 sm:py-7 space-y-4">
 
-        <!-- Search & Category Filter Controls -->
-        <div class="mb-10 flex flex-col md:flex-row items-center justify-between gap-4">
-            <!-- Search Input -->
-            <div class="relative w-full md:w-80">
-                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                <input type="text" id="blogSearchInput" oninput="filterPosts()" placeholder="Search repair guides or keywords..." class="w-full bg-slate-900/90 border border-white/15 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:border-indigo-500 outline-none transition-colors">
-            </div>
+            <!-- Minimal Channel Header + Filter Tabs -->
+            <section class="feed-card rounded-2xl p-4 flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="/logo.png" alt="Habib iFix" class="w-11 h-11 rounded-full object-cover border border-slate-200 bg-white shrink-0" onerror="this.src='/favicon-96x96.png'">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <h1 class="text-base sm:text-lg font-extrabold text-slate-900 truncate">Habib iFix</h1>
+                                <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-blue-600 text-white text-[9px] shrink-0" title="Official Channel">
+                                    <i class="fa-solid fa-check"></i>
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-500 font-medium truncate">
+                                <span id="feedCountLabel">Loading videos...</span>
+                            </p>
+                        </div>
+                    </div>
+                    <button id="scrollTopRefreshBtn" type="button" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition cursor-pointer shrink-0" title="Refresh Feed" aria-label="Refresh Feed">
+                        <i class="fa-solid fa-rotate-right text-xs"></i>
+                    </button>
+                </div>
 
-            <!-- Categories -->
-            <div class="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 scrollbar-none" id="categoryFilterBar">
-                <button onclick="setCategory('ALL')" class="cat-btn active-cat px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 bg-indigo-600 text-white shadow">All Guides</button>
-                <button onclick="setCategory('DISPLAY LAB')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10">Display Lab</button>
-                <button onclick="setCategory('CPU REBALLING')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10">CPU Reballing</button>
-                <button onclick="setCategory('MICRO-SOLDERING')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10">Micro-Soldering</button>
-                <button onclick="setCategory('SECURITY & UNLOCK')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10">FRP & Security</button>
-            </div>
-        </div>
+                <!-- Clean Platform Filter Pills -->
+                <div id="platformFilterBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1 border-t border-slate-100">
+                    <button type="button" data-filter="all" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white transition cursor-pointer">All</button>
+                    <button type="button" data-filter="youtube" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer"><i class="fa-brands fa-youtube text-red-600 mr-1.5"></i>YouTube</button>
+                    <button type="button" data-filter="facebook" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer"><i class="fa-brands fa-facebook text-blue-600 mr-1.5"></i>Facebook</button>
+                    <button type="button" data-filter="tiktok" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer"><i class="fa-brands fa-tiktok text-slate-900 mr-1.5"></i>TikTok</button>
+                    <button type="button" data-filter="instagram" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer"><i class="fa-brands fa-instagram text-pink-600 mr-1.5"></i>Instagram</button>
+                </div>
+            </section>
 
-        <!-- Blog Posts Grid Feed -->
-        <div id="fullBlogFeed" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- Rendered dynamically -->
-        </div>
-    </main>
+            <!-- ADMIN-ONLY: Social-Style Create Video Post Card -->
+            <section id="adminComposerCard" class="hidden feed-card rounded-2xl p-4 space-y-3 border-slate-900/15">
+                <div class="flex items-start gap-3">
+                    <img src="/logo.png" alt="Admin" class="w-10 h-10 rounded-full object-cover border border-slate-200 bg-white shrink-0 mt-0.5" onerror="this.src='/favicon-96x96.png'">
+                    <div class="flex-1 space-y-2.5 min-w-0">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-slate-900">Share a video link</span>
+                            <span class="px-2 py-0.5 rounded-full bg-slate-900 text-yellow-400 text-[10px] font-bold uppercase tracking-wide">Admin</span>
+                        </div>
+                        <textarea id="composerCaption" rows="2" maxlength="1500" placeholder="Write a caption for this video..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-slate-900 focus:ring-2 focus:ring-yellow-400/40 resize-none transition"></textarea>
+                        <div class="flex gap-2">
+                            <div class="relative flex-1 min-w-0">
+                                <i class="fa-solid fa-link absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                                <input id="composerUrl" type="url" placeholder="Paste YouTube, Facebook, TikTok, Instagram, or MP4 link..." class="w-full pl-9 pr-9 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-slate-900 focus:ring-2 focus:ring-yellow-400/40 transition">
+                                <button id="composerClearUrlBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-red-600 p-1 cursor-pointer" aria-label="Clear link">
+                                    <i class="fa-solid fa-xmark text-xs"></i>
+                                </button>
+                            </div>
+                            <button id="composerPreviewBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-yellow-100 border border-slate-200 text-slate-800 text-xs font-bold transition shrink-0 cursor-pointer">
+                                Preview
+                            </button>
+                        </div>
+                    </div>
+                </div>
 
-    <!-- Post Detail Modal Reader -->
-    <div id="postReaderModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md hidden items-center justify-center z-50 p-4">
-        <div class="glass-3d w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-white/20 p-6 sm:p-8">
-            <div class="flex justify-between items-start mb-4">
-                <span id="modalCat" class="bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider"></span>
-                <button onclick="closePostModal()" class="text-slate-400 hover:text-white p-1 rounded-lg text-lg cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                <!-- Composer Status / Error -->
+                <div id="composerStatus" class="hidden text-xs font-semibold px-3 py-2 rounded-xl"></div>
+
+                <!-- Live Preview Box -->
+                <div id="composerPreviewWrap" class="hidden rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
+                    <div class="flex items-center justify-between px-3 py-2 bg-white border-b border-slate-200">
+                        <span id="composerPreviewBadge" class="text-[11px] font-bold text-slate-700"></span>
+                        <select id="composerAspectSelect" class="text-[11px] font-bold text-slate-700 bg-slate-100 border border-slate-200 rounded-lg px-2 py-1 focus:outline-none">
+                            <option value="landscape">Landscape (16:9)</option>
+                            <option value="vertical">Vertical / Reel (9:16)</option>
+                            <option value="square">Square</option>
+                        </select>
+                    </div>
+                    <div id="composerPreviewPlayer"></div>
+                </div>
+
+                <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                    <p class="text-[11px] text-slate-500 hidden sm:block">Supports YouTube, Shorts, Facebook, Reels, TikTok, Instagram, Vimeo &amp; MP4</p>
+                    <button id="composerSubmitBtn" type="button" class="ml-auto px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-red-600 text-yellow-400 hover:text-white text-xs sm:text-sm font-extrabold transition flex items-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                        <i class="fa-solid fa-paper-plane text-xs"></i>
+                        <span>Post Video</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Loading Skeletons -->
+            <section id="feedLoading" class="space-y-4">
+                <div class="feed-card rounded-2xl p-4 animate-pulse space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-slate-200"></div>
+                        <div class="space-y-1.5 flex-1">
+                            <div class="h-3.5 w-32 bg-slate-200 rounded"></div>
+                            <div class="h-2.5 w-20 bg-slate-200 rounded"></div>
+                        </div>
+                    </div>
+                    <div class="h-3.5 w-3/4 bg-slate-200 rounded"></div>
+                    <div class="h-64 w-full bg-slate-200 rounded-xl"></div>
+                </div>
+            </section>
+
+            <!-- Error Banner -->
+            <section id="feedError" class="hidden feed-card rounded-2xl p-4 border-red-200 bg-red-50 text-red-800 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 text-xs font-semibold">
+                    <i class="fa-solid fa-triangle-exclamation text-red-600"></i>
+                    <span id="feedErrorText">Could not load videos right now.</span>
+                </div>
+                <button id="retryFeedBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold cursor-pointer">Retry</button>
+            </section>
+
+            <!-- Social Video Feed List -->
+            <section id="videoFeedList" class="space-y-4"></section>
+
+            <!-- Empty State -->
+            <section id="feedEmpty" class="hidden feed-card rounded-2xl p-10 text-center space-y-3">
+                <div class="w-14 h-14 mx-auto rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-2xl">
+                    <i class="fa-solid fa-film"></i>
+                </div>
+                <h2 class="text-base font-extrabold text-slate-900">No videos shared yet</h2>
+                <p id="feedEmptySub" class="text-xs sm:text-sm text-slate-500 max-w-xs mx-auto">Videos shared by Habib iFix from YouTube, Facebook, TikTok, or Instagram will play right here.</p>
+            </section>
+        </main>
+
+        <!-- Global Footer Mount -->
+        <div id="global-footer-root"></div>
+    </div>
+
+    <!-- Admin Edit Caption Modal -->
+    <div id="editModal" class="hidden fixed inset-0 z-[130] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-2xl max-w-md w-full border border-slate-200 shadow-2xl overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+                <h3 class="font-extrabold text-sm text-slate-900">Edit Video Post</h3>
+                <button id="closeEditModalBtn" type="button" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-red-600 hover:text-white flex items-center justify-center text-slate-600 cursor-pointer"><i class="fa-solid fa-xmark text-xs"></i></button>
             </div>
-            <h2 id="modalTitle" class="text-xl sm:text-2xl font-black text-white mb-4 leading-snug"></h2>
-            <div class="rounded-2xl overflow-hidden h-64 sm:h-80 w-full mb-5 bg-slate-900 shadow-inner">
-                <img id="modalImg" src="" class="w-full h-full object-cover">
-            </div>
-            <div class="flex items-center justify-between text-xs text-slate-400 mb-5 pb-4 border-b border-white/10">
-                <span id="modalDate" class="font-mono"></span>
-                <span class="text-cyan-400 font-bold flex items-center gap-1.5"><i class="fa-solid fa-user-check"></i> Master Technician Habib</span>
-            </div>
-            <p id="modalDesc" class="text-sm sm:text-base text-slate-200 leading-relaxed whitespace-pre-line mb-6"></p>
-            <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-                <a id="modalWhatsAppBtn" href="#" target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-all shadow flex items-center gap-2">
-                    <i class="fa-brands fa-whatsapp text-sm"></i> হাবিব ভাইয়ের সাথে পরামর্শ করুন
-                </a>
-                <button onclick="copyCurrentPostUrl()" class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors cursor-pointer flex items-center gap-1.5">
-                    <i class="fa-solid fa-share-nodes"></i> লিঙ্ক কপি করুন
-                </button>
+            <div class="p-5 space-y-3">
+                <input type="hidden" id="editPostId">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Caption</label>
+                    <textarea id="editPostCaption" rows="3" maxlength="1500" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Player Layout</label>
+                    <select id="editPostAspect" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-slate-900">
+                        <option value="landscape">Landscape (16:9)</option>
+                        <option value="vertical">Vertical / Reel (9:16)</option>
+                        <option value="square">Square</option>
+                    </select>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button id="cancelEditBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 cursor-pointer">Cancel</button>
+                    <button id="saveEditBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-red-600 text-yellow-400 hover:text-white text-xs font-extrabold cursor-pointer">Save Changes</button>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Footer -->
-    <footer class="border-t border-slate-200 bg-white/95 py-10 shadow-inner">
-        <div class="max-w-7xl mx-auto px-4 text-center space-y-4">
-            <div class="flex flex-wrap justify-center items-center gap-2.5">
-                <a href="https://www.habibifix.tech/" target="_blank" rel="noopener noreferrer" title="Website" aria-label="Website" class="social-icon-btn social-web"><i class="fa-solid fa-globe"></i></a>
-                <a href="https://www.facebook.com/share/1F5aLYAJ9a/" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook" class="social-icon-btn social-fb"><i class="fa-brands fa-facebook-f"></i></a>
-                <a href="https://t.me/habibifix" target="_blank" rel="noopener noreferrer" title="Telegram" aria-label="Telegram" class="social-icon-btn social-tg"><i class="fa-brands fa-telegram"></i></a>
-                <a href="https://wa.me/8801868461577" target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="WhatsApp" class="social-icon-btn social-wa"><i class="fa-brands fa-whatsapp"></i></a>
-                <a href="https://www.tiktok.com/@habibifix.tech" target="_blank" rel="noopener noreferrer" title="TikTok" aria-label="TikTok" class="social-icon-btn social-tt"><i class="fa-brands fa-tiktok"></i></a>
-                <a href="https://www.youtube.com/@habibifix.t" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube" class="social-icon-btn social-yt"><i class="fa-brands fa-youtube"></i></a>
-                <a href="https://www.instagram.com/habibifix.tech?dmpr=MTJtNW1ibTk2aDUxdA==" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram" class="social-icon-btn social-ig"><i class="fa-brands fa-instagram"></i></a>
+    <!-- Admin Delete Confirm Modal -->
+    <div id="deleteModal" class="hidden fixed inset-0 z-[130] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-2xl max-w-sm w-full border border-slate-200 shadow-2xl p-6 text-center space-y-4">
+            <div class="w-12 h-12 mx-auto rounded-full bg-red-100 text-red-600 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-trash-can"></i>
             </div>
-            <p class="text-xs text-slate-700 font-semibold">&copy; 2026 𝐇𝐚𝐛𝐢𝐛 𝐢𝐅𝐢𝐱.𝐓𝐞𝐜𝐡 - Mobile Engineering &amp; Digital Lab. All rights reserved.</p>
+            <div class="space-y-1">
+                <h3 class="font-extrabold text-base text-slate-900">Remove this video?</h3>
+                <p class="text-xs text-slate-500">It will be removed from the public video feed immediately.</p>
+            </div>
+            <div class="flex gap-2 justify-center">
+                <button id="cancelDeleteBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 cursor-pointer">Cancel</button>
+                <button id="confirmDeleteBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-xs font-extrabold text-white cursor-pointer">Delete</button>
+            </div>
         </div>
-    </footer>
+    </div>
 
-    <script>
-        // Real Base Posts Database
-        const fallbackPosts = [
-            {
-                id: 5,
-                title: "iPhone 15 & 16 Pro Max Screen TrueTone Transfer & OCA Lamination",
-                category: "DISPLAY LAB",
-                description: "Complete breakdown of preserving Apple original 120Hz ProMotion display panels, rewriting EEPROM TrueTone calibration chips, and removing cracked front glass with vacuum OCA machines.",
-                mediaLink: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=800&q=75",
-                mediaType: "image",
-                date: "16/10/2026"
-            },
-            {
-                id: 4,
-                title: "Fixing Qualcomm & MediaTek Dead Boot with Dual-Decker CPU Reballing",
-                category: "CPU REBALLING",
-                description: "How to desolder and reball layered RAM over CPU on Redmi Note 10 Pro, Poco X3 Pro, and Samsung A52 to recover phones stuck in 9008 EDL mode or continuous reboot loops.",
-                mediaLink: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=800&q=75",
-                mediaType: "image",
-                date: "15/10/2026"
-            },
-            {
-                id: 3,
-                title: "How to Diagnose Dead Boot & PMIC Short Circuits with Thermal Cameras",
-                category: "MICRO-SOLDERING",
-                description: "Step-by-step masterclass on tracing DC current draw and identifying shorted ceramic capacitors using thermal imaging and BGA stations.",
-                mediaLink: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=75",
-                mediaType: "image",
-                date: "14/10/2026"
-            },
-            {
-                id: 2,
-                title: "Android 2026 Latest FRP Security Bypass & Knox Solutions",
-                category: "SECURITY & UNLOCK",
-                description: "Comprehensive technical breakdown on unlocking modern Android 12 to 16 devices after factory reset without damaging system integrity.",
-                mediaLink: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=75",
-                mediaType: "image",
-                date: "14/10/2026"
-            },
-            {
-                id: 1,
-                title: "Welcome to Habib iFix Tech & Diagnostic Hub",
-                category: "HARDWARE LAB",
-                description: "Welcome to Bangladesh's premier mobile motherboard micro-soldering, OCA display refurbishment, and online diagnostic center.",
-                mediaLink: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=800&q=75",
-                mediaType: "image",
-                date: "14/10/2026"
-            }
-        ];
+    <!-- Toast Container -->
+    <div id="toastHost" class="fixed bottom-5 right-5 z-[140] space-y-2 max-w-xs w-full pointer-events-none px-3 sm:px-0"></div>
 
-        let allPosts = [...fallbackPosts];
-        let currentCategory = 'ALL';
+    <script type="module">
+      import {
+        collection,
+        doc,
+        setDoc,
+        updateDoc,
+        deleteDoc,
+        query,
+        orderBy,
+        limit,
+        onSnapshot,
+        getDocFromServer
+      } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+      import {
+        auth,
+        db,
+        waitForAuthReady,
+        isAuthorizedAdminEmail,
+        getSessionToken
+      } from "/js/site-auth.js";
 
-        function escapeHtml(text) {
-            if (!text) return '';
-            return String(text).replace(/[&<>"']/g, function(m) {
-                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m];
-            });
+      const COLLECTION = "blogVideos";
+      const ALLOWED_EMBED_HOSTS = new Set([
+        "www.youtube-nocookie.com",
+        "www.youtube.com",
+        "www.facebook.com",
+        "www.tiktok.com",
+        "www.instagram.com",
+        "player.vimeo.com"
+      ]);
+
+      const OperationType = Object.freeze({
+        CREATE: "create",
+        UPDATE: "update",
+        DELETE: "delete",
+        LIST: "list",
+        GET: "get",
+        WRITE: "write"
+      });
+
+      function handleFirestoreError(error, operationType, path) {
+        const errInfo = {
+          error: error instanceof Error ? error.message : String(error),
+          authInfo: {
+            userId: auth.currentUser?.uid || null,
+            email: auth.currentUser?.email || null,
+            emailVerified: Boolean(auth.currentUser?.emailVerified),
+            isAnonymous: Boolean(auth.currentUser?.isAnonymous)
+          },
+          operationType,
+          path
+        };
+        console.error("Firestore Error:", JSON.stringify(errInfo));
+        return errInfo;
+      }
+
+      async function testConnection() {
+        try {
+          await getDocFromServer(doc(db, "test", "connection"));
+        } catch (error) {
+          if (error instanceof Error && error.message.includes("the client is offline")) {
+            console.error("Please check your Firebase configuration.");
+          }
+        }
+      }
+
+      const el = (id) => document.getElementById(id);
+
+      const state = {
+        isAdmin: false,
+        user: null,
+        videos: [],
+        activeFilter: "all",
+        previewVideo: null,
+        pendingDeleteId: null,
+        unsub: null,
+        resolveTimer: null
+      };
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function toast(msg, type = "info") {
+        const host = el("toastHost");
+        const node = document.createElement("div");
+        const cls = type === "error"
+          ? "bg-red-600 text-white"
+          : type === "success"
+            ? "bg-slate-900 text-yellow-400"
+            : "bg-white text-slate-900 border border-slate-200";
+        node.className = `pointer-events-auto rounded-xl shadow-lg px-4 py-2.5 text-xs font-bold flex items-center justify-between gap-3 ${cls}`;
+        node.innerHTML = `<span>${esc(msg)}</span>`;
+        host.appendChild(node);
+        setTimeout(() => { if (node.isConnected) node.remove(); }, 3200);
+      }
+
+      function isSafeHttpUrl(raw) {
+        try {
+          const u = new URL(String(raw || "").trim());
+          return u.protocol === "https:" || u.protocol === "http:";
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function isSafeEmbedUrl(raw, platform) {
+        if (!isSafeHttpUrl(raw)) return false;
+        if (platform === "direct") return true;
+        try {
+          const u = new URL(raw);
+          return u.protocol === "https:" && ALLOWED_EMBED_HOSTS.has(u.hostname.toLowerCase());
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function parseSocialVideoUrlClient(rawUrl) {
+        let parsed;
+        try {
+          parsed = new URL(String(rawUrl || "").trim());
+        } catch (e) {
+          return null;
+        }
+        if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return null;
+        const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
+        const pathStr = parsed.pathname || "";
+
+        // YouTube / Shorts / Live
+        if (host === "youtu.be") {
+          const id = pathStr.replace(/^\/+/, "").split("/")[0];
+          if (/^[a-zA-Z0-9_-]{11}$/.test(id)) {
+            return {
+              url: parsed.href,
+              platform: "youtube",
+              videoId: id,
+              aspect: "landscape",
+              embedUrl: `https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1`,
+              thumbnailUrl: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
+            };
+          }
+        }
+        if (host === "youtube.com" || host === "m.youtube.com") {
+          const watchId = parsed.searchParams.get("v");
+          if (watchId && /^[a-zA-Z0-9_-]{11}$/.test(watchId)) {
+            return {
+              url: parsed.href,
+              platform: "youtube",
+              videoId: watchId,
+              aspect: "landscape",
+              embedUrl: `https://www.youtube-nocookie.com/embed/${watchId}?rel=0&modestbranding=1`,
+              thumbnailUrl: `https://i.ytimg.com/vi/${watchId}/hqdefault.jpg`
+            };
+          }
+          const shortMatch = pathStr.match(/^\/(shorts|embed|live)\/([a-zA-Z0-9_-]{11})/);
+          if (shortMatch) {
+            const isShort = shortMatch[1] === "shorts";
+            const id = shortMatch[2];
+            return {
+              url: parsed.href,
+              platform: "youtube",
+              videoId: id,
+              aspect: isShort ? "vertical" : "landscape",
+              embedUrl: `https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1`,
+              thumbnailUrl: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
+            };
+          }
         }
 
-        async function loadFullBlogFeed() {
-            try {
-                const response = await fetch('/api/posts');
-                if (response.ok) {
-                    const fetched = await response.json();
-                    if (Array.isArray(fetched) && fetched.length > 0) {
-                        allPosts = fetched;
-                        localStorage.setItem('habib_blog_posts', JSON.stringify(fetched));
-                    }
-                }
-            } catch (err) {
-                console.warn("Could not fetch remote posts, using cached or fallback posts", err);
-                try {
-                    const cached = localStorage.getItem('habib_blog_posts');
-                    if (cached) allPosts = JSON.parse(cached);
-                } catch(e) {}
-            }
-            renderPosts();
+        // TikTok full URL
+        if (host === "tiktok.com" || host === "m.tiktok.com") {
+          const vidMatch = pathStr.match(/\/video\/(\d{8,25})/);
+          if (vidMatch) {
+            return {
+              url: parsed.href,
+              platform: "tiktok",
+              videoId: vidMatch[1],
+              aspect: "vertical",
+              embedUrl: `https://www.tiktok.com/embed/v2/${vidMatch[1]}`,
+              thumbnailUrl: ""
+            };
+          }
         }
 
-        function setCategory(cat) {
-            currentCategory = cat;
-            document.querySelectorAll('#categoryFilterBar .cat-btn').forEach(btn => {
-                btn.className = "cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10";
-            });
-            event.target.className = "cat-btn active-cat px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 bg-indigo-600 text-white shadow";
-            renderPosts();
+        // Facebook Videos & Reels (skip share/fb.watch so server resolves canonical URL)
+        if (host === "facebook.com" || host === "m.facebook.com" || host === "web.facebook.com") {
+          if (!/\/share\//i.test(pathStr)) {
+            const isReel = /\/reel\//i.test(pathStr);
+            const reelMatch = pathStr.match(/\/reel\/(\d+)/i);
+            const vidParam = parsed.searchParams.get("v");
+            const videosMatch = pathStr.match(/\/videos\/(?:[^/]+\/)?(\d+)/i);
+            const videoId = (reelMatch && reelMatch[1]) || (vidParam && /^\d+$/.test(vidParam) ? vidParam : "") || (videosMatch && videosMatch[1]) || "";
+            return {
+              url: parsed.href,
+              platform: "facebook",
+              videoId,
+              aspect: isReel ? "vertical" : "landscape",
+              embedUrl: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(parsed.href)}&show_text=false&width=560`,
+              thumbnailUrl: ""
+            };
+          }
         }
 
-        function filterPosts() {
-            renderPosts();
+        // Instagram Reels & Posts
+        if (host === "instagram.com") {
+          const igMatch = pathStr.match(/^\/(reel|reels|p|tv)\/([a-zA-Z0-9_-]+)/i);
+          if (igMatch) {
+            const kind = igMatch[1].toLowerCase() === "p" ? "p" : "reel";
+            return {
+              url: parsed.href,
+              platform: "instagram",
+              videoId: igMatch[2],
+              aspect: kind === "reel" ? "vertical" : "square",
+              embedUrl: `https://www.instagram.com/${kind}/${igMatch[2]}/embed`,
+              thumbnailUrl: ""
+            };
+          }
         }
 
-        function renderPosts() {
-            const query = (document.getElementById('blogSearchInput').value || '').toLowerCase().trim();
-            const container = document.getElementById('fullBlogFeed');
-            if (!container) return;
-
-            let filtered = allPosts.filter(p => {
-                const matchCat = currentCategory === 'ALL' || (p.category && p.category.toUpperCase().includes(currentCategory.toUpperCase()));
-                const matchQuery = !query || 
-                    (p.title && p.title.toLowerCase().includes(query)) ||
-                    (p.description && p.description.toLowerCase().includes(query)) ||
-                    (p.category && p.category.toLowerCase().includes(query));
-                return matchCat && matchQuery;
-            });
-
-            if (filtered.length === 0) {
-                container.innerHTML = `
-                    <div class="col-span-full text-center py-16">
-                        <i class="fa-solid fa-magnifying-glass text-4xl text-slate-600 mb-3 block"></i>
-                        <h3 class="text-lg font-bold text-white mb-1">কোনো পোস্ট খুঁজে পাওয়া যায়নি</h3>
-                        <p class="text-xs text-slate-400">অন্য কোনো কি-ওয়ার্ড দিয়ে সার্চ করুন অথবা অল ক্যাটাগরি সিলেক্ট করুন।</p>
-                    </div>
-                `;
-                return;
-            }
-
-            container.innerHTML = filtered.map(p => `
-                <article class="glass-3d p-5 rounded-3xl flex flex-col justify-between group border border-white/10 hover:border-indigo-500/40 transition-all duration-300 hover:-translate-y-2 shadow-xl cursor-pointer" onclick="openPostModalById(${p.id})">
-                    <div>
-                        <div class="rounded-2xl overflow-hidden w-full h-48 relative mb-4 bg-slate-900 shadow-inner">
-                            <img src="${p.mediaLink || 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=800&q=75'}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="${escapeHtml(p.title)}">
-                            <span class="absolute top-3 left-3 bg-indigo-600/90 text-white text-[9px] font-mono font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">${escapeHtml(p.category || 'TECH NEWS')}</span>
-                        </div>
-                        <h2 class="text-lg font-bold text-white mb-2 group-hover:text-cyan-300 transition-colors line-clamp-2 leading-snug">${escapeHtml(p.title)}</h2>
-                        <p class="text-xs text-slate-300 line-clamp-3 leading-relaxed mb-4">${escapeHtml(p.description || '')}</p>
-                    </div>
-                    <div class="pt-3 border-t border-white/10 flex items-center justify-between">
-                        <span class="text-slate-400 font-mono text-[11px]">${escapeHtml(p.date || 'Recently')}</span>
-                        <span class="text-xs font-bold text-indigo-400 flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
-                            Read Guide <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                        </span>
-                    </div>
-                </article>
-            `).join('');
+        // Vimeo
+        if (host === "vimeo.com" || host === "player.vimeo.com") {
+          const vmMatch = pathStr.match(/\/(?:video\/)?(\d{5,15})/);
+          if (vmMatch) {
+            return {
+              url: parsed.href,
+              platform: "vimeo",
+              videoId: vmMatch[1],
+              aspect: "landscape",
+              embedUrl: `https://player.vimeo.com/video/${vmMatch[1]}`,
+              thumbnailUrl: ""
+            };
+          }
         }
 
-        function openPostModalById(id) {
-            const post = allPosts.find(p => p.id === id);
-            if (!post) return;
-            document.getElementById('modalCat').innerText = post.category || 'Tech Guide';
-            document.getElementById('modalTitle').innerText = post.title;
-            document.getElementById('modalImg').src = post.mediaLink || 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=800&q=75';
-            document.getElementById('modalDate').innerText = 'Published: ' + (post.date || 'Recently');
-            document.getElementById('modalDesc').innerText = post.description;
-            document.getElementById('modalWhatsAppBtn').href = `https://wa.me/8801868461577?text=${encodeURIComponent('Hello Habib Bhai, I read your blog post on: ' + post.title)}`;
-            
-            const modal = document.getElementById('postReaderModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+        // Direct MP4 / WebM / MOV
+        if (/\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(pathStr)) {
+          return {
+            url: parsed.href,
+            platform: "direct",
+            videoId: "",
+            aspect: "landscape",
+            embedUrl: parsed.href,
+            thumbnailUrl: ""
+          };
         }
 
-        function closePostModal() {
-            const modal = document.getElementById('postReaderModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+        return null;
+      }
+
+      function platformMeta(platform) {
+        switch (platform) {
+          case "youtube": return { label: "YouTube", icon: "fa-brands fa-youtube", cls: "bg-red-50 text-red-600 border-red-200" };
+          case "facebook": return { label: "Facebook", icon: "fa-brands fa-facebook", cls: "bg-blue-50 text-blue-600 border-blue-200" };
+          case "tiktok": return { label: "TikTok", icon: "fa-brands fa-tiktok", cls: "bg-slate-100 text-slate-900 border-slate-300" };
+          case "instagram": return { label: "Instagram", icon: "fa-brands fa-instagram", cls: "bg-pink-50 text-pink-600 border-pink-200" };
+          case "vimeo": return { label: "Vimeo", icon: "fa-brands fa-vimeo-v", cls: "bg-sky-50 text-sky-600 border-sky-200" };
+          default: return { label: "Video", icon: "fa-solid fa-play", cls: "bg-amber-50 text-amber-700 border-amber-200" };
+        }
+      }
+
+      function timeAgo(iso) {
+        if (!iso) return "Just now";
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return "Recent";
+        const diffSec = Math.floor((Date.now() - d.getTime()) / 1000);
+        if (diffSec < 60) return "Just now";
+        if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
+        if (diffSec < 86400) return `${Math.floor(diffSec / 3600)}h ago`;
+        if (diffSec < 604800) return `${Math.floor(diffSec / 86400)}d ago`;
+        return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+      }
+
+      function buildPlayerHtml(v) {
+        if (!v || !isSafeEmbedUrl(v.embedUrl, v.platform)) {
+          return `<div class="p-6 text-center text-xs text-slate-500 bg-slate-100">Video preview unavailable.</div>`;
+        }
+        const embed = esc(v.embedUrl);
+        if (v.platform === "direct") {
+          const poster = isSafeHttpUrl(v.thumbnailUrl) ? `poster="${esc(v.thumbnailUrl)}"` : "";
+          const wrapCls = v.aspect === "vertical" ? "vertical-player-wrap" : "aspect-video-box";
+          const innerStart = v.aspect === "vertical" ? `<div class="vertical-player-inner">` : "";
+          const innerEnd = v.aspect === "vertical" ? `</div>` : "";
+          return `<div class="${wrapCls}">${innerStart}<video src="${embed}" ${poster} controls playsinline preload="metadata" class="bg-slate-950"></video>${innerEnd}</div>`;
         }
 
-        function copyCurrentPostUrl() {
-            navigator.clipboard.writeText(window.location.href);
+        const allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        if (v.aspect === "vertical") {
+          const ttClass = v.platform === "tiktok" ? "tiktok-frame" : "";
+          return `<div class="vertical-player-wrap">
+            <div class="vertical-player-inner ${ttClass}">
+              <iframe src="${embed}" allow="${allow}" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="${esc(v.caption || v.platform)}"></iframe>
+            </div>
+          </div>`;
         }
+        if (v.aspect === "square" || v.platform === "instagram") {
+          return `<div class="bg-white border-y border-slate-100">
+            <div class="square-player-inner">
+              <iframe src="${embed}" allow="${allow}" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="${esc(v.caption || v.platform)}"></iframe>
+            </div>
+          </div>`;
+        }
+        return `<div class="aspect-video-box">
+          <iframe src="${embed}" allow="${allow}" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="${esc(v.caption || v.platform)}"></iframe>
+        </div>`;
+      }
 
-        window.addEventListener('DOMContentLoaded', () => {
-            loadFullBlogFeed();
+      function renderFeed() {
+        const list = el("videoFeedList");
+        const empty = el("feedEmpty");
+        const filtered = state.activeFilter === "all"
+          ? state.videos
+          : state.videos.filter(v => v.platform === state.activeFilter);
+
+        el("feedCountLabel").textContent = state.videos.length === 1
+          ? "1 shared video"
+          : `${state.videos.length} shared videos`;
+
+        if (!filtered.length) {
+          list.innerHTML = "";
+          empty.classList.remove("hidden");
+          el("feedEmptySub").textContent = state.activeFilter === "all"
+            ? (state.isAdmin ? "Paste a YouTube, Facebook, TikTok, or Instagram link in the box above to post your first video." : "Videos shared by Habib iFix will appear and play right here.")
+            : `No ${state.activeFilter} videos posted yet.`;
+          return;
+        }
+        empty.classList.add("hidden");
+
+        list.innerHTML = filtered.map(v => {
+          const pm = platformMeta(v.platform);
+          const safeOrig = isSafeHttpUrl(v.url) ? esc(v.url) : "#";
+          return `<article class="feed-card rounded-2xl overflow-hidden" data-video-card="${esc(v.id)}">
+            <!-- Social Card Header -->
+            <div class="px-4 py-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <img src="/logo.png" alt="Habib iFix" class="w-10 h-10 rounded-full object-cover border border-slate-200 bg-white shrink-0" onerror="this.src='/favicon-96x96.png'">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-sm font-extrabold text-slate-900 truncate">${esc(v.authorName || "Habib iFix")}</span>
+                    <span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-blue-600 text-white text-[8px] shrink-0"><i class="fa-solid fa-check"></i></span>
+                  </div>
+                  <p class="text-[11px] font-medium text-slate-500">${esc(timeAgo(v.createdAt))}</p>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold shrink-0 ${pm.cls}">
+                <i class="${pm.icon}"></i><span>${pm.label}</span>
+              </span>
+            </div>
+
+            <!-- Caption -->
+            ${v.caption ? `<div class="px-4 pb-3 text-sm text-slate-800 leading-relaxed whitespace-pre-line break-words">${esc(v.caption)}</div>` : ""}
+
+            <!-- Embedded Playable Video -->
+            ${buildPlayerHtml(v)}
+
+            <!-- Social Action Footer -->
+            <div class="px-3 py-2 border-t border-slate-100 flex items-center justify-between gap-1 text-xs font-bold text-slate-600">
+              <div class="flex items-center gap-1">
+                <button type="button" data-action="share" data-id="${esc(v.id)}" class="px-3 py-2 rounded-xl hover:bg-slate-100 hover:text-slate-900 transition flex items-center gap-1.5 cursor-pointer">
+                  <i class="fa-solid fa-share"></i><span>Share</span>
+                </button>
+                <a href="${safeOrig}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl hover:bg-slate-100 hover:text-slate-900 transition flex items-center gap-1.5">
+                  <i class="${pm.icon}"></i><span class="hidden sm:inline">Open Original</span><span class="sm:hidden">Open</span>
+                </a>
+              </div>
+              ${state.isAdmin ? `<div class="flex items-center gap-1">
+                <button type="button" data-action="edit" data-id="${esc(v.id)}" class="w-8 h-8 rounded-xl hover:bg-yellow-100 text-slate-600 hover:text-slate-900 transition flex items-center justify-center cursor-pointer" title="Edit Caption">
+                  <i class="fa-solid fa-pen text-[11px]"></i>
+                </button>
+                <button type="button" data-action="delete" data-id="${esc(v.id)}" class="w-8 h-8 rounded-xl hover:bg-red-50 text-slate-500 hover:text-red-600 transition flex items-center justify-center cursor-pointer" title="Delete Video">
+                  <i class="fa-solid fa-trash text-[11px]"></i>
+                </button>
+              </div>` : ""}
+            </div>
+          </article>`;
+        }).join("");
+
+        list.querySelectorAll("[data-action]").forEach(btn => {
+          btn.addEventListener("click", () => handleCardAction(btn.dataset.action, btn.dataset.id));
         });
+      }
+
+      async function handleCardAction(action, id) {
+        const video = state.videos.find(v => v.id === id);
+        if (!video) return;
+        if (action === "share") {
+          const shareUrl = video.url || window.location.href;
+          if (navigator.share) {
+            try {
+              await navigator.share({ title: video.caption || "Habib iFix Video", url: shareUrl });
+              return;
+            } catch (e) {}
+          }
+          try {
+            await navigator.clipboard.writeText(shareUrl);
+            toast("Video link copied!", "success");
+          } catch (e) {
+            toast("Could not copy link.", "error");
+          }
+          return;
+        }
+        if (action === "edit" && state.isAdmin) {
+          el("editPostId").value = video.id;
+          el("editPostCaption").value = video.caption || "";
+          el("editPostAspect").value = video.aspect || "landscape";
+          el("editModal").classList.remove("hidden");
+          return;
+        }
+        if (action === "delete" && state.isAdmin) {
+          state.pendingDeleteId = video.id;
+          el("deleteModal").classList.remove("hidden");
+        }
+      }
+
+      function subscribeFeed() {
+        if (state.unsub) {
+          try { state.unsub(); } catch (e) {}
+        }
+        el("feedLoading").classList.remove("hidden");
+        el("feedError").classList.add("hidden");
+
+        const q = query(collection(db, COLLECTION), orderBy("createdAt", "desc"), limit(60));
+        state.unsub = onSnapshot(q, (snap) => {
+          state.videos = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          el("feedLoading").classList.add("hidden");
+          el("feedError").classList.add("hidden");
+          renderFeed();
+        }, (err) => {
+          handleFirestoreError(err, OperationType.LIST, COLLECTION);
+          el("feedLoading").classList.add("hidden");
+          el("feedError").classList.remove("hidden");
+          el("feedErrorText").textContent = "Could not load videos from the server.";
+        });
+      }
+
+      function setComposerStatus(msg, type = "info") {
+        const box = el("composerStatus");
+        if (!msg) { box.classList.add("hidden"); return; }
+        box.classList.remove("hidden", "bg-red-50", "text-red-700", "bg-emerald-50", "text-emerald-700", "bg-slate-100", "text-slate-700");
+        if (type === "error") box.classList.add("bg-red-50", "text-red-700");
+        else if (type === "success") box.classList.add("bg-emerald-50", "text-emerald-700");
+        else box.classList.add("bg-slate-100", "text-slate-700");
+        box.textContent = msg;
+      }
+
+      function renderComposerPreview(video) {
+        state.previewVideo = video;
+        const wrap = el("composerPreviewWrap");
+        if (!video) {
+          wrap.classList.add("hidden");
+          el("composerPreviewPlayer").innerHTML = "";
+          return;
+        }
+        const pm = platformMeta(video.platform);
+        el("composerPreviewBadge").innerHTML = `<i class="${pm.icon} mr-1.5"></i>${pm.label} video ready`;
+        el("composerAspectSelect").value = video.aspect || "landscape";
+        el("composerPreviewPlayer").innerHTML = buildPlayerHtml(video);
+        wrap.classList.remove("hidden");
+      }
+
+      async function resolveVideoInput(rawUrl) {
+        const clean = String(rawUrl || "").trim();
+        if (!clean) {
+          setComposerStatus("");
+          renderComposerPreview(null);
+          return null;
+        }
+        if (!isSafeHttpUrl(clean)) {
+          setComposerStatus("Please paste a valid link starting with https://", "error");
+          renderComposerPreview(null);
+          return null;
+        }
+
+        // Fast instant client parse
+        const instant = parseSocialVideoUrlClient(clean);
+        if (instant) {
+          setComposerStatus("");
+          renderComposerPreview(instant);
+        }
+
+        // Also enrich/resolve shortlinks (vt.tiktok.com, fb.watch, facebook.com/share/...) & oEmbed caption
+        const needsServer = !instant || /youtu\.be|youtube\.com|tiktok\.com|fb\.watch|facebook\.com\/share|vimeo\.com/i.test(clean);
+        if (!needsServer) return instant;
+
+        try {
+          if (!instant) setComposerStatus("Detecting video link...", "info");
+          const headers = { "Content-Type": "application/json", "X-Requested-With": "XMLHttpRequest" };
+          let token = getSessionToken();
+          if (!token && auth.currentUser) {
+            try { token = await auth.currentUser.getIdToken(); } catch (e) {}
+          }
+          if (token) headers["Authorization"] = `Bearer ${token}`;
+
+          const res = await fetch("/api/blog-videos/resolve", {
+            method: "POST",
+            credentials: "include",
+            headers,
+            body: JSON.stringify({ url: clean })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.success && data.video) {
+            setComposerStatus("");
+            renderComposerPreview(data.video);
+            if (data.suggestedCaption && !el("composerCaption").value.trim()) {
+              el("composerCaption").value = data.suggestedCaption;
+            }
+            return data.video;
+          }
+          if (!instant) {
+            setComposerStatus(data.error || "Unsupported video link. Try YouTube, Facebook, TikTok, Instagram, Vimeo, or MP4.", "error");
+            renderComposerPreview(null);
+            return null;
+          }
+        } catch (e) {
+          if (!instant) {
+            setComposerStatus("Could not verify this link right now.", "error");
+            return null;
+          }
+        }
+        return instant;
+      }
+
+      async function handlePostVideo() {
+        if (!state.isAdmin) return;
+        const urlVal = el("composerUrl").value.trim();
+        if (!urlVal) {
+          setComposerStatus("Please paste a social video link first.", "error");
+          el("composerUrl").focus();
+          return;
+        }
+
+        const btn = el("composerSubmitBtn");
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin text-xs"></i><span>Posting...</span>`;
+
+        try {
+          let video = state.previewVideo;
+          if (!video || video.url !== urlVal) {
+            video = await resolveVideoInput(urlVal);
+          }
+          if (!video || !isSafeEmbedUrl(video.embedUrl, video.platform)) {
+            setComposerStatus("Please enter a valid playable YouTube, Facebook, TikTok, Instagram, Vimeo, or MP4 link.", "error");
+            return;
+          }
+
+          const now = new Date().toISOString();
+          const payload = {
+            url: String(video.url).slice(0, 2000),
+            embedUrl: String(video.embedUrl).slice(0, 2000),
+            platform: String(video.platform),
+            videoId: String(video.videoId || "").slice(0, 128),
+            caption: el("composerCaption").value.trim().slice(0, 1500),
+            thumbnailUrl: String(video.thumbnailUrl || "").slice(0, 2000),
+            aspect: el("composerAspectSelect").value || video.aspect || "landscape",
+            authorName: "Habib iFix",
+            authorEmail: String(state.user?.email || "").slice(0, 150),
+            createdAt: now,
+            updatedAt: now
+          };
+
+          const ref = doc(collection(db, COLLECTION));
+          await setDoc(ref, { ...payload, id: ref.id });
+
+          el("composerUrl").value = "";
+          el("composerCaption").value = "";
+          el("composerClearUrlBtn").classList.add("hidden");
+          setComposerStatus("");
+          renderComposerPreview(null);
+          toast("Video posted to your feed!", "success");
+        } catch (err) {
+          handleFirestoreError(err, OperationType.CREATE, COLLECTION);
+          setComposerStatus("Could not save video post. Please make sure you are signed in as admin.", "error");
+          toast("Failed to post video.", "error");
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = `<i class="fa-solid fa-paper-plane text-xs"></i><span>Post Video</span>`;
+        }
+      }
+
+      // Filter pills
+      document.querySelectorAll(".filter-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeFilter = btn.dataset.filter || "all";
+          document.querySelectorAll(".filter-pill").forEach(p => {
+            const active = p.dataset.filter === state.activeFilter;
+            p.className = active
+              ? "filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white transition cursor-pointer"
+              : "filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer";
+          });
+          renderFeed();
+        });
+      });
+
+      // Composer events
+      el("composerUrl").addEventListener("input", () => {
+        const val = el("composerUrl").value.trim();
+        el("composerClearUrlBtn").classList.toggle("hidden", !val);
+        if (state.resolveTimer) clearTimeout(state.resolveTimer);
+        if (!val) {
+          setComposerStatus("");
+          renderComposerPreview(null);
+          return;
+        }
+        const quick = parseSocialVideoUrlClient(val);
+        if (quick) renderComposerPreview(quick);
+        state.resolveTimer = setTimeout(() => { resolveVideoInput(val); }, 450);
+      });
+      el("composerUrl").addEventListener("paste", () => {
+        setTimeout(() => resolveVideoInput(el("composerUrl").value.trim()), 80);
+      });
+      el("composerClearUrlBtn").addEventListener("click", () => {
+        el("composerUrl").value = "";
+        el("composerClearUrlBtn").classList.add("hidden");
+        setComposerStatus("");
+        renderComposerPreview(null);
+      });
+      el("composerPreviewBtn").addEventListener("click", () => {
+        resolveVideoInput(el("composerUrl").value.trim());
+      });
+      el("composerAspectSelect").addEventListener("change", () => {
+        if (!state.previewVideo) return;
+        state.previewVideo.aspect = el("composerAspectSelect").value;
+        el("composerPreviewPlayer").innerHTML = buildPlayerHtml(state.previewVideo);
+      });
+      el("composerSubmitBtn").addEventListener("click", handlePostVideo);
+
+      // Edit modal events
+      const closeEdit = () => el("editModal").classList.add("hidden");
+      el("closeEditModalBtn").addEventListener("click", closeEdit);
+      el("cancelEditBtn").addEventListener("click", closeEdit);
+      el("editModal").addEventListener("click", (e) => { if (e.target === el("editModal")) closeEdit(); });
+      el("saveEditBtn").addEventListener("click", async () => {
+        const id = el("editPostId").value;
+        if (!id || !state.isAdmin) return;
+        try {
+          await updateDoc(doc(db, COLLECTION, id), {
+            caption: el("editPostCaption").value.trim().slice(0, 1500),
+            aspect: el("editPostAspect").value,
+            updatedAt: new Date().toISOString()
+          });
+          closeEdit();
+          toast("Video updated.", "success");
+        } catch (err) {
+          handleFirestoreError(err, OperationType.UPDATE, `${COLLECTION}/${id}`);
+          toast("Could not update post.", "error");
+        }
+      });
+
+      // Delete modal events
+      const closeDel = () => { el("deleteModal").classList.add("hidden"); state.pendingDeleteId = null; };
+      el("cancelDeleteBtn").addEventListener("click", closeDel);
+      el("deleteModal").addEventListener("click", (e) => { if (e.target === el("deleteModal")) closeDel(); });
+      el("confirmDeleteBtn").addEventListener("click", async () => {
+        const id = state.pendingDeleteId;
+        if (!id || !state.isAdmin) return closeDel();
+        try {
+          await deleteDoc(doc(db, COLLECTION, id));
+          closeDel();
+          toast("Video removed.", "success");
+        } catch (err) {
+          handleFirestoreError(err, OperationType.DELETE, `${COLLECTION}/${id}`);
+          toast("Could not delete post.", "error");
+          closeDel();
+        }
+      });
+
+      el("scrollTopRefreshBtn").addEventListener("click", () => { subscribeFeed(); toast("Feed refreshed.", "info"); });
+      el("retryFeedBtn").addEventListener("click", subscribeFeed);
+
+      // Boot
+      testConnection();
+      subscribeFeed();
+
+      (async () => {
+        try {
+          const user = await waitForAuthReady();
+          state.user = user;
+          state.isAdmin = Boolean(user && isAuthorizedAdminEmail(user.email));
+          if (state.isAdmin) {
+            el("adminComposerCard").classList.remove("hidden");
+            renderFeed();
+          }
+        } catch (e) {}
+      })();
     </script>
-    <script src="/js/ai-agent.js"></script>
-    <script type="module" src="/js/site-auth.js"></script>
 </body>
 </html>

@@ -295,5 +295,153 @@ service cloud.firestore {
     match /audit_logs/{logId} {
       allow read, write: if isAdmin();
     }
+
+    // 14. Multi-Platform Publishing Studio Collections
+    function isValidBlogPost(data) {
+      return data.keys().hasAll(['title', 'slug', 'status', 'createdAt']) &&
+        data.keys().hasOnly([
+          'id', 'title', 'slug', 'excerpt', 'contentHtml', 'featuredImage', 'videoUrl',
+          'category', 'tags', 'hashtags', 'seoTitle', 'seoDescription',
+          'status', 'views', 'authorEmail', 'authorName',
+          'publishDate', 'publishedAt', 'createdAt', 'updatedAt'
+        ]) &&
+        (!('id' in data) || (data.id is string && data.id.size() <= 128)) &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 200 &&
+        data.slug is string && data.slug.size() >= 2 && data.slug.size() <= 180 && data.slug.matches('^[a-z0-9\\-]+$') &&
+        (!('excerpt' in data) || (data.excerpt is string && data.excerpt.size() <= 600)) &&
+        (!('contentHtml' in data) || (data.contentHtml is string && data.contentHtml.size() <= 150000)) &&
+        (!('featuredImage' in data) || (data.featuredImage is string && data.featuredImage.size() <= 2000)) &&
+        (!('videoUrl' in data) || (data.videoUrl is string && data.videoUrl.size() <= 2000)) &&
+        (!('category' in data) || (data.category is string && data.category.size() <= 60)) &&
+        (!('tags' in data) || (data.tags is list && data.tags.size() <= 25 && (data.tags.size() == 0 || data.tags[0] is string))) &&
+        (!('hashtags' in data) || (data.hashtags is list && data.hashtags.size() <= 30 && (data.hashtags.size() == 0 || data.hashtags[0] is string))) &&
+        (!('seoTitle' in data) || (data.seoTitle is string && data.seoTitle.size() <= 160)) &&
+        (!('seoDescription' in data) || (data.seoDescription is string && data.seoDescription.size() <= 320)) &&
+        data.status is string && data.status in ['draft', 'scheduled', 'published', 'failed'] &&
+        (!('views' in data) || (data.views is int && data.views >= 0 && data.views <= 100000000)) &&
+        (!('authorEmail' in data) || (data.authorEmail is string && data.authorEmail.size() <= 150)) &&
+        (!('authorName' in data) || (data.authorName is string && data.authorName.size() <= 100)) &&
+        (!('publishDate' in data) || (data.publishDate is string && data.publishDate.size() <= 64)) &&
+        (!('publishedAt' in data) || (data.publishedAt is string && data.publishedAt.size() <= 64)) &&
+        data.createdAt is string && data.createdAt.size() <= 64 &&
+        (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 64));
+    }
+
+    function isValidSocialPost(data) {
+      return data.keys().hasAll(['platform', 'status', 'createdAt']) &&
+        data.keys().hasOnly([
+          'id', 'platform', 'title', 'caption', 'description', 'mediaUrl', 'mediaType',
+          'thumbnailUrl', 'linkUrl', 'tags', 'hashtags', 'visibility',
+          'allowComments', 'allowDuet', 'allowStitch', 'status',
+          'scheduledFor', 'externalId', 'externalUrl', 'lastError',
+          'createdAt', 'updatedAt', 'publishedAt'
+        ]) &&
+        data.platform is string && data.platform in ['youtube', 'facebook', 'tiktok'] &&
+        data.status is string && data.status in ['draft', 'scheduled', 'processing', 'published', 'failed'] &&
+        data.createdAt is string && data.createdAt.size() <= 64 &&
+        (!('title' in data) || (data.title is string && data.title.size() <= 200)) &&
+        (!('caption' in data) || (data.caption is string && data.caption.size() <= 5000)) &&
+        (!('description' in data) || (data.description is string && data.description.size() <= 5000)) &&
+        (!('mediaUrl' in data) || (data.mediaUrl is string && data.mediaUrl.size() <= 2000)) &&
+        (!('mediaType' in data) || (data.mediaType is string && data.mediaType in ['none', 'image', 'video'])) &&
+        (!('thumbnailUrl' in data) || (data.thumbnailUrl is string && data.thumbnailUrl.size() <= 2000)) &&
+        (!('linkUrl' in data) || (data.linkUrl is string && data.linkUrl.size() <= 2000)) &&
+        (!('tags' in data) || (data.tags is list && data.tags.size() <= 30 && (data.tags.size() == 0 || data.tags[0] is string))) &&
+        (!('hashtags' in data) || (data.hashtags is list && data.hashtags.size() <= 30 && (data.hashtags.size() == 0 || data.hashtags[0] is string))) &&
+        (!('visibility' in data) || (data.visibility is string && data.visibility.size() <= 40)) &&
+        (!('allowComments' in data) || data.allowComments is bool) &&
+        (!('allowDuet' in data) || data.allowDuet is bool) &&
+        (!('allowStitch' in data) || data.allowStitch is bool);
+    }
+
+    function isValidMediaItem(data) {
+      return data.keys().hasAll(['fileName', 'mimeType', 'kind', 'url', 'uploadedAt']) &&
+        data.keys().hasOnly([
+          'id', 'fileName', 'mimeType', 'kind', 'sizeBytes', 'url',
+          'storagePath', 'provider', 'uploadedBy', 'uploadedAt'
+        ]) &&
+        data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 240 &&
+        data.mimeType is string && data.mimeType.size() >= 3 && data.mimeType.size() <= 120 &&
+        data.kind is string && data.kind in ['image', 'video'] &&
+        data.url is string && data.url.size() >= 1 && data.url.size() <= 2000 &&
+        (!('sizeBytes' in data) || (data.sizeBytes is int && data.sizeBytes >= 0 && data.sizeBytes <= 524288000)) &&
+        data.uploadedAt is string && data.uploadedAt.size() <= 64;
+    }
+
+    // Blog Posts: Public can read/list ONLY published posts; Admin full control over all statuses
+    match /blogPosts/{postId} {
+      allow get: if isValidId(postId) && (resource.data.status == 'published' || isAdmin());
+      allow list: if isAdmin() || resource.data.status == 'published';
+      allow create: if isAdmin() && isValidId(postId) && isValidBlogPost(incoming());
+      allow update: if isAdmin() && isValidId(postId) && isValidBlogPost(incoming());
+      allow delete: if isAdmin() && isValidId(postId);
+    }
+
+    // Independent Social Posts (YouTube, Facebook, TikTok): Strictly Admin-only
+    match /socialPosts/{postId} {
+      allow get, list: if isAdmin();
+      allow create: if isAdmin() && isValidId(postId) && isValidSocialPost(incoming());
+      allow update: if isAdmin() && isValidId(postId) && isValidSocialPost(incoming());
+      allow delete: if isAdmin() && isValidId(postId);
+    }
+
+    // Centralized Media Library metadata: Strictly Admin-only
+    match /mediaLibrary/{mediaId} {
+      allow get, list: if isAdmin();
+      allow create: if isAdmin() && isValidId(mediaId) && isValidMediaItem(incoming());
+      allow update: if isAdmin() && isValidId(mediaId) && isValidMediaItem(incoming());
+      allow delete: if isAdmin() && isValidId(mediaId);
+    }
+
+    // Non-secret Social Connection status metadata: Strictly Admin-only
+    match /socialConnections/{platform} {
+      allow get, list: if isAdmin();
+      allow create, update: if isAdmin() && platform in ['youtube', 'facebook', 'tiktok'];
+      allow delete: if isAdmin();
+    }
+
+    // Publishing History: Strictly Admin-only
+    match /publishingHistory/{historyId} {
+      allow get, list: if isAdmin();
+      allow create, update, delete: if isAdmin() && isValidId(historyId);
+    }
+
+    // Scheduled Posts queue: Strictly Admin-only
+    match /scheduledPosts/{scheduleId} {
+      allow get, list: if isAdmin();
+      allow create, update, delete: if isAdmin() && isValidId(scheduleId);
+    }
+
+    // 15. Clean Social Video Feed on blog.html: Public read, strictly Admin-only write
+    function isValidBlogVideo(data) {
+      return data.keys().hasAll(['url', 'embedUrl', 'platform', 'aspect', 'createdAt']) &&
+        data.keys().hasOnly([
+          'id', 'url', 'embedUrl', 'platform', 'videoId', 'caption',
+          'thumbnailUrl', 'aspect', 'authorName', 'authorEmail',
+          'createdAt', 'updatedAt'
+        ]) &&
+        (!('id' in data) || (data.id is string && data.id.size() <= 128)) &&
+        data.url is string && data.url.size() >= 8 && data.url.size() <= 2000 &&
+        data.url.matches('^https?://.+') &&
+        data.embedUrl is string && data.embedUrl.size() >= 8 && data.embedUrl.size() <= 2000 &&
+        data.embedUrl.matches('^https?://.+') &&
+        data.platform is string && data.platform in ['youtube', 'facebook', 'tiktok', 'instagram', 'vimeo', 'direct'] &&
+        data.aspect is string && data.aspect in ['landscape', 'vertical', 'square'] &&
+        (!('videoId' in data) || (data.videoId is string && data.videoId.size() <= 128)) &&
+        (!('caption' in data) || (data.caption is string && data.caption.size() <= 1500)) &&
+        (!('thumbnailUrl' in data) || (data.thumbnailUrl is string && data.thumbnailUrl.size() <= 2000)) &&
+        (!('authorName' in data) || (data.authorName is string && data.authorName.size() <= 100)) &&
+        (!('authorEmail' in data) || (data.authorEmail is string && data.authorEmail.size() <= 150)) &&
+        data.createdAt is string && data.createdAt.size() <= 64 &&
+        (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 64));
+    }
+
+    match /blogVideos/{videoId} {
+      allow get: if isValidId(videoId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(videoId) && isValidBlogVideo(incoming());
+      allow update: if isAdmin() && isValidId(videoId) && isValidBlogVideo(incoming());
+      allow delete: if isAdmin() && isValidId(videoId);
+    }
   }
 }

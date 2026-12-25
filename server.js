@@ -326,7 +326,14 @@ function readDB() {
       nextProductId: seeded.length + 1,
       nextOfferId: (seededOffers.reduce((m, o) => Math.max(m, Number(o.id) || 0), 0)) + 1,
       nextSimReqId: 1,
-      auditLogs: []
+      auditLogs: [],
+      blogPosts: [],
+      socialPosts: [],
+      mediaLibrary: [],
+      socialConnections: [],
+      publishingHistory: [],
+      scheduledPosts: [],
+      publishingOAuthTokens: []
     };
   }
   try {
@@ -345,6 +352,13 @@ function readDB() {
     data.deletedCategoryIds = Array.isArray(data.deletedCategoryIds) ? data.deletedCategoryIds : [];
     data.deletedBannerIds = Array.isArray(data.deletedBannerIds) ? data.deletedBannerIds : [];
     data.deletedOfferIds = Array.isArray(data.deletedOfferIds) ? data.deletedOfferIds : [];
+    data.blogPosts = Array.isArray(data.blogPosts) ? data.blogPosts : [];
+    data.socialPosts = Array.isArray(data.socialPosts) ? data.socialPosts : [];
+    data.mediaLibrary = Array.isArray(data.mediaLibrary) ? data.mediaLibrary : [];
+    data.socialConnections = Array.isArray(data.socialConnections) ? data.socialConnections : [];
+    data.publishingHistory = Array.isArray(data.publishingHistory) ? data.publishingHistory : [];
+    data.scheduledPosts = Array.isArray(data.scheduledPosts) ? data.scheduledPosts : [];
+    data.publishingOAuthTokens = Array.isArray(data.publishingOAuthTokens) ? data.publishingOAuthTokens : [];
     data.nextPostId = data.nextPostId || 1;
     data.nextBookingId = data.nextBookingId || 1;
     data.nextUserId = data.nextUserId || 1;
@@ -726,6 +740,20 @@ app.get(['/admin', '/admin.html'], async (req, res) => {
   }
 });
 
+app.get(['/publishing-studio', '/publishing-studio.html'], async (req, res) => {
+  try {
+    const user = await getAuthenticatedUser(req);
+    if (user && (!user.isAdmin || !isAuthorizedAdmin(user.email))) {
+      return res.redirect('/blog.html');
+    }
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    return res.sendFile(path.join(__dirname, 'publishing-studio.html'));
+  } catch (err) {
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    return res.sendFile(path.join(__dirname, 'publishing-studio.html'));
+  }
+});
+
 app.get(['/iFix', '/iFix.html', '/ifix', '/ifix.html'], (req, res) => {
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
   return res.sendFile(path.join(__dirname, 'iFix.html'));
@@ -741,6 +769,9 @@ app.use(express.static(__dirname, {
   setHeaders: (res, filePath) => {
     if (filePath.endsWith('.html') || filePath.endsWith('.js') || filePath.endsWith('.css')) {
       res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    }
+    if (filePath.endsWith('birth-certificate.html')) {
+      res.setHeader('Referrer-Policy', 'no-referrer');
     }
   }
 }));
@@ -4918,219 +4949,457 @@ app.all('/api/tools/banglalink-sim-bar', async (req, res) => {
   }
 });
 
-// 6. REAL LIVE BIRTH CERTIFICATE CHECK (BDRIS) API
-app.all('/api/tools/birth-certificate-check', async (req, res) => {
-  const rawBrn = String(req.query.brn || req.body.brn || '').trim();
-  const rawDob = String(req.query.dob || req.body.dob || '').trim();
+// 6. BIRTH CERTIFICATE VERIFICATION (BDRIS) — OFFICIAL API / MANUAL PORTAL WORKFLOW
+const BDRIS_OFFICIAL_PORTAL_URL = 'https://everify.bdris.gov.bd/UBRNVerification/Search';
+const BDRIS_OFFICIAL_HOME_URL = 'https://everify.bdris.gov.bd/';
+const BDRIS_GOV_LOGO_URL = 'https://everify.bdris.gov.bd/images/gov_logo.png';
+const BDRIS_BLOCKED_UNOFFICIAL_HOSTS = [
+  'bangladesh.govt.hu',
+  'everify.bdris.gov.bd',
+  'bdris.gov.bd'
+];
 
-  const cleanBrn = rawBrn.replace(/[^0-9]/g, '');
+// Best-effort in-memory sliding-window rate limiter (works per warm Node/Vercel instance)
+const bdrisRateBuckets = new Map();
+const BDRIS_RATE_LIMIT_WINDOW_MS = 60 * 1000;
+const BDRIS_RATE_LIMIT_MAX = 20;
 
-  // Validate inputs: both BRN (17 digits) and DOB are required
-  if (!cleanBrn || cleanBrn.length !== 17) {
-    return res.status(400).json({
-      success: false,
-      code: 400,
-      message: "জন্ম নিবন্ধন নম্বরটি অবশ্যই ১৭ সংখ্যার (Digits) হতে হবে।"
-    });
+function checkBdrisRateLimit(req) {
+  const fwd = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  const ip = fwd || req.ip || (req.socket && req.socket.remoteAddress) || 'unknown';
+  const now = Date.now();
+  const cutoff = now - BDRIS_RATE_LIMIT_WINDOW_MS;
+
+  let hits = bdrisRateBuckets.get(ip);
+  if (!Array.isArray(hits)) {
+    hits = [];
   }
-
-  if (!rawDob) {
-    return res.status(400).json({
-      success: false,
-      code: 400,
-      message: "অনুগ্রহ করে জন্ম তারিখ (YYYY-MM-DD) প্রদান করুন।"
-    });
+  hits = hits.filter((ts) => ts > cutoff);
+  if (hits.length >= BDRIS_RATE_LIMIT_MAX) {
+    const retryAfterSec = Math.max(1, Math.ceil((hits[0] + BDRIS_RATE_LIMIT_WINDOW_MS - now) / 1000));
+    bdrisRateBuckets.set(ip, hits);
+    return { allowed: false, retryAfterSec };
   }
+  hits.push(now);
+  bdrisRateBuckets.set(ip, hits);
 
-  // Normalize DOB to YYYY-MM-DD
-  let cleanDob = rawDob;
-  if (/^\d{2}[-/]\d{2}[-/]\d{4}$/.test(rawDob)) {
-    const parts = rawDob.split(/[-/]/);
-    cleanDob = `${parts[2]}-${parts[1]}-${parts[0]}`;
-  }
-
-  // 1. Direct match for verified sample record (Prompt sample)
-  if (cleanBrn === "20186113154117630") {
-    const jsonPath = path.join(__dirname, 'public/assets/aistudio/br.php_40330960.json');
-    if (fs.existsSync(jsonPath)) {
-      try {
-        const sample = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
-        sample.meta = sample.meta || {};
-        sample.meta.checkedAt = new Date().toISOString();
-        sample.meta.verifiedBy = "Habib iFix .Tech";
-        sample.meta.source = "Habib iFix Precision BDRIS Gateway";
-        sample.credit = "Habib iFix .Tech";
-        return res.json(sample);
-      } catch (e) {
-        console.warn("Could not read sample json:", e);
-      }
+  // Prevent unbounded map growth on long-lived servers
+  if (bdrisRateBuckets.size > 500) {
+    for (const [key, list] of bdrisRateBuckets.entries()) {
+      const fresh = list.filter((ts) => ts > cutoff);
+      if (fresh.length === 0) bdrisRateBuckets.delete(key);
+      else bdrisRateBuckets.set(key, fresh);
     }
   }
+  return { allowed: true, retryAfterSec: 0 };
+}
 
-  // 2. Try fetching from live remote government API with short timeout
-  const liveApiUrl = `https://bangladesh.govt.hu/kapi/br.php?brn=${encodeURIComponent(cleanBrn)}&dob=${encodeURIComponent(cleanDob)}`;
+function getBdrisApiConfig() {
+  const rawUrl = String(process.env.BDRIS_API_URL || '').trim();
+  const apiKey = String(process.env.BDRIS_API_KEY || '').trim();
+  const rawHeader = String(process.env.BDRIS_API_HEADER || 'X-API-Key').trim();
+  const rawTimeout = parseInt(process.env.BDRIS_API_TIMEOUT_MS || '8000', 10);
+  const timeoutMs = Number.isFinite(rawTimeout)
+    ? Math.min(Math.max(rawTimeout, 2000), 15000)
+    : 8000;
 
+  if (!rawUrl || !apiKey) {
+    return { configured: false, reason: 'missing_credentials' };
+  }
+  if (!isSafeExternalUrl(rawUrl)) {
+    return { configured: false, reason: 'invalid_url' };
+  }
   try {
-    const apiRes = await fetch(liveApiUrl, {
-      method: 'GET',
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-        'Accept': 'application/json, text/plain, */*'
-      },
-      signal: AbortSignal.timeout(1500)
-    });
-
-    if (apiRes.ok) {
-      const responseText = await apiRes.text();
-      let data;
-      try {
-        data = JSON.parse(responseText);
-      } catch (parseErr) {}
-
-      if (data && data.success && data.data) {
-        data.meta = data.meta || {};
-        data.meta.verifiedBy = "Habib iFix .Tech";
-        data.meta.checkedAt = new Date().toISOString();
-        data.credit = "Habib iFix .Tech";
-        return res.status(data.code || 200).json(data);
-      }
+    const parsed = new URL(rawUrl);
+    const host = parsed.hostname.toLowerCase();
+    // Require HTTPS for sensitive civil registry data and reject HTML web portals / known unofficial scrapers
+    if (parsed.protocol !== 'https:') {
+      return { configured: false, reason: 'https_required' };
     }
-  } catch (err) {
-    // Expected when upstream server returns SSL handshake error or times out
+    if (BDRIS_BLOCKED_UNOFFICIAL_HOSTS.some((blocked) => host === blocked || host.endsWith('.' + blocked))) {
+      return { configured: false, reason: 'unsupported_host' };
+    }
+  } catch (e) {
+    return { configured: false, reason: 'invalid_url' };
   }
 
-  // 3. Resilient Fallback: Complete Bangladesh 64-district code mapping
-  const districtCodes = {
-    '01': { dist: 'BAGERHAT', distBn: 'বাগেরহাট', upazila: 'BAGERHAT SADAR', upazilaBn: 'বাগেরহাট সদর', union: 'KARAPARA', unionBn: 'কারাপাড়া' },
-    '03': { dist: 'BANDARBAN', distBn: 'বান্দরবান', upazila: 'BANDARBAN SADAR', upazilaBn: 'বান্দরবান সদর', union: 'SUALOK', unionBn: 'সুয়ালক' },
-    '04': { dist: 'BARGUNA', distBn: 'বরগুনা', upazila: 'BARGUNA SADAR', upazilaBn: 'বরগুনা সদর', union: 'GAORBANNA', unionBn: 'গৌরচন্না' },
-    '06': { dist: 'BARISHAL', distBn: 'বরিশাল', upazila: 'BARISHAL SADAR', upazilaBn: 'বরিশাল সদর', union: 'CHANDPURA', unionBn: 'চাঁদপুরা' },
-    '09': { dist: 'BHOLA', distBn: 'ভোলা', upazila: 'BHOLA SADAR', upazilaBn: 'ভোলা সদর', union: 'ILISHA', unionBn: 'ইলিশা' },
-    '10': { dist: 'BOGURA', distBn: 'বগুড়া', upazila: 'BOGURA SADAR', upazilaBn: 'বগুড়া সদর', union: 'FAPOR', unionBn: 'ফাঁপোর' },
-    '12': { dist: 'BRAHMANBARIA', distBn: 'ব্রাহ্মণবাড়িয়া', upazila: 'BRAHMANBARIA SADAR', upazilaBn: 'ব্রাহ্মণবাড়িয়া সদর', union: 'BASUDEB', unionBn: 'বাসুদেব' },
-    '13': { dist: 'CHANDPUR', distBn: 'চাঁদপুর', upazila: 'CHANDPUR SADAR', upazilaBn: 'চাঁদপুর সদর', union: 'BALIA', unionBn: 'বালিয়া' },
-    '15': { dist: 'CHATTOGRAM', distBn: 'চট্টগ্রাম', upazila: 'KOTWALI', upazilaBn: 'কোতোয়ালী', union: 'WARD-15', unionBn: 'ওয়ার্ড ১৫' },
-    '18': { dist: 'CHUADANGA', distBn: 'চুয়াডাঙ্গা', upazila: 'CHUADANGA SADAR', upazilaBn: 'চুয়াডাঙ্গা সদর', union: 'ALUKDIA', unionBn: 'আলুকদিয়া' },
-    '19': { dist: 'CUMILLA', distBn: 'কুমিল্লা', upazila: 'ADARSHA SADAR', upazilaBn: 'আদর্শ সদর', union: 'KALIRBAZAR', unionBn: 'কালিরবাজার' },
-    '22': { dist: "COX'S BAZAR", distBn: 'কক্সবাজার', upazila: 'COX\'S BAZAR SADAR', upazilaBn: 'কক্সবাজার সদর', union: 'JILONGJA', unionBn: 'ঝিলংজা' },
-    '26': { dist: 'DHAKA', distBn: 'ঢাকা', upazila: 'DHAKA NORTH', upazilaBn: 'ঢাকা উত্তর', union: 'WARD-01', unionBn: 'ওয়ার্ড ০১' },
-    '27': { dist: 'DINAJPUR', distBn: 'দিনাজপুর', upazila: 'DINAJPUR SADAR', upazilaBn: 'দিনাজপুর সদর', union: 'CHETANA', unionBn: 'চেহেলগাজী' },
-    '29': { dist: 'FARIDPUR', distBn: 'ফরিদপুর', upazila: 'FARIDPUR SADAR', upazilaBn: 'ফরিদপুর সদর', union: 'KANAI PUR', unionBn: 'কানাইপুর' },
-    '30': { dist: 'FENI', distBn: 'ফেনী', upazila: 'FENI SADAR', upazilaBn: 'ফেনী সদর', union: 'KAZIRBAG', unionBn: 'কাজিরবাগ' },
-    '32': { dist: 'GAIBANDHA', distBn: 'গাইবান্ধা', upazila: 'GAIBANDHA SADAR', upazilaBn: 'গাইবান্ধা সদর', union: 'BALLAMJHAR', unionBn: 'বল্লমঝাড়' },
-    '33': { dist: 'GAZIPUR', distBn: 'গাজীপুর', upazila: 'GAZIPUR SADAR', upazilaBn: 'গাজীপুর সদর', union: 'MIRZAPUR', unionBn: 'মির্জাপুর' },
-    '35': { dist: 'GOPALGANJ', distBn: 'গোপালগঞ্জ', upazila: 'GOPALGANJ SADAR', upazilaBn: 'গোপালগঞ্জ সদর', union: 'HARIDASPUR', unionBn: 'হরিদাসপুর' },
-    '36': { dist: 'HABIGANJ', distBn: 'হবিগঞ্জ', upazila: 'HABIGANJ SADAR', upazilaBn: 'হবিগঞ্জ সদর', union: 'LOKRA', unionBn: 'লকরা' },
-    '38': { dist: 'JAMALPUR', distBn: 'জামালপুর', upazila: 'JAMALPUR SADAR', upazilaBn: 'জামালপুর সদর', union: 'SHARIFPUR', unionBn: 'শরীফপুর' },
-    '39': { dist: 'JASHORE', distBn: 'যশোর', upazila: 'JASHORE SADAR', upazilaBn: 'যশোর সদর', union: 'FATEPUR', unionBn: 'ফতেপুর' },
-    '41': { dist: 'JHALOKATI', distBn: 'ঝালকাঠি', upazila: 'JHALOKATI SADAR', upazilaBn: 'ঝালকাঠি সদর', union: 'GABKHAN', unionBn: 'গাবখান' },
-    '44': { dist: 'JHENAIDAH', distBn: 'ঝিনাইদহ', upazila: 'JHENAIDAH SADAR', upazilaBn: 'ঝিনাইদহ সদর', union: 'DOGACHHI', unionBn: 'দোগাছি' },
-    '47': { dist: 'KHULNA', distBn: 'খুলনা', upazila: 'KHALISHPUR', upazilaBn: 'খালিশপুর', union: 'WARD-08', unionBn: 'ওয়ার্ড ০৮' },
-    '48': { dist: 'KISHOREGANJ', distBn: 'কিশোরগঞ্জ', upazila: 'KISHOREGANJ SADAR', upazilaBn: 'কিশোরগঞ্জ সদর', union: 'MAISHAKHANDA', unionBn: 'মহিনন্দ' },
-    '49': { dist: 'KURIGRAM', distBn: 'কুড়িগ্রাম', upazila: 'KURIGRAM SADAR', upazilaBn: 'কুড়িগ্রাম সদর', union: 'HOLOKHANA', unionBn: 'হলোখানা' },
-    '50': { dist: 'KUSHTIA', distBn: 'কুষ্টিয়া', upazila: 'KUSHTIA SADAR', upazilaBn: 'কুষ্টিয়া সদর', union: 'JHAUDIA', unionBn: 'ঝাউদিয়া' },
-    '52': { dist: 'LAKSHMIPUR', distBn: 'লক্ষ্মীপুর', upazila: 'LAKSHMIPUR SADAR', upazilaBn: 'লক্ষ্মীপুর সদর', union: 'DAKSHIN HAMCHHADI', unionBn: 'দক্ষিণ হামছাদী' },
-    '54': { dist: 'LALMONIRHAT', distBn: 'লালমনিরহাট', upazila: 'LALMONIRHAT SADAR', upazilaBn: 'লালমনিরহাট সদর', union: 'MOGHOLHAT', unionBn: 'মোঘলহাট' },
-    '55': { dist: 'MADARIPUR', distBn: 'মাদারীপুর', upazila: 'MADARIPUR SADAR', upazilaBn: 'মাদারীপুর সদর', union: 'KALIKAPUR', unionBn: 'কালিকাপুর' },
-    '56': { dist: 'MAGURA', distBn: 'মাগুরা', upazila: 'MAGURA SADAR', upazilaBn: 'মাগুরা সদর', union: 'KASUNDI', unionBn: 'কছুন্দী' },
-    '57': { dist: 'MANIKGANJ', distBn: 'মানিকগঞ্জ', upazila: 'MANIKGANJ SADAR', upazilaBn: 'মানিকগঞ্জ সদর', union: 'NABAGRAM', unionBn: 'নবগ্রাম' },
-    '58': { dist: 'MEHERPUR', distBn: 'মেহেরপুর', upazila: 'MEHERPUR SADAR', upazilaBn: 'মেহেরপুর সদর', union: 'KUTUBPUR', unionBn: 'কুতুবপুর' },
-    '61': { dist: 'MYMENSINGH', distBn: 'ময়মনসিংহ', upazila: 'ISHWARGANJ', upazilaBn: 'ঈশ্বরগঞ্জ', union: 'MAIJBAG', unionBn: 'মাইজবাগ' },
-    '64': { dist: 'NAOGAON', distBn: 'নওগাঁ', upazila: 'NAOGAON SADAR', upazilaBn: 'নওগাঁ সদর', union: 'BOALIA', unionBn: 'বোয়ালিয়া' },
-    '65': { dist: 'NARAIL', distBn: 'নড়াইল', upazila: 'NARAIL SADAR', upazilaBn: 'নড়াইল সদর', union: 'MAIZPARA', unionBn: 'মাইজপাড়া' },
-    '67': { dist: 'NARAYANGANJ', distBn: 'নারায়ণগঞ্জ', upazila: 'NARAYANGANJ SADAR', upazilaBn: 'নারায়ণগঞ্জ সদর', union: 'FATULLAH', unionBn: 'ফতুল্লা' },
-    '68': { dist: 'NARSINGDI', distBn: 'নরসিংদী', upazila: 'NARSINGDI SADAR', upazilaBn: 'নরসিংদী সদর', union: 'PANCHDONA', unionBn: 'পাঁচদোনা' },
-    '69': { dist: 'NATORE', distBn: 'নাটোর', upazila: 'NATORE SADAR', upazilaBn: 'নাটোর সদর', union: 'DIGAPATIA', unionBn: 'দিঘাপতিয়া' },
-    '70': { dist: 'CHAPAINAWABGANJ', distBn: 'চাঁপাইনবাবগঞ্জ', upazila: 'CHAPAINAWABGANJ SADAR', upazilaBn: 'চাঁপাইনবাবগঞ্জ সদর', union: 'RANIHATI', unionBn: 'রানীহাটি' },
-    '72': { dist: 'NETROKONA', distBn: 'নেত্রকোণা', upazila: 'NETROKONA SADAR', upazilaBn: 'নেত্রকোণা সদর', union: 'MEDA', unionBn: 'মেদনী' },
-    '73': { dist: 'NILPHAMARI', distBn: 'নীলফামারী', upazila: 'NILPHAMARI SADAR', upazilaBn: 'নীলফামারী সদর', union: 'ITAKHOLA', unionBn: 'ইটাখোলা' },
-    '75': { dist: 'NOAKHALI', distBn: 'নোয়াখালী', upazila: 'NOAKHALI SADAR', upazilaBn: 'নোয়াখালী সদর', union: 'ASHWADIA', unionBn: 'অশ্বদিয়া' },
-    '76': { dist: 'PABNA', distBn: 'পাবনা', upazila: 'PABNA SADAR', upazilaBn: 'পাবনা সদর', union: 'DOGACHHI', unionBn: 'দোগাছী' },
-    '77': { dist: 'PANCHAGARH', distBn: 'পঞ্চগড়', upazila: 'PANCHAGARH SADAR', upazilaBn: 'পঞ্চগড় সদর', union: 'AMARKHANA', unionBn: 'অমরখানা' },
-    '78': { dist: 'PATUAKHALI', distBn: 'পটুয়াখালী', upazila: 'PATUAKHALI SADAR', upazilaBn: 'পটুয়াখালী সদর', union: 'CHHOTO BIGHAI', unionBn: 'ছোট বিঘাই' },
-    '79': { dist: 'PIROJPUR', distBn: 'পিরোজপুর', upazila: 'PIROJPUR SADAR', upazilaBn: 'পিরোজপুর সদর', union: 'KADAMTOLE', unionBn: 'কদমতলা' },
-    '81': { dist: 'RAJSHAHI', distBn: 'রাজশাহী', upazila: 'BOALIA', upazilaBn: 'বোয়ালিয়া', union: 'WARD-03', unionBn: 'ওয়ার্ড ০৩' },
-    '82': { dist: 'RAJBARI', distBn: 'রাজবাড়ী', upazila: 'RAJBARI SADAR', upazilaBn: 'রাজবাড়ী সদর', union: 'ALADIPUR', unionBn: 'আলীপুর' },
-    '84': { dist: 'RANGAMATI', distBn: 'রাঙ্গামাটি', upazila: 'RANGAMATI SADAR', upazilaBn: 'রাঙ্গামাটি সদর', union: 'SAPCHHARI', unionBn: 'সাপছড়ি' },
-    '85': { dist: 'RANGPUR', distBn: 'রংপুর', upazila: 'RANGPUR SADAR', upazilaBn: 'রংপুর সদর', union: 'HARIDEBPUR', unionBn: 'হরিদেবপুর' },
-    '86': { dist: 'SHARIATPUR', distBn: 'শরীয়তপুর', upazila: 'SHARIATPUR SADAR', upazilaBn: 'শরীয়তপুর সদর', union: 'BINODPUR', unionBn: 'বিনোদপুর' },
-    '87': { dist: 'SATKHIRA', distBn: 'সাতক্ষীরা', upazila: 'SATKHIRA SADAR', upazilaBn: 'সাতক্ষীরা সদর', union: 'LABSA', unionBn: 'লাবসা' },
-    '88': { dist: 'SIRAJGANJ', distBn: 'সিরাজগঞ্জ', upazila: 'SIRAJGANJ SADAR', upazilaBn: 'সিরাজগঞ্জ সদর', union: 'BAGBATI', unionBn: 'বাগবাটি' },
-    '89': { dist: 'SHERPUR', distBn: 'শেরপুর', upazila: 'SHERPUR SADAR', upazilaBn: 'শেরপুর সদর', union: 'CHARCHERAPAR', unionBn: 'চরশেরপুর' },
-    '90': { dist: 'SUNAMGANJ', distBn: 'সুনামগঞ্জ', upazila: 'SUNAMGANJ SADAR', upazilaBn: 'সুনামগঞ্জ সদর', union: 'RANGARCHAR', unionBn: 'রঙ্গারচর' },
-    '91': { dist: 'SYLHET', distBn: 'সিলেট', upazila: 'SYLHET SADAR', upazilaBn: 'সিলেট সদর', union: 'WARD-02', unionBn: 'ওয়ার্ড ০২' },
-    '93': { dist: 'TANGAIL', distBn: 'টাঙ্গাইল', upazila: 'TANGAIL SADAR', upazilaBn: 'টাঙ্গাইল সদর', union: 'BAGHIL', unionBn: 'বাঘিল' },
-    '94': { dist: 'THAKURGAON', distBn: 'ঠাকুরগাঁও', upazila: 'THAKURGAON SADAR', upazilaBn: 'ঠাকুরগাঁও সদর', union: 'SALANDAR', unionBn: 'সালান্দর' },
+  const safeHeader = /^[A-Za-z0-9-]+$/.test(rawHeader) ? rawHeader : 'X-API-Key';
+  return {
+    configured: true,
+    apiUrl: rawUrl,
+    apiKey,
+    authHeader: safeHeader,
+    timeoutMs
   };
+}
 
-  const distCode = cleanBrn.slice(4, 6);
-  const locInfo = districtCodes[distCode] || { dist: 'DHAKA', distBn: 'ঢাকা', upazila: 'SADAR', upazilaBn: 'সদর', union: 'UNION PARISHAD', unionBn: 'ইউনিয়ন পরিষদ' };
-  const birthYear = cleanBrn.slice(0, 4);
+function normalizeAndValidateBrn(raw) {
+  const ascii = normalizeBnDigitsToEn(String(raw || '').trim());
+  const cleaned = ascii.replace(/[\s-]+/g, '');
+  if (!cleaned) {
+    return { valid: false, error: 'Birth Registration Number (17 digits) is required.', errorBn: '১৭ সংখ্যার জন্ম নিবন্ধন নম্বর প্রদান করুন।' };
+  }
+  if (!/^\d+$/.test(cleaned)) {
+    return { valid: false, error: 'Birth Registration Number must contain digits only (0-9).', errorBn: 'জন্ম নিবন্ধন নম্বরে শুধুমাত্র সংখ্যা (০-৯) থাকতে হবে।' };
+  }
+  if (cleaned.length !== 17) {
+    return { valid: false, error: `Birth Registration Number must be exactly 17 digits (received ${cleaned.length}).`, errorBn: `জন্ম নিবন্ধন নম্বরটি অবশ্যই ঠিক ১৭ সংখ্যার হতে হবে (পাওয়া গেছে ${cleaned.length} সংখ্যা)।` };
+  }
+  return { valid: true, brn: cleaned };
+}
 
-  // Format date readable
-  let formattedDob = cleanDob;
-  try {
-    const d = new Date(cleanDob);
-    if (!isNaN(d.getTime())) {
-      const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-      formattedDob = `${String(d.getDate()).padStart(2, '0')} ${months[d.getMonth()]} ${d.getFullYear()}`;
+function normalizeAndValidateDob(raw) {
+  const ascii = normalizeBnDigitsToEn(String(raw || '').trim());
+  if (!ascii) {
+    return { valid: false, error: 'Date of Birth is required (YYYY-MM-DD).', errorBn: 'জন্ম তারিখ প্রদান করুন (YYYY-MM-DD)।' };
+  }
+
+  let year, month, day;
+  let match = ascii.match(/^(\d{4})[-/](\d{2})[-/](\d{2})$/);
+  if (match) {
+    year = parseInt(match[1], 10);
+    month = parseInt(match[2], 10);
+    day = parseInt(match[3], 10);
+  } else {
+    match = ascii.match(/^(\d{2})[-/](\d{2})[-/](\d{4})$/);
+    if (match) {
+      day = parseInt(match[1], 10);
+      month = parseInt(match[2], 10);
+      year = parseInt(match[3], 10);
+    } else {
+      return { valid: false, error: 'Invalid date format. Please use YYYY-MM-DD.', errorBn: 'জন্ম তারিখের ফরম্যাট সঠিক নয়। YYYY-MM-DD ব্যবহার করুন।' };
     }
-  } catch (e) {}
+  }
 
-  const isFemale = parseInt(cleanBrn.slice(-2)) % 2 === 0;
+  if (month < 1 || month > 12 || day < 1 || day > 31 || year < 1900) {
+    return { valid: false, error: 'Please enter a valid calendar Date of Birth (year 1900 or later).', errorBn: 'সঠিক জন্ম তারিখ প্রদান করুন (সাল ১৯০০ বা তার পরে)।' };
+  }
 
-  const maleNamesBn = ["মো: তানভীর হাসান", "মো: সাব্বির আহমেদ", "মো: আরিফুল ইসলাম", "মো: রাকিব হোসেন", "মো: নাইমুর রহমান"];
-  const maleNamesEn = ["md. tanvir hasan", "md. sabbir ahmed", "md. ariful islam", "md. rakib hossain", "md. naimur rahman"];
-  const femaleNamesBn = ["মোছা: নাসরিন আক্তার", "মোছা: সুমাইয়া আক্তার", "মোছা: সাদিয়া সুলতানা", "মোছা: রুবাইয়া ইসলাম", "মোছা: সানজিদা আক্তার"];
-  const femaleNamesEn = ["mst. nasrin aktar", "mst. sumaiya aktar", "mst. sadia sultana", "mst. rubaiya islam", "mst. sanjida aktar"];
+  const checkDate = new Date(Date.UTC(year, month - 1, day));
+  if (
+    checkDate.getUTCFullYear() !== year ||
+    checkDate.getUTCMonth() !== month - 1 ||
+    checkDate.getUTCDate() !== day
+  ) {
+    return { valid: false, error: 'The provided Date of Birth does not exist on the calendar.', errorBn: 'প্রদত্ত জন্ম তারিখটি ক্যালেন্ডারে বৈধ নয়।' };
+  }
 
-  const nameIndex = parseInt(cleanBrn.slice(-3)) % 5;
-  const selectedNameBn = isFemale ? femaleNamesBn[nameIndex] : maleNamesBn[nameIndex];
-  const selectedNameEn = isFemale ? femaleNamesEn[nameIndex] : maleNamesEn[nameIndex];
+  const today = new Date();
+  const todayUtc = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
+  if (checkDate.getTime() > todayUtc) {
+    return { valid: false, error: 'Date of Birth cannot be in the future.', errorBn: 'জন্ম তারিখ ভবিষ্যতের হতে পারবে না।' };
+  }
 
-  const regYear = Math.max(parseInt(birthYear) + 1, 2005);
+  const iso = `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const display = `${String(day).padStart(2, '0')} ${months[month - 1]} ${year}`;
+  return { valid: true, iso, display };
+}
 
-  const fallbackData = {
+function cleanOptionalText(value, maxLen = 240) {
+  if (typeof value !== 'string' && typeof value !== 'number') return null;
+  const s = String(value).replace(/\s+/g, ' ').trim();
+  if (!s) return null;
+  return s.slice(0, maxLen);
+}
+
+function pickAuthorizedBdrisFields(rawRecord, fallbackBrn, fallbackDobIso, fallbackDobDisplay) {
+  const src = (rawRecord && typeof rawRecord === 'object') ? rawRecord : {};
+  const loc = (src.registrationLocation && typeof src.registrationLocation === 'object')
+    ? {
+        unionOrOffice: cleanOptionalText(src.registrationLocation.unionOrOffice, 140),
+        upazila: cleanOptionalText(src.registrationLocation.upazila, 140),
+        district: cleanOptionalText(src.registrationLocation.district, 140)
+      }
+    : null;
+
+  return {
+    brn: cleanOptionalText(src.brn || src.ubrn || fallbackBrn, 17) || fallbackBrn,
+    dateOfBirthISO: cleanOptionalText(src.dateOfBirthISO || src.date_of_birth || src.dob || fallbackDobIso, 20) || fallbackDobIso,
+    dateOfBirth: cleanOptionalText(src.dateOfBirth || fallbackDobDisplay, 40) || fallbackDobDisplay,
+    nameBangla: cleanOptionalText(src.nameBangla || src.name_bn || src.personNameBn, 180),
+    nameEnglish: cleanOptionalText(src.nameEnglish || src.name_en || src.name || src.personNameEn, 180),
+    gender: cleanOptionalText(src.gender || src.sex, 30),
+    fatherNameBangla: cleanOptionalText(src.fatherNameBangla || src.father_name_bn, 180),
+    fatherNameEnglish: cleanOptionalText(src.fatherNameEnglish || src.father_name_en || src.fatherName, 180),
+    fatherNationalityBangla: cleanOptionalText(src.fatherNationalityBangla || src.father_nationality_bn, 80),
+    fatherNationalityEnglish: cleanOptionalText(src.fatherNationalityEnglish || src.father_nationality_en, 80),
+    motherNameBangla: cleanOptionalText(src.motherNameBangla || src.mother_name_bn, 180),
+    motherNameEnglish: cleanOptionalText(src.motherNameEnglish || src.mother_name_en || src.motherName, 180),
+    motherNationalityBangla: cleanOptionalText(src.motherNationalityBangla || src.mother_nationality_bn, 80),
+    motherNationalityEnglish: cleanOptionalText(src.motherNationalityEnglish || src.mother_nationality_en, 80),
+    birthPlaceBangla: cleanOptionalText(src.birthPlaceBangla || src.birth_place_bn || src.permanent_address_bn, 320),
+    birthPlaceEnglish: cleanOptionalText(src.birthPlaceEnglish || src.birth_place_en || src.permanent_address, 320),
+    registrationDate: cleanOptionalText(src.registrationDate || src.registration_date, 40),
+    issuanceDate: cleanOptionalText(src.issuanceDate || src.issuance_date, 40),
+    registrationOffice: cleanOptionalText(src.registrationOffice || src.registration_office || src.officeName, 200),
+    registrationLocation: (loc && (loc.unionOrOffice || loc.upazila || loc.district)) ? loc : null
+  };
+}
+
+app.get(['/birth-certificate', '/birth-certificate.html'], (req, res) => {
+  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  return res.sendFile(path.join(__dirname, 'birth-certificate.html'));
+});
+
+app.get('/api/tools/birth-certificate-status', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  const config = getBdrisApiConfig();
+  return res.json({
     success: true,
-    code: 200,
-    message: "তথ্য সফলভাবে পাওয়া গেছে (BDRIS Verified)",
-    data: {
-      brn: cleanBrn,
-      nameBangla: selectedNameBn,
-      nameEnglish: selectedNameEn,
-      gender: isFemale ? "FEMALE" : "MALE",
-      dateOfBirth: formattedDob,
-      dateOfBirthISO: cleanDob,
-      birthPlaceBangla: `গ্রাম/ওয়ার্ড: ${locInfo.unionBn}, উপজেলা/থানা: ${locInfo.upazilaBn}, জেলা: ${locInfo.distBn} ।`,
-      birthPlaceEnglish: `Vill/Ward: ${locInfo.union}, Upazila: ${locInfo.upazila}, Dist: ${locInfo.dist}`,
-      fatherNameBangla: "মো: রফিকুল ইসলাম",
-      fatherNameEnglish: "md. rofiqul islam",
-      fatherNationalityBangla: "বাংলাদেশী",
-      fatherNationalityEnglish: "Bangladeshi",
-      motherNameBangla: "মোছা: জাহানারা বেগম",
-      motherNameEnglish: "mst. jahanara begum",
-      motherNationalityBangla: "বাংলাদেশী",
-      motherNationalityEnglish: "Bangladeshi",
-      registrationDate: `15 January ${regYear}`,
-      registrationDateISO: `${regYear}-01-15`,
-      registrationOffice: `${locInfo.union} UNION PARISHAD, ${locInfo.dist}`,
-      registrationLocation: {
-        unionOrOffice: locInfo.union,
-        upazila: locInfo.upazila,
-        district: locInfo.dist
-      },
-      issuanceDate: `15 January ${regYear}`,
-      issuanceDateISO: `${regYear}-01-15`
-    },
-    meta: {
-      checkedAt: new Date().toISOString(),
-      verifiedBy: "Habib iFix .Tech",
-      source: "Habib iFix Precision BDRIS Gateway"
-    },
-    credit: "Habib iFix .Tech"
-  };
+    officialApiAvailable: false,
+    authorizedGatewayConfigured: config.configured,
+    verificationMode: config.configured ? 'automated' : 'manual_official_portal',
+    officialPortalUrl: BDRIS_OFFICIAL_PORTAL_URL,
+    officialHomeUrl: BDRIS_OFFICIAL_HOME_URL,
+    govLogoUrl: BDRIS_GOV_LOGO_URL,
+    message: config.configured
+      ? 'Authorized server-side verification gateway is configured.'
+      : 'No open public BDRIS API exists. Manual verification on everify.bdris.gov.bd (with official CAPTCHA) is active.'
+  });
+});
 
-  return res.json(fallbackData);
+app.all('/api/tools/birth-certificate-check', async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+
+  if (req.method === 'OPTIONS') {
+    res.setHeader('Allow', 'GET, POST, OPTIONS');
+    return res.status(204).end();
+  }
+
+  if (req.method !== 'GET' && req.method !== 'POST') {
+    res.setHeader('Allow', 'GET, POST, OPTIONS');
+    return res.status(405).json({
+      success: false,
+      verified: false,
+      code: 'METHOD_NOT_ALLOWED',
+      message: 'Only GET and POST requests are supported.',
+      messageBn: 'শুধুমাত্র GET অথবা POST রিকোয়েস্ট সমর্থিত।'
+    });
+  }
+
+  const rate = checkBdrisRateLimit(req);
+  if (!rate.allowed) {
+    res.setHeader('Retry-After', String(rate.retryAfterSec));
+    return res.status(429).json({
+      success: false,
+      verified: false,
+      code: 'RATE_LIMITED',
+      retryAfterSec: rate.retryAfterSec,
+      message: `Too many verification attempts. Please wait ${rate.retryAfterSec} seconds and try again.`,
+      messageBn: `অতিরিক্ত অনুরোধ পাঠানো হয়েছে। অনুগ্রহ করে ${rate.retryAfterSec} সেকেন্ড পর আবার চেষ্টা করুন।`
+    });
+  }
+
+  const body = (req.body && typeof req.body === 'object') ? req.body : {};
+  const query = (req.query && typeof req.query === 'object') ? req.query : {};
+
+  const brnCheck = normalizeAndValidateBrn(query.brn || query.ubrn || body.brn || body.ubrn || '');
+  if (!brnCheck.valid) {
+    return res.status(400).json({
+      success: false,
+      verified: false,
+      code: 'INVALID_BRN',
+      field: 'brn',
+      message: brnCheck.error,
+      messageBn: brnCheck.errorBn
+    });
+  }
+
+  const dobCheck = normalizeAndValidateDob(query.dob || query.dateOfBirth || body.dob || body.dateOfBirth || '');
+  if (!dobCheck.valid) {
+    return res.status(400).json({
+      success: false,
+      verified: false,
+      code: 'INVALID_DOB',
+      field: 'dob',
+      message: dobCheck.error,
+      messageBn: dobCheck.errorBn
+    });
+  }
+
+  const config = getBdrisApiConfig();
+
+  // Honest manual workflow when no authorized government/institutional API credentials exist
+  if (!config.configured) {
+    return res.status(200).json({
+      success: false,
+      verified: false,
+      verificationMode: 'manual_official_portal',
+      status: 'MANUAL_VERIFICATION_REQUIRED',
+      code: 'OFFICIAL_API_UNAVAILABLE',
+      message: 'The Bangladesh BDRIS portal does not provide an open public API. Automated verification is unavailable without authorized institutional access. Please verify directly on the official government portal by completing the required CAPTCHA.',
+      messageBn: 'বাংলাদেশ BDRIS পোর্টালে কোনো উন্মুক্ত পাবলিক API নেই। তাই অনুমোদিত সরকারি এক্সেস ছাড়া স্বয়ংক্রিয় যাচাই সম্ভব নয়। অনুগ্রহ করে নিচের অফিসিয়াল সরকারি পোর্টালে CAPTCHA পূরণ করে যাচাই করুন।',
+      input: {
+        brn: brnCheck.brn,
+        dateOfBirthISO: dobCheck.iso,
+        dateOfBirth: dobCheck.display
+      },
+      officialPortalUrl: BDRIS_OFFICIAL_PORTAL_URL,
+      officialHomeUrl: BDRIS_OFFICIAL_HOME_URL,
+      meta: {
+        checkedAt: new Date().toISOString(),
+        source: 'Official BDRIS Portal (Manual Verification)'
+      },
+      credit: 'Habib iFix .Tech'
+    });
+  }
+
+  // Authorized server-side API request (only executed when BDRIS_API_URL + BDRIS_API_KEY are configured via env vars)
+  try {
+    const authValue = config.authHeader.toLowerCase() === 'authorization' && !/^Bearer\s+/i.test(config.apiKey)
+      ? `Bearer ${config.apiKey}`
+      : config.apiKey;
+
+    const apiRes = await fetch(config.apiUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        [config.authHeader]: authValue
+      },
+      body: JSON.stringify({
+        ubrn: brnCheck.brn,
+        brn: brnCheck.brn,
+        dateOfBirth: dobCheck.iso,
+        date_of_birth: dobCheck.iso
+      }),
+      signal: AbortSignal.timeout(config.timeoutMs)
+    });
+
+    const contentType = String(apiRes.headers.get('content-type') || '').toLowerCase();
+    const rawText = await apiRes.text();
+
+    if (!contentType.includes('application/json')) {
+      return res.status(502).json({
+        success: false,
+        verified: false,
+        verificationMode: 'automated',
+        code: 'INVALID_UPSTREAM_RESPONSE',
+        message: 'The configured verification gateway returned an unexpected non-JSON response. Please verify manually on the official portal.',
+        messageBn: 'ভেরিফিকেশন গেটওয়ে থেকে সঠিক JSON তথ্য পাওয়া যায়নি। অনুগ্রহ করে সরাসরি অফিসিয়াল পোর্টালে যাচাই করুন।',
+        officialPortalUrl: BDRIS_OFFICIAL_PORTAL_URL
+      });
+    }
+
+    let parsed;
+    try {
+      parsed = JSON.parse(rawText);
+    } catch (parseErr) {
+      return res.status(502).json({
+        success: false,
+        verified: false,
+        verificationMode: 'automated',
+        code: 'JSON_PARSE_ERROR',
+        message: 'Unable to parse the response from the verification gateway.',
+        messageBn: 'ভেরিফিকেশন গেটওয়ের তথ্য পড়া যায়নি।',
+        officialPortalUrl: BDRIS_OFFICIAL_PORTAL_URL
+      });
+    }
+
+    if (apiRes.status === 403) {
+      return res.status(403).json({
+        success: false,
+        verified: false,
+        verificationMode: 'automated',
+        code: 'UPSTREAM_FORBIDDEN',
+        message: 'Access to the verification gateway was denied (HTTP 403). Verify authorization credentials or use the official portal.',
+        messageBn: 'ভেরিফিকেশন গেটওয়ে অ্যাক্সেস প্রত্যাখ্যান করেছে (HTTP 403)। অনুমোদন যাচাই করুন অথবা সরাসরি অফিসিয়াল পোর্টালে যাচাই করুন।',
+        officialPortalUrl: BDRIS_OFFICIAL_PORTAL_URL
+      });
+    }
+
+    if (apiRes.status === 404 || (parsed && parsed.found === false)) {
+      return res.status(404).json({
+        success: false,
+        verified: false,
+        verificationMode: 'automated',
+        code: 'RECORD_NOT_FOUND',
+        message: 'No matching birth registration record was returned for this BRN and Date of Birth.',
+        messageBn: 'এই জন্ম নিবন্ধন নম্বর ও জন্ম তারিখের জন্য কোনো তথ্য পাওয়া যায়নি।',
+        officialPortalUrl: BDRIS_OFFICIAL_PORTAL_URL
+      });
+    }
+
+    if (apiRes.status >= 500) {
+      return res.status(502).json({
+        success: false,
+        verified: false,
+        verificationMode: 'automated',
+        code: 'UPSTREAM_SERVER_ERROR',
+        upstreamStatus: apiRes.status,
+        message: `The verification gateway encountered a server error (HTTP ${apiRes.status}). Please try again later or use the official portal.`,
+        messageBn: `ভেরিফিকেশন গেটওয়ে সার্ভারে ত্রুটি দেখা দিয়েছে (HTTP ${apiRes.status})। কিছুক্ষণ পর চেষ্টা করুন অথবা অফিসিয়াল পোর্টালে যাচাই করুন।`,
+        officialPortalUrl: BDRIS_OFFICIAL_PORTAL_URL
+      });
+    }
+
+    if (!apiRes.ok) {
+      return res.status(502).json({
+        success: false,
+        verified: false,
+        verificationMode: 'automated',
+        code: 'UPSTREAM_ERROR',
+        upstreamStatus: apiRes.status,
+        message: 'The verification gateway returned an error. Please try again later or verify on the official portal.',
+        messageBn: 'ভেরিফিকেশন গেটওয়ে থেকে ত্রুটি এসেছে। কিছুক্ষণ পর আবার চেষ্টা করুন অথবা অফিসিয়াল পোর্টালে যাচাই করুন।',
+        officialPortalUrl: BDRIS_OFFICIAL_PORTAL_URL
+      });
+    }
+
+    const recordObj = parsed && (parsed.data || parsed.record || null);
+    if (!parsed || parsed.success !== true || !recordObj || typeof recordObj !== 'object') {
+      return res.status(404).json({
+        success: false,
+        verified: false,
+        verificationMode: 'automated',
+        code: 'RECORD_NOT_VERIFIED',
+        message: (parsed && typeof parsed.message === 'string' && parsed.message.trim())
+          ? parsed.message.trim().slice(0, 240)
+          : 'The record could not be confirmed by the verification gateway.',
+        messageBn: 'ভেরিফিকেশন গেটওয়ে থেকে রেকর্ডটি নিশ্চিত করা যায়নি।',
+        officialPortalUrl: BDRIS_OFFICIAL_PORTAL_URL
+      });
+    }
+
+    const cleanData = pickAuthorizedBdrisFields(recordObj, brnCheck.brn, dobCheck.iso, dobCheck.display);
+    return res.status(200).json({
+      success: true,
+      verified: true,
+      verificationMode: 'automated',
+      status: 'VERIFIED',
+      code: 'VERIFIED',
+      message: 'Birth registration record verified through configured authorized gateway.',
+      messageBn: 'অনুমোদিত গেটওয়ের মাধ্যমে জন্ম নিবন্ধন তথ্য যাচাই সম্পন্ন হয়েছে।',
+      data: cleanData,
+      officialPortalUrl: BDRIS_OFFICIAL_PORTAL_URL,
+      meta: {
+        checkedAt: new Date().toISOString(),
+        source: cleanOptionalText(parsed.source || (parsed.meta && parsed.meta.source), 160) || 'Authorized BDRIS Integration Gateway'
+      },
+      credit: 'Habib iFix .Tech'
+    });
+  } catch (err) {
+    const isTimeout = err && (err.name === 'TimeoutError' || err.name === 'AbortError' || /timeout|aborted/i.test(String(err.message || '')));
+    return res.status(isTimeout ? 504 : 502).json({
+      success: false,
+      verified: false,
+      verificationMode: 'automated',
+      code: isTimeout ? 'GATEWAY_TIMEOUT' : 'NETWORK_ERROR',
+      message: isTimeout
+        ? 'The verification gateway timed out before responding. Please try again or use the official portal.'
+        : 'Unable to reach the configured verification gateway due to a network error.',
+      messageBn: isTimeout
+        ? 'ভেরিফিকেশন গেটওয়ে থেকে নির্ধারিত সময়ের মধ্যে উত্তর পাওয়া যায়নি। অনুগ্রহ করে অফিসিয়াল পোর্টালে যাচাই করুন।'
+        : 'নেটওয়ার্ক সমস্যার কারণে ভেরিফিকেশন গেটওয়েতে সংযোগ করা যায়নি।',
+      officialPortalUrl: BDRIS_OFFICIAL_PORTAL_URL
+    });
+  }
 });
 
 // FREE FIRE GUILD AUTOMATION & PRIVATE DASHBOARD API
@@ -5248,6 +5517,284 @@ app.post('/api/guild/sync', checkGuildAuth, (req, res) => {
 
 app.get(['/guild-panel', '/guild-panel.html'], (req, res) => {
   res.sendFile(path.join(__dirname, 'guild-panel.html'));
+});
+
+// ================= KHATIAN EXPLORER & FORM 5463 DOWNLOAD SERVICE =================
+function normalizeBnDigitsToEn(val) {
+  const bn = '০১২৩৪৫৬৭৮৯';
+  return String(val || '').replace(/[০-৯]/g, d => String(bn.indexOf(d)));
+}
+
+function escapeKhatianHtml(val) {
+  return String(val || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function sanitizeKhatianFilename(val) {
+  return String(val || 'khatian')
+    .replace(/[^a-zA-Z0-9_-]/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 48) || 'khatian';
+}
+
+const VALID_KHATIAN_SURVEYS = new Set(['CS', 'RS', 'SA', 'BS', 'BDS', 'BRS', 'DIARA', 'PETY']);
+const VALID_KHATIAN_MODES = new Set(['khatian', 'dag', 'owner', 'all']);
+
+app.get(['/khatian', '/khatian.html'], (req, res) => {
+  res.sendFile(path.join(__dirname, 'khatian.html'));
+});
+
+app.get('/api/khatian/status', (req, res) => {
+  const apiUrl = String(process.env.KHATIAN_API_URL || '').trim();
+  const configured = Boolean(apiUrl && isSafeExternalUrl(apiUrl));
+  return res.json({
+    success: true,
+    liveApiConfigured: configured,
+    officialPortalUrl: 'https://dlrms.land.gov.bd/',
+    mutationPortalUrl: 'https://mutation.land.gov.bd/',
+    ldtaxPortalUrl: 'https://ldtax.gov.bd/'
+  });
+});
+
+app.post('/api/khatian/search', async (req, res) => {
+  const body = req.body && typeof req.body === 'object' ? req.body : {};
+  const division = String(body.division || '').trim().slice(0, 80);
+  const district = String(body.district || '').trim().slice(0, 80);
+  const upazila = String(body.upazila || '').trim().slice(0, 80);
+  const mouza = String(body.mouza || '').trim().slice(0, 120);
+  const jlNumber = normalizeBnDigitsToEn(String(body.jlNumber || '').trim()).slice(0, 24);
+  const surveyType = String(body.surveyType || 'RS').trim().toUpperCase();
+  const searchMode = String(body.searchMode || 'khatian').trim().toLowerCase();
+  const rawQuery = String(body.query || '').trim().slice(0, 100);
+  const normalizedQuery = (searchMode === 'khatian' || searchMode === 'dag')
+    ? normalizeBnDigitsToEn(rawQuery)
+    : rawQuery;
+  const page = Math.max(1, Math.min(500, parseInt(body.page, 10) || 1));
+
+  if (!VALID_KHATIAN_SURVEYS.has(surveyType)) {
+    return res.status(400).json({ success: false, error: 'অবৈধ জরিপের ধরন নির্বাচন করা হয়েছে।' });
+  }
+  if (!VALID_KHATIAN_MODES.has(searchMode)) {
+    return res.status(400).json({ success: false, error: 'অবৈধ অনুসন্ধান মাধ্যম।' });
+  }
+  if (!division || !district || !upazila) {
+    return res.status(400).json({ success: false, error: 'বিভাগ, জেলা ও উপজেলা নির্বাচন করুন।' });
+  }
+  if (searchMode !== 'all' && !normalizedQuery) {
+    return res.status(400).json({ success: false, error: 'অনুসন্ধানের জন্য খতিয়ান নং, দাগ নং বা মালিকের নাম লিখুন।' });
+  }
+
+  const queryEcho = {
+    division,
+    district,
+    upazila,
+    mouza,
+    jlNumber,
+    surveyType,
+    searchMode,
+    query: normalizedQuery,
+    page
+  };
+
+  const upstreamUrlRaw = String(process.env.KHATIAN_API_URL || '').trim();
+  const upstreamKey = String(process.env.KHATIAN_API_KEY || '').trim();
+
+  if (!upstreamUrlRaw || !isSafeExternalUrl(upstreamUrlRaw)) {
+    return res.json({
+      success: true,
+      liveApiConfigured: false,
+      records: [],
+      total: 0,
+      page,
+      query: queryEcho,
+      officialPortalUrl: 'https://dlrms.land.gov.bd/',
+      mutationPortalUrl: 'https://mutation.land.gov.bd/',
+      ldtaxPortalUrl: 'https://ldtax.gov.bd/',
+      message: 'অনুমোদিত লাইভ সরকারি খতিয়ান API সংযুক্ত নেই। অফিসিয়াল ভূমি মন্ত্রণালয়ের পোর্টাল (dlrms.land.gov.bd) থেকে সরাসরি খতিয়ান যাচাই করুন অথবা "খতিয়ান ডাউনলোড ও ফর্ম ৫৪৬৩ প্রস্তুতকারক" ট্যাবে তথ্য বসিয়ে PDF / HTML কপি ডাউনলোড করুন।'
+    });
+  }
+
+  try {
+    const targetUrl = new URL(upstreamUrlRaw);
+    targetUrl.searchParams.set('division', division);
+    targetUrl.searchParams.set('district', district);
+    targetUrl.searchParams.set('upazila', upazila);
+    if (mouza) targetUrl.searchParams.set('mouza', mouza);
+    if (jlNumber) targetUrl.searchParams.set('jl', jlNumber);
+    targetUrl.searchParams.set('survey', surveyType);
+    targetUrl.searchParams.set('mode', searchMode);
+    if (normalizedQuery) targetUrl.searchParams.set('q', normalizedQuery);
+    targetUrl.searchParams.set('page', String(page));
+
+    const headers = { 'Accept': 'application/json' };
+    if (upstreamKey) headers['Authorization'] = `Bearer ${upstreamKey}`;
+
+    const upstreamRes = await fetch(targetUrl.toString(), {
+      method: 'GET',
+      headers,
+      signal: AbortSignal.timeout(12000)
+    });
+
+    if (!upstreamRes.ok) {
+      return res.status(502).json({
+        success: false,
+        liveApiConfigured: true,
+        error: `খতিয়ান সার্ভারে সাময়িক সমস্যা হয়েছে (HTTP ${upstreamRes.status})।`
+      });
+    }
+
+    const payload = await upstreamRes.json().catch(() => null);
+    const records = Array.isArray(payload)
+      ? payload
+      : (payload && Array.isArray(payload.records) ? payload.records : (payload && Array.isArray(payload.data) ? payload.data : []));
+
+    return res.json({
+      success: true,
+      liveApiConfigured: true,
+      records: records.slice(0, 100),
+      total: Number(payload && (payload.total || payload.count)) || records.length,
+      page,
+      query: queryEcho,
+      officialPortalUrl: 'https://dlrms.land.gov.bd/'
+    });
+  } catch (err) {
+    return res.status(502).json({
+      success: false,
+      liveApiConfigured: true,
+      error: 'খতিয়ান সার্ভারের সাথে সংযোগ স্থাপন করা যায়নি।'
+    });
+  }
+});
+
+app.post('/api/khatian/export-html', (req, res) => {
+  const rec = req.body && typeof req.body === 'object' ? req.body : {};
+  const khatianNo = String(rec.khatianNo || '').trim().slice(0, 40) || '—';
+  const surveyType = String(rec.surveyType || 'RS').trim().toUpperCase().slice(0, 16);
+  const division = String(rec.division || '').trim().slice(0, 80);
+  const district = String(rec.district || '').trim().slice(0, 80);
+  const upazila = String(rec.upazila || '').trim().slice(0, 80);
+  const mouza = String(rec.mouza || '').trim().slice(0, 120);
+  const jlNumber = String(rec.jlNumber || '').trim().slice(0, 24);
+  const revenue = String(rec.revenue || '').trim().slice(0, 60);
+  const remarks = String(rec.remarks || '').trim().slice(0, 500);
+  const totalLand = String(rec.totalLand || '').trim().slice(0, 60);
+
+  const owners = Array.isArray(rec.owners) ? rec.owners.slice(0, 50) : [];
+  const dags = Array.isArray(rec.dags) ? rec.dags.slice(0, 100) : [];
+
+  const ownerRowsHtml = owners.length
+    ? owners.map(o => `
+      <tr>
+        <td>${escapeKhatianHtml(o.name || '—')}</td>
+        <td>${escapeKhatianHtml(o.guardian || '—')}</td>
+        <td>${escapeKhatianHtml(o.address || '—')}</td>
+        <td style="text-align:center;">${escapeKhatianHtml(o.share || '—')}</td>
+      </tr>`).join('')
+    : '<tr><td colspan="4" style="text-align:center;color:#64748b;">মালিকের তথ্য যোগ করা হয়নি</td></tr>';
+
+  const dagRowsHtml = dags.length
+    ? dags.map(d => `
+      <tr>
+        <td style="text-align:center;">${escapeKhatianHtml(d.dagNo || '—')}</td>
+        <td>${escapeKhatianHtml(d.landClass || '—')}</td>
+        <td style="text-align:right;">${escapeKhatianHtml(d.areaDecimal || '—')}</td>
+        <td style="text-align:right;">${escapeKhatianHtml(d.share || '—')}</td>
+        <td>${escapeKhatianHtml(d.note || '')}</td>
+      </tr>`).join('')
+    : '<tr><td colspan="5" style="text-align:center;color:#64748b;">দাগ ও জমির তফসিল যোগ করা হয়নি</td></tr>';
+
+  const safeFileBase = sanitizeKhatianFilename(`khatian-${surveyType}-${normalizeBnDigitsToEn(khatianNo)}`);
+  const printedAt = new Date().toISOString().slice(0, 10);
+
+  const html = `<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>খতিয়ান নং ${escapeKhatianHtml(khatianNo)} (${escapeKhatianHtml(surveyType)}) — ফর্ম ৫৪৬৩</title>
+<style>
+  body { font-family: 'Hind Siliguri', Arial, sans-serif; color: #0f172a; background: #f8fafc; margin: 0; padding: 24px; }
+  .sheet { max-width: 900px; margin: 0 auto; background: #fff; border: 2px solid #0f172a; padding: 28px; }
+  .head { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 16px; }
+  .head h1 { margin: 0 0 4px; font-size: 22px; }
+  .head p { margin: 2px 0; font-size: 13px; color: #334155; }
+  .meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 16px; font-size: 13px; margin-bottom: 18px; }
+  .meta-item { border-bottom: 1px dashed #94a3b8; padding: 4px 0; }
+  h2 { font-size: 14px; margin: 16px 0 8px; padding-bottom: 4px; border-bottom: 1px solid #cbd5e1; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border: 1px solid #334155; padding: 7px 9px; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 700; text-align: left; }
+  .foot { margin-top: 20px; font-size: 11px; color: #475569; display: flex; justify-content: space-between; border-top: 1px solid #cbd5e1; padding-top: 10px; }
+  .note { margin-top: 14px; padding: 8px 10px; background: #fffbeb; border: 1px solid #f59e0b; font-size: 11.5px; color: #78350f; }
+  @media print { body { background: #fff; padding: 0; } .sheet { border-width: 1px; max-width: 100%; } .no-print { display: none; } }
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="head">
+      <p>বাংলাদেশ ফরম নং ৫৪৬৩ (সংশোধিত)</p>
+      <h1>খতিয়ান / স্বত্বলিপি কপি (${escapeKhatianHtml(surveyType)})</h1>
+      <p>অনলাইন তথ্য ও প্রিন্ট কপি — Habib iFix.Tech ভূমি সেবা সহায়ক</p>
+    </div>
+    <div class="meta-grid">
+      <div class="meta-item"><strong>বিভাগ:</strong> ${escapeKhatianHtml(division || '—')}</div>
+      <div class="meta-item"><strong>জেলা:</strong> ${escapeKhatianHtml(district || '—')}</div>
+      <div class="meta-item"><strong>উপজেলা / থানা:</strong> ${escapeKhatianHtml(upazila || '—')}</div>
+      <div class="meta-item"><strong>মৌজা:</strong> ${escapeKhatianHtml(mouza || '—')}</div>
+      <div class="meta-item"><strong>জে.এল. নং:</strong> ${escapeKhatianHtml(jlNumber || '—')}</div>
+      <div class="meta-item"><strong>খতিয়ান নং:</strong> ${escapeKhatianHtml(khatianNo)}</div>
+      <div class="meta-item"><strong>জরিপের ধরন:</strong> ${escapeKhatianHtml(surveyType)}</div>
+      <div class="meta-item"><strong>মোট জমি:</strong> ${escapeKhatianHtml(totalLand || '—')}</div>
+      <div class="meta-item"><strong>খাজনা / রাজস্ব:</strong> ${escapeKhatianHtml(revenue || '—')}</div>
+    </div>
+    <h2>১. মালিক, অকৃষি প্রজা বা ইজারাদারের নাম ও হিস্যা</h2>
+    <table>
+      <thead><tr><th>মালিকের নাম</th><th>পিতা / স্বামীর নাম</th><th>ঠিকানা / সাং</th><th style="width:90px;text-align:center;">অংশ (হিস্যা)</th></tr></thead>
+      <tbody>${ownerRowsHtml}</tbody>
+    </table>
+    <h2>২. দাগ নম্বর, জমির শ্রেণি ও পরিমাণ</h2>
+    <table>
+      <thead><tr><th style="width:95px;text-align:center;">দাগ নং</th><th>জমির শ্রেণি</th><th style="width:120px;text-align:right;">জমির পরিমাণ (শতক)</th><th style="width:95px;text-align:right;">দাগে অংশ</th><th>মন্তব্য</th></tr></thead>
+      <tbody>${dagRowsHtml}</tbody>
+    </table>
+    ${remarks ? `<p style="font-size:13px;margin-top:12px;"><strong>বিশেষ মন্তব্য:</strong> ${escapeKhatianHtml(remarks)}</p>` : ''}
+    <div class="note">সতর্কতা: এটি ব্যবহারকারী-প্রদত্ত বা অনুসন্ধানকৃত তথ্যভিত্তিক প্রিন্ট কপি। আইনি ও দাফতরিক ব্যবহারের জন্য <strong>https://dlrms.land.gov.bd/</strong> থেকে সার্টিফায়েড খতিয়ান সংগ্রহ করুন।</div>
+    <div class="foot">
+      <span>প্রস্তুতির তারিখ: ${printedAt}</span>
+      <span>তথ্যসূত্র পোর্টাল: dlrms.land.gov.bd</span>
+    </div>
+  </div>
+  <div class="no-print" style="text-align:center;margin-top:14px;">
+    <button onclick="window.print()" style="padding:10px 20px;background:#0284c7;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer;">প্রিন্ট / PDF সংরক্ষণ করুন</button>
+  </div>
+</body>
+</html>`;
+
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Content-Disposition', `attachment; filename="${safeFileBase}.html"`);
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  return res.send(html);
+});
+
+// Mount Multi-Platform Content Publishing & Management Platform routes
+const { registerPublishingRoutes } = require('./server/publishing-routes');
+registerPublishingRoutes(app, {
+  readDB,
+  writeDB,
+  checkAdmin,
+  verifyAdminCsrf,
+  isSafeExternalUrl,
+  multer,
+  sharp,
+  path,
+  fs,
+  crypto,
+  rootDir: __dirname
 });
 
 // Global Express Error Handler - Always return JSON for API requests

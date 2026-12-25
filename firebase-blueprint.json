@@ -191,12 +191,159 @@
         "role": { "type": "string", "enum": ["admin", "user"] }
       },
       "required": ["email", "role"]
+    },
+    "blogPost": {
+      "title": "BlogPost",
+      "description": "Website blog article managed in the Habib iFix Publishing Studio",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "excerpt": { "type": "string", "maxLength": 600 },
+        "contentHtml": { "type": "string", "maxLength": 150000 },
+        "featuredImage": { "type": "string", "maxLength": 2000 },
+        "videoUrl": { "type": "string", "maxLength": 2000 },
+        "category": { "type": "string", "maxLength": 60 },
+        "tags": { "type": "array" },
+        "hashtags": { "type": "array" },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "status": { "type": "string", "enum": ["draft", "scheduled", "published", "failed"] },
+        "views": { "type": "integer" },
+        "authorEmail": { "type": "string", "maxLength": 150 },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "publishDate": { "type": "string", "maxLength": 64 },
+        "publishedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["title", "slug", "status", "createdAt"]
+    },
+    "socialPost": {
+      "title": "SocialPost",
+      "description": "Independent YouTube, Facebook, or TikTok post draft/publication",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "platform": { "type": "string", "enum": ["youtube", "facebook", "tiktok"] },
+        "title": { "type": "string", "maxLength": 200 },
+        "caption": { "type": "string", "maxLength": 5000 },
+        "description": { "type": "string", "maxLength": 5000 },
+        "mediaUrl": { "type": "string", "maxLength": 2000 },
+        "mediaType": { "type": "string", "enum": ["none", "image", "video"] },
+        "thumbnailUrl": { "type": "string", "maxLength": 2000 },
+        "linkUrl": { "type": "string", "maxLength": 2000 },
+        "tags": { "type": "array" },
+        "hashtags": { "type": "array" },
+        "visibility": { "type": "string", "maxLength": 40 },
+        "allowComments": { "type": "boolean" },
+        "allowDuet": { "type": "boolean" },
+        "allowStitch": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["draft", "scheduled", "processing", "published", "failed"] },
+        "scheduledFor": { "type": "string", "maxLength": 64 },
+        "externalId": { "type": "string", "maxLength": 160 },
+        "externalUrl": { "type": "string", "maxLength": 2000 },
+        "lastError": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 },
+        "publishedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["platform", "status", "createdAt"]
+    },
+    "mediaItem": {
+      "title": "MediaItem",
+      "description": "Metadata for uploaded images and videos stored in Firebase Storage or server storage",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "fileName": { "type": "string", "maxLength": 240 },
+        "mimeType": { "type": "string", "maxLength": 120 },
+        "kind": { "type": "string", "enum": ["image", "video"] },
+        "sizeBytes": { "type": "integer" },
+        "url": { "type": "string", "maxLength": 2000 },
+        "storagePath": { "type": "string", "maxLength": 500 },
+        "provider": { "type": "string", "maxLength": 40 },
+        "uploadedBy": { "type": "string", "maxLength": 150 },
+        "uploadedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["fileName", "mimeType", "kind", "url", "uploadedAt"]
+    },
+    "socialConnection": {
+      "title": "SocialConnection",
+      "description": "Non-secret OAuth connection metadata for external social platforms",
+      "type": "object",
+      "properties": {
+        "platform": { "type": "string", "enum": ["youtube", "facebook", "tiktok"] },
+        "configured": { "type": "boolean" },
+        "connected": { "type": "boolean" },
+        "accountName": { "type": "string", "maxLength": 160 },
+        "accountId": { "type": "string", "maxLength": 160 },
+        "tokenStatus": { "type": "string", "maxLength": 40 },
+        "expiresAt": { "type": "string", "maxLength": 64 },
+        "lastError": { "type": "string", "maxLength": 600 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["platform", "connected", "updatedAt"]
+    },
+    "publishingHistoryEntry": {
+      "title": "PublishingHistoryEntry",
+      "description": "Audit log of every publishing attempt across website and social channels",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "platform": { "type": "string", "enum": ["website", "youtube", "facebook", "tiktok"] },
+        "postId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 240 },
+        "status": { "type": "string", "enum": ["published", "draft", "scheduled", "processing", "failed"] },
+        "errorMessage": { "type": "string", "maxLength": 1000 },
+        "externalUrl": { "type": "string", "maxLength": 2000 },
+        "publishedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["platform", "title", "status", "createdAt"]
+    },
+    "scheduledPost": {
+      "title": "ScheduledPost",
+      "description": "Scheduled content queue across website and social platforms",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "platform": { "type": "string", "enum": ["website", "youtube", "facebook", "tiktok"] },
+        "postId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 240 },
+        "scheduledFor": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["scheduled", "processing", "published", "failed", "cancelled"] },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["platform", "postId", "scheduledFor", "status"]
+    },
+    "blogVideo": {
+      "title": "BlogVideo",
+      "description": "Social media video link shared by admin on the clean blog video feed",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "url": { "type": "string", "minLength": 8, "maxLength": 2000 },
+        "embedUrl": { "type": "string", "minLength": 8, "maxLength": 2000 },
+        "platform": { "type": "string", "enum": ["youtube", "facebook", "tiktok", "instagram", "vimeo", "direct"] },
+        "videoId": { "type": "string", "maxLength": 128 },
+        "caption": { "type": "string", "maxLength": 1500 },
+        "thumbnailUrl": { "type": "string", "maxLength": 2000 },
+        "aspect": { "type": "string", "enum": ["landscape", "vertical", "square"] },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "authorEmail": { "type": "string", "maxLength": 150 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["url", "embedUrl", "platform", "aspect", "createdAt"]
     }
   },
   "firestore": {
-    "/posts/{postId}": { "schema": "post", "description": "Blog posts" },
+    "/posts/{postId}": { "schema": "post", "description": "Legacy blog posts" },
     "/services/{serviceId}": { "schema": "service", "description": "Services offered" },
-    "/blogs/{blogId}": { "schema": "blog", "description": "Blogs" },
+    "/blogs/{blogId}": { "schema": "blog", "description": "Legacy blogs" },
     "/courses/{courseId}": { "schema": "course", "description": "Courses offered" },
     "/offers/{offerId}": { "schema": "offer", "description": "Promotional offers" },
     "/categories/{categoryId}": { "schema": "category", "description": "Public e-commerce categories customizable by admins" },
@@ -204,6 +351,13 @@
     "/products/{productId}": { "schema": "product", "description": "Public e-commerce products catalog" },
     "/orders/{orderId}": { "schema": "order", "description": "Customer Cash on Delivery orders" },
     "/contacts/{contactId}": { "schema": "contact", "description": "Customer inquiries and support messages" },
-    "/users/{userId}": { "schema": "user", "description": "Users and their roles" }
+    "/users/{userId}": { "schema": "user", "description": "Users and their roles" },
+    "/blogPosts/{postId}": { "schema": "blogPost", "description": "Structured blog articles (published public, drafts admin-only)" },
+    "/socialPosts/{postId}": { "schema": "socialPost", "description": "Independent YouTube, Facebook, and TikTok posts (admin-only)" },
+    "/mediaLibrary/{mediaId}": { "schema": "mediaItem", "description": "Centralized media metadata (admin-only)" },
+    "/socialConnections/{platform}": { "schema": "socialConnection", "description": "Non-secret OAuth connection metadata (admin-only)" },
+    "/publishingHistory/{historyId}": { "schema": "publishingHistoryEntry", "description": "Publishing activity and errors (admin-only)" },
+    "/scheduledPosts/{scheduleId}": { "schema": "scheduledPost", "description": "Scheduled content queue (admin-only)" },
+    "/blogVideos/{videoId}": { "schema": "blogVideo", "description": "Clean social video feed posts shared by admins (public read, admin write)" }
   }
 }

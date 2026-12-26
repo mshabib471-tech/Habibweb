@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+/* Fonts loaded via <link> in HTML for non-blocking render */
 
 /* ========================================================
    HABIB IFIX .TECH - PREMIUM WHITE GLASSMORPHISM DESIGN SYSTEM
@@ -46,7 +46,7 @@ body {
   padding: 0;
   width: 100%;
   min-height: 100vh;
-  background: linear-gradient(135deg, rgba(248, 250, 252, 0.85) 0%, rgba(241, 245, 249, 0.92) 100%), url('/assets/scenic_glass_bg.jpg') center/cover no-repeat fixed;
+  background: linear-gradient(135deg, rgba(248, 250, 252, 0.90) 0%, rgba(241, 245, 249, 0.94) 100%), url('/assets/scenic_glass_bg.jpg') center/cover no-repeat;
   color: #171717;
 }
 
@@ -225,14 +225,12 @@ details.group,
 .dark\:bg-slate-950:not(button):not(a):not(input):not(textarea),
 .dark\:bg-[#111827]:not(button):not(a):not(input):not(textarea),
 .dark\:bg-[#0B0F19]:not(button):not(a):not(input):not(textarea) {
-  background: rgba(255, 255, 255, 0.82) !important;
-  backdrop-filter: blur(18px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.75) !important;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08) !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid rgba(226, 232, 240, 0.9) !important;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06) !important;
   border-radius: 18px !important;
   color: #171717 !important;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
 .glass-card:hover,
@@ -300,25 +298,21 @@ tbody tr:hover {
 .dropdown-menu,
 .modal-content,
 [id$="Modal"] > div:not([class*="bg-slate-950/"]):not([class*="bg-black/"]):not(.fixed) {
-  background-color: rgba(255, 255, 255, 0.95) !important;
-  backdrop-filter: blur(20px) !important;
-  -webkit-backdrop-filter: blur(20px) !important;
+  background-color: rgba(255, 255, 255, 0.98) !important;
   color: #171717 !important;
-  border: 1px solid rgba(255, 255, 255, 0.85) !important;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.12) !important;
+  border: 1px solid rgba(226, 232, 240, 0.9) !important;
+  box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.14) !important;
   border-radius: 1.25rem !important;
 }
 
 [id$="Modal"].fixed {
-  background-color: rgba(15, 23, 42, 0.42) !important;
-  backdrop-filter: blur(6px) !important;
-  -webkit-backdrop-filter: blur(6px) !important;
+  background-color: rgba(15, 23, 42, 0.48) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
 }
 
 #sidebarBackdrop {
-  background-color: rgba(15, 23, 42, 0.22) !important;
-  backdrop-filter: blur(4px) !important;
-  -webkit-backdrop-filter: blur(4px) !important;
+  background-color: rgba(15, 23, 42, 0.28) !important;
 }
 
 /* ========================================================
@@ -326,11 +320,11 @@ tbody tr:hover {
    ======================================================== */
 .glass-nav,
 .global-header {
-  background-color: rgba(255, 255, 255, 0.90) !important;
-  backdrop-filter: blur(18px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
-  border-bottom: 1px solid rgba(226, 232, 240, 0.88) !important;
-  box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.06) !important;
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.9) !important;
+  box-shadow: 0 2px 12px -4px rgba(15, 23, 42, 0.06) !important;
 }
 
 .global-brand-lockup {
@@ -425,9 +419,7 @@ tbody tr:hover {
   width: 2.625rem;
   height: 2.625rem;
   border-radius: 0.8125rem;
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.20) 0%, rgba(14, 165, 233, 0.28) 100%);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.18) 0%, rgba(14, 165, 233, 0.24) 100%);
   border: 1px solid rgba(56, 189, 248, 0.52);
   box-shadow: 0 6px 18px rgba(37, 99, 235, 0.20), inset 0 1px 1px rgba(255, 255, 255, 0.65);
   display: inline-flex;
@@ -459,12 +451,10 @@ tbody tr:hover {
    ======================================================== */
 #sidebar,
 .sidebar-luxury {
-  background-color: rgba(255, 255, 255, 0.94) !important;
-  backdrop-filter: blur(22px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+  background-color: rgba(255, 255, 255, 0.98) !important;
   border-right: 1px solid rgba(226, 232, 240, 0.9) !important;
   color: #171717 !important;
-  box-shadow: 4px 0 28px rgba(15, 23, 42, 0.06);
+  box-shadow: 2px 0 18px rgba(15, 23, 42, 0.05);
 }
 
 #sidebar .sidebar-user-card-surface {
@@ -680,9 +670,8 @@ main section,
 
 /* Footer */
 footer {
-  background-color: rgba(255, 255, 255, 0.88) !important;
-  backdrop-filter: blur(16px) !important;
-  border-top: 1px solid rgba(226, 232, 240, 0.8) !important;
+  background-color: #ffffff !important;
+  border-top: 1px solid rgba(226, 232, 240, 0.9) !important;
   color: #555555 !important;
 }
 

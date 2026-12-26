@@ -767,8 +767,12 @@ app.use(express.static(__dirname, {
   extensions: ['html'],
   maxAge: '1h',
   setHeaders: (res, filePath) => {
-    if (filePath.endsWith('.html') || filePath.endsWith('.js') || filePath.endsWith('.css')) {
+    if (filePath.endsWith('.html')) {
       res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    } else if (filePath.endsWith('.js') || filePath.endsWith('.css')) {
+      res.setHeader('Cache-Control', 'public, max-age=300, stale-while-revalidate=600');
+    } else if (/\.(png|jpg|jpeg|webp|gif|svg|ico|woff2?)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
     }
     if (filePath.endsWith('birth-certificate.html')) {
       res.setHeader('Referrer-Policy', 'no-referrer');

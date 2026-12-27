@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>জন্ম নিবন্ধন যাচাই — Habibifix</title>
+<meta name="description" content="জন্ম নিবন্ধন নম্বর ও জন্ম তারিখ দিয়ে জন্ম নিবন্ধনের তথ্য যাচাই করুন।" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --green:#006a4e; --green-deep:#004d38; --green-bright:#0a8a64;
+    --red:#d92b3a;
+    --bg:#eef4f1; --surface:#ffffff; --surface-2:#f4f8f6;
+    --ink:#14201b; --muted:#5b6d65; --line:#dbe6e0;
+    --amber-bg:#fff6e0; --amber-line:#e8c96a; --amber-ink:#6d5410;
+    --error-bg:#fdeeee; --error-line:#f0b4b8; --error-ink:#8c1d27;
+    --ok-bg:#e6f5ee; --ok-ink:#00573f;
+    --shadow:0 10px 30px rgba(0,60,42,.10), 0 2px 8px rgba(0,60,42,.06);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1512; --surface:#16211c; --surface-2:#1b2922;
+      --ink:#e9f2ed; --muted:#9db3a8; --line:#2a3a32;
+      --amber-bg:#2c2410; --amber-line:#7a6420; --amber-ink:#f0d48a;
+      --error-bg:#33171a; --error-line:#7a3038; --error-ink:#f3b3b9;
+      --ok-bg:#123528; --ok-ink:#8fe0c0;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input{font:inherit}
+  button{cursor:pointer}
+  button,input{min-height:48px}
+
+  /* ---------- Header ---------- */
+  .hero{
+    background:linear-gradient(150deg,var(--green-deep) 0%,var(--green) 55%,var(--green-bright) 100%);
+    color:#fff; padding:30px 18px 64px; position:relative; overflow:hidden;
+  }
+  .hero::after{
+    content:""; position:absolute; right:-70px; top:-70px; width:240px; height:240px;
+    border-radius:50%; background:rgba(242,68,82,.28);
+  }
+  .hero::before{
+    content:""; position:absolute; right:-30px; top:-30px; width:160px; height:160px;
+    border-radius:50%; border:2px solid rgba(255,255,255,.18);
+  }
+  .hero-inner{max-width:1020px;margin:0 auto;position:relative;z-index:1}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+  .brand-mark{
+    width:38px;height:38px;border-radius:11px;background:#fff;color:var(--green);
+    display:grid;place-items:center;font-weight:700;font-size:19px;flex:0 0 auto;
+  }
+  .brand small{display:block;font-weight:500;opacity:.85;font-size:12.5px;line-height:1.2}
+  .hero h1{
+    font-family:"Noto Serif Bengali","Hind Siliguri",serif;
+    font-size:clamp(30px,6vw,44px); line-height:1.2; margin:22px 0 8px; font-weight:700;
+  }
+  .hero p{margin:0;max-width:560px;opacity:.93;font-size:16.5px}
+
+  /* ---------- Layout ---------- */
+  .wrap{max-width:1020px;margin:-42px auto 0;padding:0 14px 34px;position:relative;z-index:2}
+  .grid{display:grid;gap:18px}
+  @media (min-width:860px){
+    .grid{grid-template-columns:400px 1fr;align-items:start}
+    .form-card{position:sticky;top:16px}
+  }
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:22px;
+  }
+  .card h2{margin:0 0 4px;font-size:20px;line-height:1.3}
+  .card .sub{margin:0 0 18px;color:var(--muted);font-size:14.5px}
+
+  /* ---------- Notice / alerts ---------- */
+  .notice{
+    display:flex;gap:11px;align-items:flex-start;border-radius:13px;
+    padding:13px 15px;font-size:14.5px;margin-bottom:18px;border:1px solid;
+  }
+  .notice svg{flex:0 0 auto;margin-top:2px}
+  .notice.amber{background:var(--amber-bg);border-color:var(--amber-line);color:var(--amber-ink)}
+  .notice.error{background:var(--error-bg);border-color:var(--error-line);color:var(--error-ink)}
+  .notice code{
+    background:rgba(0,0,0,.08);padding:1px 6px;border-radius:6px;
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;white-space:nowrap;
+  }
+  [hidden]{display:none !important}
+
+  /* ---------- Form ---------- */
+  .field{margin-bottom:16px}
+  label{display:block;font-weight:600;margin-bottom:7px;font-size:15.5px}
+  label .en{color:var(--muted);font-weight:500;font-size:13.5px}
+  .input-wrap{position:relative}
+  input[type="text"],input[type="date"]{
+    width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;
+    background:var(--surface-2);color:var(--ink);font-size:17px;outline:none;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  input[type="text"]{letter-spacing:.6px;font-variant-numeric:tabular-nums;padding-right:64px}
+  input:focus{border-color:var(--green-bright);box-shadow:0 0 0 3px rgba(10,138,100,.18);background:var(--surface)}
+  input.invalid{border-color:var(--red);box-shadow:0 0 0 3px rgba(217,43,58,.15)}
+  .counter{
+    position:absolute;right:12px;top:50%;transform:translateY(-50%);
+    color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;pointer-events:none;
+  }
+  .hint{color:var(--muted);font-size:13.5px;margin-top:6px}
+  .field-error{color:var(--error-ink);font-size:14px;margin-top:6px;font-weight:500}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    border-radius:12px;border:1.5px solid transparent;padding:12px 20px;
+    font-weight:700;font-size:16.5px;min-height:52px;text-decoration:none;
+    transition:background .15s, transform .05s;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--green);color:#fff;width:100%}
+  .btn-primary:hover{background:var(--green-deep)}
+  .btn-primary:disabled{opacity:.65;cursor:wait}
+  .btn-ghost{background:var(--surface-2);color:var(--ink);border-color:var(--line);font-size:15px;min-height:48px;padding:10px 16px}
+  .btn-ghost:hover{border-color:var(--green-bright);color:var(--green-bright)}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap}
+  .spinner{
+    width:19px;height:19px;border-radius:50%;flex:0 0 auto;
+    border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;
+    animation:spin .7s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion: reduce){.spinner{animation-duration:1.6s}}
+
+  .steps{margin:20px 0 0;padding:16px 0 0;border-top:1px dashed var(--line);list-style:none}
+  .steps li{display:flex;gap:11px;margin-bottom:11px;font-size:14.5px;color:var(--muted)}
+  .steps li:last-child{margin-bottom:0}
+  .step-num{
+    flex:0 0 auto;width:24px;height:24px;border-radius:50%;margin-top:1px;
+    background:var(--ok-bg);color:var(--ok-ink);font-weight:700;font-size:13.5px;
+    display:grid;place-items:center;
+  }
+  .steps b{color:var(--ink);font-weight:600}
+
+  /* ---------- Result ---------- */
+  .empty{
+    text-align:center;padding:44px 20px;color:var(--muted);
+  }
+  .empty .seal-ghost{
+    width:76px;height:76px;margin:0 auto 16px;border-radius:50%;
+    border:2px dashed var(--line);display:grid;place-items:center;color:var(--muted);
+  }
+  .empty h3{margin:0 0 6px;color:var(--ink);font-size:18px}
+  .empty p{margin:0;font-size:14.5px}
+
+  .cert{
+    border:2px solid var(--green);border-radius:14px;padding:6px;background:var(--surface);
+  }
+  .cert-inner{
+    border:1px solid var(--line);border-radius:10px;padding:20px 18px;position:relative;overflow:hidden;
+  }
+  .cert-inner::before{
+    content:"";position:absolute;right:-46px;top:-46px;width:130px;height:130px;border-radius:50%;
+    background:rgba(0,106,78,.07);
+  }
+  .cert-head{display:flex;align-items:flex-start;gap:14px;position:relative}
+  .seal{
+    flex:0 0 auto;width:56px;height:56px;border-radius:50%;
+    background:var(--green);color:#fff;display:grid;place-items:center;
+    box-shadow:0 0 0 4px var(--ok-bg);
+  }
+  .cert-head h3{
+    margin:0;font-family:"Noto Serif Bengali","Hind Siliguri",serif;
+    font-size:21px;line-height:1.3;
+  }
+  .cert-head .en{color:var(--muted);font-size:13px;letter-spacing:.4px;text-transform:uppercase}
+  .verified{
+    margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+    background:var(--ok-bg);color:var(--ok-ink);font-weight:700;font-size:13.5px;
+    padding:5px 12px;border-radius:999px;
+  }
+  .person{margin:18px 0 4px;position:relative}
+  .person .name-bn{
+    font-family:"Noto Serif Bengali","Hind Siliguri",serif;
+    font-size:clamp(24px,5vw,30px);font-weight:700;line-height:1.3;
+  }
+  .person .name-en{color:var(--muted);font-size:16px;text-transform:capitalize}
+  .api-message{color:var(--ok-ink);font-weight:600;font-size:14.5px;margin-top:8px}
+
+  .fields{
+    display:grid;grid-template-columns:1fr;gap:0;margin-top:16px;position:relative;
+  }
+  @media (min-width:560px){.fields{grid-template-columns:1fr 1fr;column-gap:26px}}
+  .f{padding:11px 0;border-bottom:1px dashed var(--line)}
+  .f.wide{grid-column:1/-1}
+  .f dt{color:var(--muted);font-size:13.5px;font-weight:600;margin:0 0 2px}
+  .f dd{margin:0;font-size:16.5px;font-weight:600;word-break:break-word}
+  .f dd .alt{display:block;font-weight:500;color:var(--muted);font-size:14.5px}
+  .checked-at{color:var(--muted);font-size:13px;margin-top:14px;position:relative}
+
+  .result-actions{margin-top:18px}
+  .result-actions .btn{flex:1 1 150px}
+
+  footer{
+    text-align:center;color:var(--muted);font-size:14px;padding:8px 16px 30px;
+  }
+  footer a{color:var(--green-bright);font-weight:700;text-decoration:none;padding:8px 4px;display:inline-block}
+  footer a:hover{text-decoration:underline}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);background:var(--green-deep);color:#fff;
+    padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;
+    box-shadow:0 10px 26px rgba(0,0,0,.28);opacity:0;pointer-events:none;
+    transition:opacity .2s,transform .2s;z-index:50;max-width:calc(100vw - 32px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- Print: শুধু ফলাফলের কার্ড ---------- */
+  @media print{
+    body{background:#fff;color:#000;padding:0}
+    .hero,.form-card,footer,.result-actions,.toast,.no-print{display:none !important}
+    .wrap{margin:0;padding:0;max-width:none}
+    .grid{display:block}
+    .card{box-shadow:none;border:none;padding:0;background:#fff}
+    .cert{border-color:#006a4e}
+    .cert-inner{background:#fff}
+    .f dd{color:#000}
+    .print-foot{display:block !important;text-align:center;color:#444;font-size:13px;margin-top:16px}
+  }
+  .print-foot{display:none}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">H</span>
+      <span>Habibifix<small>www.habibifix.tech</small></span>
+    </div>
+    <h1>জন্ম নিবন্ধন যাচাই</h1>
+    <p>জন্ম নিবন্ধন নম্বর (BRN) ও জন্ম তারিখ দিন — নিবন্ধনের তথ্য সাথে সাথে দেখতে পাবেন।</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+
+    <!-- ===== ফর্ম ===== -->
+    <section class="card form-card" aria-labelledby="formTitle">
+      <h2 id="formTitle">তথ্য দিয়ে যাচাই করুন</h2>
+      <p class="sub">জন্ম নিবন্ধন সনদে থাকা নম্বর ও জন্ম তারিখ হুবহু বসান।</p>
+
+      <!-- API লিংক বসানো না থাকলে এই সতর্কবার্তা দেখাবে -->
+      <div class="notice amber" id="apiNotice" hidden role="status">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span><b>API link ekhane bosan</b> — এখনো API লিংক বসানো হয়নি। ফাইলের কোডে <code>const API_URL = "";</code> লাইনে আপনার API লিংক বসালেই যাচাই চালু হবে।</span>
+      </div>
+
+      <div class="notice error" id="errorBox" hidden role="alert">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="errorText"></span>
+      </div>
+
+      <form id="verifyForm" novalidate>
+        <div class="field">
+          <label for="brn">জন্ম নিবন্ধন নম্বর <span class="en">(BRN — 17 digit)</span></label>
+          <div class="input-wrap">
+            <input type="text" id="brn" name="brn" inputmode="numeric" autocomplete="off"
+                   placeholder="১৭ সংখ্যার নম্বর লিখুন" maxlength="23" aria-describedby="brnHint brnError" />
+            <span class="counter" id="brnCounter" aria-hidden="true">0/17</span>
+          </div>
+          <div class="hint" id="brnHint">বাংলা বা ইংরেজি — যেকোনো সংখ্যায় লিখলেই চলবে।</div>
+          <div class="field-error" id="brnError" hidden></div>
+        </div>
+
+        <div class="field">
+          <label for="dob">জন্ম তারিখ <span class="en">(Date of Birth)</span></label>
+          <input type="date" id="dob" name="dob" aria-describedby="dobError" />
+          <div class="field-error" id="dobError" hidden></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="submitBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+          <span id="submitLabel">যাচাই করুন</span>
+        </button>
+      </form>
+
+      <ol class="steps">
+        <li><span class="step-num">১</span><span><b>BRN নম্বর</b> লিখুন — সনদের উপরে থাকা ১৭ সংখ্যার নম্বর।</span></li>
+        <li><span class="step-num">২</span><span><b>জন্ম তারিখ</b> বেছে নিন।</span></li>
+        <li><span class="step-num">৩</span><span><b>যাচাই করুন</b> চাপুন — তথ্য পাশে দেখাবে, কপি ও প্রিন্টও করা যাবে।</span></li>
+      </ol>
+    </section>
+
+    <!-- ===== ফলাফল ===== -->
+    <section class="card" aria-labelledby="resultTitle" aria-live="polite">
+      <h2 id="resultTitle" class="no-print">যাচাইয়ের ফলাফল</h2>
+      <p class="sub no-print">সফল হলে নিবন্ধনের সব তথ্য এখানে সনদের মতো সাজানো থাকবে।</p>
+
+      <div class="empty" id="emptyState">
+        <div class="seal-ghost" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/><line x1="9" y1="11" x2="13" y2="11"/></svg>
+        </div>
+        <h3>এখনো যাচাই করা হয়নি</h3>
+        <p>বামে (মোবাইলে উপরে) BRN নম্বর ও জন্ম তারিখ দিয়ে<br />“যাচাই করুন” চাপুন।</p>
+      </div>
+
+      <div id="resultBox" hidden>
+        <div class="cert">
+          <div class="cert-inner">
+            <div class="cert-head">
+              <span class="seal" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <div>
+                <h3>জন্ম নিবন্ধন তথ্য</h3>
+                <div class="en">Birth Registration Information</div>
+              </div>
+              <span class="verified">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                যাচাই সফল
+              </span>
+            </div>
+
+            <div class="person">
+              <div class="name-bn" id="rNameBn"></div>
+              <div class="name-en" id="rNameEn"></div>
+              <div class="api-message" id="rMessage" hidden></div>
+            </div>
+
+            <dl class="fields" id="rFields"></dl>
+            <div class="checked-at" id="rCheckedAt" hidden></div>
+          </div>
+        </div>
+        <div class="print-foot">Habibifix — www.habibifix.tech</div>
+
+        <div class="btn-row result-actions">
+          <button type="button" class="btn btn-ghost" id="copyBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            তথ্য কপি করুন
+          </button>
+          <button type="button" class="btn btn-ghost" id="printBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            প্রিন্ট করুন
+          </button>
+          <button type="button" class="btn btn-ghost" id="resetBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            নতুন যাচাই
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  Habibifix — মোবাইল সার্ভিস ও অনলাইন সেবা<br />
+  <a href="https://www.habibifix.tech" target="_blank" rel="noopener">www.habibifix.tech</a>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   ★★★  API link ekhane bosan  ★★★
+   ------------------------------------------------------------
+   নিচের লাইনে "" (খালি কোটেশন) এর ভিতরে আপনার API লিংক বসান।
+   যেমন (শুধু ফরম্যাট বোঝার জন্য):
+       const API_URL = "https://your-api-link/br.php?brn={brn}&dob={dob}";
+
+   • লিংকে {brn} ও {dob} লিখলে সেখানে ফর্মের নম্বর ও তারিখ বসবে।
+   • {brn}/{dob} না লিখে শুধু বেস লিংক বসালেও চলবে —
+     পেজ নিজে থেকে ?brn=...&dob=... যোগ করে দেবে।
+   • API থেকে JSON আসতে হবে, যার ভিতরে success ও data থাকবে।
+   ============================================================ */
+const API_URL = "";
+/* ============================================================ */
+
+(function () {
+  "use strict";
+
+  var form = document.getElementById("verifyForm");
+  var brnInput = document.getElementById("brn");
+  var dobInput = document.getElementById("dob");
+  var brnCounter = document.getElementById("brnCounter");
+  var brnError = document.getElementById("brnError");
+  var dobError = document.getElementById("dobError");
+  var errorBox = document.getElementById("errorBox");
+  var errorText = document.getElementById("errorText");
+  var apiNotice = document.getElementById("apiNotice");
+  var submitBtn = document.getElementById("submitBtn");
+  var submitLabel = document.getElementById("submitLabel");
+  var emptyState = document.getElementById("emptyState");
+  var resultBox = document.getElementById("resultBox");
+  var toast = document.getElementById("toast");
+
+  var lastCopyText = "";
+  var toastTimer = null;
+
+  /* API লিংক বসানো না থাকলে সতর্কবার্তা দেখাও */
+  if (!API_URL.trim()) apiNotice.hidden = false;
+
+  /* জন্ম তারিখ আজকের পরে হতে পারবে না */
+  dobInput.max = new Date().toISOString().slice(0, 10);
+
+  /* বাংলা সংখ্যা → ইংরেজি সংখ্যা */
+  function toEnglishDigits(str) {
+    var bn = "০১২৩৪৫৬৭৮৯";
+    return String(str).replace(/[০-৯]/g, function (ch) { return bn.indexOf(ch); });
+  }
+  function cleanBrn() {
+    return toEnglishDigits(brnInput.value).replace(/\D/g, "");
+  }
+
+  brnInput.addEventListener("input", function () {
+    var digits = cleanBrn();
+    brnCounter.textContent = digits.length + "/17";
+    brnInput.classList.remove("invalid");
+    brnError.hidden = true;
+  });
+  dobInput.addEventListener("change", function () {
+    dobInput.classList.remove("invalid");
+    dobError.hidden = true;
+  });
+
+  function showError(msg) {
+    errorText.textContent = msg;
+    errorBox.hidden = false;
+    errorBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  function hideError() { errorBox.hidden = true; }
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2600);
+  }
+
+  function setLoading(on) {
+    submitBtn.disabled = on;
+    submitLabel.textContent = on ? "যাচাই হচ্ছে…" : "যাচাই করুন";
+    var old = submitBtn.querySelector(".spinner");
+    if (on && !old) {
+      var s = document.createElement("span");
+      s.className = "spinner";
+      s.setAttribute("aria-hidden", "true");
+      submitBtn.insertBefore(s, submitBtn.firstChild);
+    } else if (!on && old) {
+      old.remove();
+    }
+  }
+
+  function buildUrl(brn, dob) {
+    var url = API_URL.trim();
+    if (url.indexOf("{brn}") !== -1 || url.indexOf("{dob}") !== -1) {
+      return url
+        .replace(/\{brn\}/g, encodeURIComponent(brn))
+        .replace(/\{dob\}/g, encodeURIComponent(dob));
+    }
+    var sep = url.indexOf("?") === -1 ? "?" : (/[?&]$/.test(url) ? "" : "&");
+    return url + sep + "brn=" + encodeURIComponent(brn) + "&dob=" + encodeURIComponent(dob);
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    hideError();
+
+    var brn = cleanBrn();
+    var dob = dobInput.value; /* YYYY-MM-DD */
+    var valid = true;
+
+    if (!brn) {
+      brnError.textContent = "জন্ম নিবন্ধন নম্বর লিখুন।";
+      brnError.hidden = false; brnInput.classList.add("invalid"); valid = false;
+    } else if (brn.length !== 17) {
+      brnError.textContent = "নম্বরটি ১৭ সংখ্যার হতে হবে — আপনি লিখেছেন " + brn.length + " সংখ্যা। সনদ দেখে আবার মিলিয়ে নিন।";
+      brnError.hidden = false; brnInput.classList.add("invalid"); valid = false;
+    }
+    if (!dob) {
+      dobError.textContent = "জন্ম তারিখ বেছে নিন।";
+      dobError.hidden = false; dobInput.classList.add("invalid"); valid = false;
+    }
+    if (!valid) return;
+
+    /* ★ API লিংক খালি থাকলে বার্তা দেখাও ★ */
+    if (!API_URL.trim()) {
+      apiNotice.hidden = false;
+      showError("API link ekhane bosan — এখনো API লিংক বসানো হয়নি, তাই যাচাই করা যাচ্ছে না। ফাইলের কোডে const API_URL = \"\"; লাইনে আপনার API লিংক বসান।");
+      return;
+    }
+
+    setLoading(true);
+    fetch(buildUrl(brn, dob), { method: "GET", headers: { "Accept": "application/json" } })
+      .then(function (res) {
+        return res.text().then(function (text) {
+          var json = null;
+          try { json = JSON.parse(text); } catch (err) { /* JSON নয় */ }
+          return { ok: res.ok, status: res.status, json: json };
+        });
+      })
+      .then(function (r) {
+        setLoading(false);
+        if (!r.json) {
+          showError("সার্ভার থেকে ঠিকমতো উত্তর আসেনি (HTTP " + r.status + ")। কিছুক্ষণ পরে আবার চেষ্টা করুন।");
+          return;
+        }
+        var data = r.json.data || null;
+        if (r.json.success === false || !data) {
+          showError(r.json.message || "এই নম্বর ও জন্ম তারিখে কোনো তথ্য পাওয়া যায়নি। নম্বর ও তারিখ মিলিয়ে আবার চেষ্টা করুন।");
+          return;
+        }
+        renderResult(data, r.json);
+      })
+      .catch(function () {
+        setLoading(false);
+        showError("ইন্টারনেট সংযোগে সমস্যা হয়েছে অথবা সার্ভারে পৌঁছানো যাচ্ছে না। সংযোগ ঠিক করে আবার চেষ্টা করুন।");
+      });
+  });
+
+  /* ---------- ফলাফল সাজানো ---------- */
+  function val(v) { return (v === null || v === undefined) ? "" : String(v).trim(); }
+
+  function genderText(g) {
+    var s = val(g).toUpperCase();
+    if (s === "MALE" || s === "M") return "পুরুষ (Male)";
+    if (s === "FEMALE" || s === "F") return "মহিলা (Female)";
+    return val(g);
+  }
+
+  function renderResult(d, root) {
+    document.getElementById("rNameBn").textContent = val(d.nameBangla) || val(d.nameEnglish) || "—";
+    document.getElementById("rNameEn").textContent = val(d.nameBangla) ? val(d.nameEnglish) : "";
+
+    var msg = document.getElementById("rMessage");
+    if (val(root.message)) { msg.textContent = val(root.message); msg.hidden = false; }
+    else msg.hidden = true;
+
+    var loc = d.registrationLocation || {};
+    var locText = [val(loc.unionOrOffice), val(loc.upazila), val(loc.district)]
+      .filter(Boolean).join(", ");
+
+    /* [লেবেল, মান, বিকল্প/ইংরেজি মান, পুরো প্রস্থ কিনা] */
+    var rows = [
+      ["জন্ম নিবন্ধন নম্বর (BRN)", val(d.brn), "", false],
+      ["লিঙ্গ (Gender)", genderText(d.gender), "", false],
+      ["জন্ম তারিখ (Date of Birth)", val(d.dateOfBirth), val(d.dateOfBirthISO), false],
+      ["জন্মস্থান", val(d.birthPlaceBangla), val(d.birthPlaceEnglish), true],
+      ["পিতার নাম", val(d.fatherNameBangla), val(d.fatherNameEnglish), false],
+      ["পিতার জাতীয়তা", val(d.fatherNationalityBangla), val(d.fatherNationalityEnglish), false],
+      ["মাতার নাম", val(d.motherNameBangla), val(d.motherNameEnglish), false],
+      ["মাতার জাতীয়তা", val(d.motherNationalityBangla), val(d.motherNationalityEnglish), false],
+      ["নিবন্ধনের তারিখ", val(d.registrationDate), val(d.registrationDateISO), false],
+      ["ইস্যুর তারিখ", val(d.issuanceDate), val(d.issuanceDateISO), false],
+      ["নিবন্ধন কার্যালয়", val(d.registrationOffice), "", true],
+      ["নিবন্ধন এলাকা (ইউনিয়ন, উপজেলা, জেলা)", locText, "", true]
+    ];
+
+    var dl = document.getElementById("rFields");
+    dl.innerHTML = "";
+    var copyLines = ["জন্ম নিবন্ধন তথ্য — Habibifix (www.habibifix.tech)", "--------------------------------"];
+    if (val(d.nameBangla)) copyLines.push("নাম (বাংলা): " + val(d.nameBangla));
+    if (val(d.nameEnglish)) copyLines.push("নাম (English): " + val(d.nameEnglish));
+
+    rows.forEach(function (row) {
+      var label = row[0], main = row[1], alt = row[2], wide = row[3];
+      if (!main && !alt) return;
+      if (alt && alt === main) alt = "";
+
+      var wrap = document.createElement("div");
+      wrap.className = "f" + (wide ? " wide" : "");
+      var dt = document.createElement("dt");
+      dt.textContent = label;
+      var dd = document.createElement("dd");
+      dd.textContent = main || alt;
+      if (main && alt) {
+        var span = document.createElement("span");
+        span.className = "alt";
+        span.textContent = alt;
+        dd.appendChild(span);
+      }
+      wrap.appendChild(dt);
+      wrap.appendChild(dd);
+      dl.appendChild(wrap);
+
+      copyLines.push(label + ": " + (main || alt) + (main && alt ? " (" + alt + ")" : ""));
+    });
+
+    var checked = document.getElementById("rCheckedAt");
+    var checkedAt = root.meta && val(root.meta.checkedAt);
+    if (checkedAt) {
+      var dtObj = new Date(checkedAt);
+      checked.textContent = "যাচাইয়ের সময়: " + (isNaN(dtObj) ? checkedAt : dtObj.toLocaleString("bn-BD"));
+      checked.hidden = false;
+    } else checked.hidden = true;
+
+    lastCopyText = copyLines.join("\n");
+    emptyState.hidden = true;
+    resultBox.hidden = false;
+    resultBox.scrollIntoView({ behavior: "smooth", block: "start" });
+    showToast("তথ্য পাওয়া গেছে");
+  }
+
+  /* ---------- কপি ---------- */
+  document.getElementById("copyBtn").addEventListener("click", function () {
+    if (!lastCopyText) return;
+    function done() { showToast("তথ্য কপি হয়েছে"); }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = lastCopyText;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch (e) { showToast("কপি করা যায়নি — লেখা সিলেক্ট করে কপি করুন"); }
+      ta.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastCopyText).then(done, fallback);
+    } else fallback();
+  });
+
+  /* ---------- প্রিন্ট ---------- */
+  document.getElementById("printBtn").addEventListener("click", function () {
+    showToast("প্রিন্ট খুলছে — না খুললে ব্রাউজারের মেনু থেকে Print বেছে নিন");
+    setTimeout(function () {
+      try { window.print(); } catch (e) { /* উপরের বার্তাই নির্দেশনা */ }
+    }, 350);
+  });
+
+  /* ---------- নতুন যাচাই ---------- */
+  document.getElementById("resetBtn").addEventListener("click", function () {
+    form.reset();
+    brnCounter.textContent = "0/17";
+    hideError();
+    resultBox.hidden = true;
+    emptyState.hidden = false;
+    lastCopyText = "";
+    brnInput.focus();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+})();
+</script>
+</body>
+</html>

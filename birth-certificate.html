@@ -259,12 +259,6 @@
       <h2 id="formTitle">তথ্য দিয়ে যাচাই করুন</h2>
       <p class="sub">জন্ম নিবন্ধন সনদে থাকা নম্বর ও জন্ম তারিখ হুবহু বসান।</p>
 
-      <!-- API লিংক বসানো না থাকলে এই সতর্কবার্তা দেখাবে -->
-      <div class="notice amber" id="apiNotice" hidden role="status">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        <span><b>API link ekhane bosan</b> <code>const API_URL="https://bangladesh.govt.hu/kapi/br.php?";</code> </span>
-      </div>
-
       <div class="notice error" id="errorBox" hidden role="alert">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
         <span id="errorText"></span>
@@ -371,19 +365,11 @@
 
 <script>
 /* ============================================================
-   ★★★  API link ekhane bosan  ★★★
-   ------------------------------------------------------------
-   নিচের লাইনে "" (খালি কোটেশন) এর ভিতরে আপনার API লিংক বসান।
-   যেমন (শুধু ফরম্যাট বোঝার জন্য):
-       const API_URL = "https://your-api-link/br.php?brn={brn}&dob={dob}";
-
-   • লিংকে {brn} ও {dob} লিখলে সেখানে ফর্মের নম্বর ও তারিখ বসবে।
-   • {brn}/{dob} না লিখে শুধু বেস লিংক বসালেও চলবে —
-     পেজ নিজে থেকে ?brn=...&dob=... যোগ করে দেবে।
-   • API থেকে JSON আসতে হবে, যার ভিতরে success ও data থাকবে।
+   API link ekhane bosan — sudhu base link, ?brn=...&dob=... chara:
+       const API_URL = "https://bangladesh.govt.hu/kapi/br.php?brn=20186113154117630&dob=2018-10-12%22;%3C/code%3E";
+   Page nije theke ?brn=...&dob=... jog kore dibe.
    ============================================================ */
 const API_URL = "";
-/* ============================================================ */
 
 (function () {
   "use strict";
@@ -396,7 +382,6 @@ const API_URL = "";
   var dobError = document.getElementById("dobError");
   var errorBox = document.getElementById("errorBox");
   var errorText = document.getElementById("errorText");
-  var apiNotice = document.getElementById("apiNotice");
   var submitBtn = document.getElementById("submitBtn");
   var submitLabel = document.getElementById("submitLabel");
   var emptyState = document.getElementById("emptyState");
@@ -405,9 +390,6 @@ const API_URL = "";
 
   var lastCopyText = "";
   var toastTimer = null;
-
-  /* API লিংক বসানো না থাকলে সতর্কবার্তা দেখাও */
-  if (!API_URL.trim()) apiNotice.hidden = false;
 
   /* জন্ম তারিখ আজকের পরে হতে পারবে না */
   dobInput.max = new Date().toISOString().slice(0, 10);
@@ -494,8 +476,7 @@ const API_URL = "";
 
     /* ★ API লিংক খালি থাকলে বার্তা দেখাও ★ */
     if (!API_URL.trim()) {
-      apiNotice.hidden = false;
-      showError("API link ekhane bosan — এখনো API লিংক বসানো হয়নি, তাই যাচাই করা যাচ্ছে না। ফাইলের কোডে const API_URL = \"\"; লাইনে আপনার API লিংক বসান।");
+      showError("API লিংক এখনো বসানো হয়নি, তাই যাচাই করা যাচ্ছে না।");
       return;
     }
 

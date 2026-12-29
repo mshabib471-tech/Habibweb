@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="light" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="shortcut icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -241,6 +241,48 @@
     .print-foot{display:block !important;text-align:center;color:#444;font-size:13px;margin-top:16px}
   }
   .print-foot{display:none}
+
+  /* ---------- WHITE GLASS (main site style) ---------- */
+  :root{--bg:#f4f7fb;--surface:rgba(255,255,255,.72);--surface-2:rgba(255,255,255,.55);
+    --ink:#0f172a;--muted:#475569;--line:rgba(148,163,184,.35);
+    --shadow:0 20px 55px rgba(15,23,42,.12),0 4px 16px rgba(79,70,229,.08);--radius:28px}
+  body{background:
+    radial-gradient(560px 380px at 8% -60px,rgba(129,140,248,.28),transparent 65%),
+    radial-gradient(620px 420px at 102% 6%,rgba(34,211,238,.24),transparent 65%),
+    radial-gradient(520px 520px at 50% 115%,rgba(167,139,250,.18),transparent 65%),
+    linear-gradient(180deg,#ffffff 0%,#f4f7fb 55%,#eef4fb 100%);
+    background-attachment:fixed;color:#0f172a}
+  .hero{background:transparent;color:#0f172a;padding:26px 18px 30px}
+  .hero::after{background:rgba(34,211,238,.16)}
+  .hero::before{border-color:rgba(79,70,229,.16)}
+  .brand{display:inline-flex;padding:8px 16px 8px 8px;border-radius:999px;
+    background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.85);
+    box-shadow:0 8px 24px rgba(15,23,42,.10);backdrop-filter:blur(16px) saturate(160%);
+    -webkit-backdrop-filter:blur(16px) saturate(160%)}
+  .brand small{color:#64748b;opacity:1}
+  .brand-mark{background:rgba(255,255,255,.9);border:1px solid rgba(226,232,240,.9);border-radius:50%}
+  .hero h1{color:#0f172a}
+  .hero p{color:#475569;opacity:1}
+  .wrap{margin-top:0}
+  .card{background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.85);
+    border-radius:28px;box-shadow:var(--shadow);
+    backdrop-filter:blur(20px) saturate(165%);-webkit-backdrop-filter:blur(20px) saturate(165%)}
+  input[type="text"],input[type="date"]{background:rgba(255,255,255,.62);
+    border:1.5px solid rgba(148,163,184,.38);border-radius:16px;
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  input:focus{background:rgba(255,255,255,.92);border-color:#6366f1;
+    box-shadow:0 0 0 4px rgba(99,102,241,.16)}
+  .btn-primary{background:linear-gradient(135deg,#4f46e5,#0891b2);border-radius:16px;
+    box-shadow:0 12px 26px rgba(79,70,229,.28)}
+  .btn-primary:hover{background:linear-gradient(135deg,#4338ca,#0e7490)}
+  .btn-ghost{background:rgba(255,255,255,.6);border:1px solid rgba(148,163,184,.38);border-radius:16px;
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .notice{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:16px}
+  .cert{background:rgba(255,255,255,.55);border:1.5px solid rgba(99,102,241,.35);border-radius:22px;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .cert-inner{background:rgba(255,255,255,.5);border-color:rgba(148,163,184,.3);border-radius:17px}
+  .empty .seal-ghost{background:rgba(255,255,255,.55);border-color:rgba(148,163,184,.45)}
+  footer{color:#64748b}
 </style>
 </head>
 <body>

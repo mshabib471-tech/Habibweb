@@ -14,26 +14,26 @@
 <meta name="description" content="জন্ম নিবন্ধন নম্বর ও জন্ম তারিখ দিয়ে জন্ম নিবন্ধনের তথ্য যাচাই করুন।" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --green:#006a4e; --green-deep:#004d38; --green-bright:#0a8a64;
-    --red:#d92b3a;
-    --bg:#eef4f1; --surface:#ffffff; --surface-2:#f4f8f6;
-    --ink:#14201b; --muted:#5b6d65; --line:#dbe6e0;
+    --green:#4f46e5; --green-deep:#020617; --green-bright:#0891b2;
+    --red:#dc2626;
+    --bg:#f8fafc; --surface:#ffffff; --surface-2:#f1f5f9;
+    --ink:#0f172a; --muted:#475569; --line:#e2e8f0;
     --amber-bg:#fff6e0; --amber-line:#e8c96a; --amber-ink:#6d5410;
     --error-bg:#fdeeee; --error-line:#f0b4b8; --error-ink:#8c1d27;
-    --ok-bg:#e6f5ee; --ok-ink:#00573f;
-    --shadow:0 10px 30px rgba(0,60,42,.10), 0 2px 8px rgba(0,60,42,.06);
+    --ok-bg:#ecfdf5; --ok-ink:#047857;
+    --shadow:0 10px 30px rgba(15,23,42,.10), 0 2px 8px rgba(79,70,229,.08);
     --radius:18px;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#0d1512; --surface:#16211c; --surface-2:#1b2922;
-      --ink:#e9f2ed; --muted:#9db3a8; --line:#2a3a32;
+      --bg:#020617; --surface:#0f172a; --surface-2:#1e293b;
+      --ink:#f1f5f9; --muted:#94a3b8; --line:#1e293b;
       --amber-bg:#2c2410; --amber-line:#7a6420; --amber-ink:#f0d48a;
       --error-bg:#33171a; --error-line:#7a3038; --error-ink:#f3b3b9;
-      --ok-bg:#123528; --ok-ink:#8fe0c0;
+      --ok-bg:#022c22; --ok-ink:#6ee7b7;
       --shadow:0 10px 30px rgba(0,0,0,.45);
     }
   }
@@ -41,7 +41,7 @@
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0; background:var(--bg); color:var(--ink);
-    font-family:"Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-family:"Plus Jakarta Sans","Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;
     line-height:1.55;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
@@ -51,12 +51,12 @@
 
   /* ---------- Header ---------- */
   .hero{
-    background:linear-gradient(150deg,var(--green-deep) 0%,var(--green) 55%,var(--green-bright) 100%);
+    background:linear-gradient(150deg,#020617 0%,#1e1b4b 45%,#4f46e5 75%,#0891b2 100%);
     color:#fff; padding:30px 18px 64px; position:relative; overflow:hidden;
   }
   .hero::after{
     content:""; position:absolute; right:-70px; top:-70px; width:240px; height:240px;
-    border-radius:50%; background:rgba(242,68,82,.28);
+    border-radius:50%; background:rgba(34,211,238,.25);
   }
   .hero::before{
     content:""; position:absolute; right:-30px; top:-30px; width:160px; height:160px;
@@ -114,7 +114,7 @@
     transition:border-color .15s, box-shadow .15s;
   }
   input[type="text"]{letter-spacing:.6px;font-variant-numeric:tabular-nums;padding-right:64px}
-  input:focus{border-color:var(--green-bright);box-shadow:0 0 0 3px rgba(10,138,100,.18);background:var(--surface)}
+  input:focus{border-color:var(--green-bright);box-shadow:0 0 0 3px rgba(79,70,229,.18);background:var(--surface)}
   input.invalid{border-color:var(--red);box-shadow:0 0 0 3px rgba(217,43,58,.15)}
   .counter{
     position:absolute;right:12px;top:50%;transform:translateY(-50%);
@@ -248,7 +248,7 @@
 <header class="hero">
   <div class="hero-inner">
     <div class="brand">
-      <span class="brand-mark" aria-hidden="true">H</span>
+      <img src="/logo.svg" alt="Habib iFix" class="brand-mark" style="object-fit:contain;padding:2px">
       <span>Habibifix<small>www.habibifix.tech</small></span>
     </div>
     <h1>জন্ম নিবন্ধন যাচাই</h1>

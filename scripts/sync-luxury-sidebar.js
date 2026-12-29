@@ -10,7 +10,7 @@ const SIDEBAR_HTML = `    <!-- Mobile Backdrop -->
         <div class="p-4 border-b sidebar-divider flex flex-col gap-3">
             <div class="flex items-center justify-between">
                 <a href="index.html" class="flex items-center gap-2 group">
-                    <img src="/logo.png" class="w-8 h-8 rounded-lg object-contain shadow-sm" alt="Habib iFix">
+                    <img src="/logo.svg" class="w-8 h-8 rounded-lg object-contain shadow-sm" alt="Habib iFix">
                     <div class="flex flex-col">
                         <span class="text-xs font-black tracking-wider uppercase brand-name-habib">Habib iFix</span>
                         <span class="text-[9px] text-cyan-500 font-mono font-bold tracking-tight">MASTER LAB</span>
@@ -111,7 +111,7 @@ const HEADER_HTML = `    <!-- Main Content Wrapper (adjust for sidebar) -->
                         <i class="fa-solid fa-bars text-lg text-slate-800 dark:text-white"></i>
                     </button>
                     <a href="index.html" class="lg:hidden flex items-center gap-2">
-                        <img src="/logo.png" class="w-7 h-7 rounded-lg object-contain" alt="Habib iFix">
+                        <img src="/logo.svg" class="w-7 h-7 rounded-lg object-contain" alt="Habib iFix">
                         <span class="text-xs font-black uppercase brand-name-habib">Habib iFix</span>
                     </a>
                 </div>

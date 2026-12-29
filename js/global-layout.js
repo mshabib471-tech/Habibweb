@@ -97,7 +97,7 @@
     var textClass = opts.textClass || 'global-brand-text';
     return (
       '<a href="' + href + '" class="global-brand-lockup" title="' + BRAND_TEXT + '">' +
-        '<img src="/logo.png" class="' + imgClass + '" alt="Habib iFix">' +
+        '<img src="/logo.svg" class="' + imgClass + '" alt="Habib iFix">' +
         '<span class="' + textClass + '">' + BRAND_TEXT + '</span>' +
       '</a>'
     );
@@ -300,7 +300,7 @@
         '<div class="p-4 border-b sidebar-divider flex flex-col gap-3">' +
           '<div class="flex items-center justify-between gap-2">' +
             '<a href="index.html" class="flex items-center gap-2.5 group overflow-hidden min-w-0" title="' + BRAND_TEXT + '">' +
-              '<img src="/logo.png" class="w-8 h-8 rounded-xl object-contain shadow-sm shrink-0" alt="Habib iFix">' +
+              '<img src="/logo.svg" class="w-8 h-8 rounded-xl object-contain shadow-sm shrink-0" alt="Habib iFix">' +
               '<div class="sidebar-brand-text flex flex-col min-w-0">' +
                 '<span class="text-sm font-black tracking-tight text-slate-900 whitespace-nowrap leading-tight">' + BRAND_TEXT + '</span>' +
                 '<span class="text-[9px] text-sky-600 font-mono font-bold tracking-widest uppercase">MASTER LAB</span>' +

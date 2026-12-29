@@ -9,7 +9,11 @@
   },
   "rewrites": [
     {
-      "source": "/api/(.*)",
+      "source": "/api/br",
+      "destination": "/api/br"
+    },
+    {
+      "source": "/api/((?!br$).*)",
       "destination": "/api"
     }
   ]

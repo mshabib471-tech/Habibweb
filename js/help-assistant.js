@@ -142,6 +142,10 @@
           '</button>' +
         '</div>' +
       '</div>' +
+      '<div style="display:flex;gap:8px;padding:10px 13px 0;background:#f8fafc;">' +
+        '<a href="tel:+8801868461587" style="flex:1;text-align:center;padding:11px 6px;border-radius:12px;background:#4f46e5;color:#fff!important;font-weight:800;font-size:14px;text-decoration:none;">📞 কল করুন</a>' +
+        '<a href="https://wa.me/8801868461577" target="_blank" rel="noopener noreferrer" style="flex:1;text-align:center;padding:11px 6px;border-radius:12px;background:#059669;color:#fff!important;font-weight:800;font-size:14px;text-decoration:none;">WhatsApp</a>' +
+      '</div>' +
       '<div id="habibHelpMessages" class="habib-help-body">' +
         '<div class="habib-help-msg bot">' + welcomeText + '</div>' +
       '</div>' +

@@ -489,14 +489,14 @@
   }
 })();
 
-// Sticky mobile Call/WhatsApp bar + trust footer (added 2026-12-30)
+// Help Assistant everywhere (Call/WhatsApp live inside the help box, no sticky popup bar)
 document.addEventListener('DOMContentLoaded', function () {
-  if (!document.getElementById('habib-sticky-bar')) {
-    var st = document.createElement('style');
-    st.textContent = '#habib-sticky-bar{display:none}@media(max-width:768px){#habib-sticky-bar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:9999;gap:8px}body{padding-bottom:76px}}#habib-sticky-bar a{flex:1;text-align:center;padding:14px 6px;border-radius:16px;font-weight:800;font-size:15px;color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(15,23,42,.25);font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif}';
-    document.head.appendChild(st);
-    var bar = document.createElement('div'); bar.id = 'habib-sticky-bar';
-    bar.innerHTML = '<a href="tel:+8801868461587" style="background:#4f46e5">📞 কল করুন</a><a href="https://wa.me/8801868461577?text=' + encodeURIComponent('আসসালামু আলাইকুম, আমার ফোনের সমস্যার দাম জানতে চাই।') + '" target="_blank" rel="noopener" style="background:#059669">WhatsApp</a>';
-    document.body.appendChild(bar);
+  var old = document.getElementById('habib-sticky-bar');
+  if (old) old.remove();
+  if (!window.__habibHelpAssistantMounted && !document.querySelector('script[src*="help-assistant"]')) {
+    var s = document.createElement('script');
+    s.src = '/js/help-assistant.js';
+    s.defer = true;
+    document.body.appendChild(s);
   }
 });

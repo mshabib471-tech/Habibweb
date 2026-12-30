@@ -3661,7 +3661,7 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{borde
                                 inStock: data.product.inStock !== false
                             });
                         } catch (fsWriteErr) {
-                            console.warn('Firestore product save notice:', fsWriteErr.message || fsWriteErr);
+                            console.warn('Firestore product save notice:', fsWriteErr.message || fsWriteErr); alert('Product saved in shop API, but Firestore live sync failed: '+(fsWriteErr.message||fsWriteErr)+' — Firebase Console-এ firestore.rules deploy করুন, না হলে লাইভ শপে আসবে না।');
                         }
                     }
                     closeAdminProductModal();

@@ -956,8 +956,7 @@
             </div>
 
             <!-- Featured Products Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                
+            <div id="homeFeaturedProducts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 <!-- Product 1: iPhone Original OLED -->
                 <div class="glass-card rounded-[28px] overflow-hidden flex flex-col justify-between group border border-slate-200/80 hover:border-emerald-400 transition-all duration-300 hover:-translate-y-1.5 shadow-lg">
                     <div>
@@ -1757,5 +1756,13 @@
     <script src="/js/help-assistant.js"></script>
     <!-- Firebase Auth Integration Script -->
     <script type="module" src="/js/site-auth.js"></script>
+<script>
+(function(){var g=document.getElementById('homeFeaturedProducts');if(!g)return;
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+fetch('/api/products?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+var list=(d.products||[]).filter(function(x){return x.inStock!==false}).slice(0,4);if(!list.length)return;
+g.innerHTML=list.map(function(x){return '<div class="glass-card rounded-[28px] overflow-hidden flex flex-col justify-between group border border-slate-200/80 hover:border-emerald-400 transition-all duration-300 hover:-translate-y-1.5 shadow-lg"><div><div class="h-44 w-full overflow-hidden relative bg-slate-100"><img src="'+esc(x.image||'/public/assets/products/hero_editorial.jpg')+'" alt="'+esc(x.name)+'" loading="lazy" class="w-full h-full object-cover"><span class="absolute top-3 right-3 bg-white/95 text-emerald-700 text-xs font-bold px-2 py-0.5 rounded-lg border border-emerald-200">In Stock</span></div><div class="p-5"><span class="text-[10px] text-sky-600 font-mono font-bold uppercase">'+esc(x.catLabel||x.category||'')+'</span><h3 class="font-bold text-sm text-slate-900 mt-1 mb-2 line-clamp-2">'+esc(x.name)+'</h3><p class="text-xs text-slate-600 line-clamp-2">'+esc(x.specs||x.description||'')+'</p></div></div><div class="px-5 pb-5"><div class="pt-3 border-t border-slate-200/80 flex items-center justify-between"><div class="text-base font-black text-emerald-700 whitespace-nowrap">\u09F3'+Number(x.price||0).toLocaleString('en-US')+'</div><a href="iFix.html" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-xl">Order</a></div></div></div>'}).join('');
+}).catch(function(){});})();
+</script>
 </body>
 </html>

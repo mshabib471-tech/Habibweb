@@ -2497,6 +2497,25 @@
               `;
               const waText = encodeURIComponent(`Hello Habib Bhai, I placed Order ${orderIdStr} for ${data.productName} (Total: ${verifiedPriceStr}, ${data.deliveryZoneLabel}, Cash on Delivery). Name: ${payload.customerName}, Phone: ${payload.phone}, Address: ${payload.address}`);
               document.getElementById('successWaBtn').href = `https://wa.me/8801868461577?text=${waText}`;
+              // Backup: persist order to Firestore (admin reads orders collection)
+              try {
+                if (window.HabibAuth && window.HabibAuth.db) {
+                  const fsMod = await import('https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js');
+                  await fsMod.setDoc(fsMod.doc(window.HabibAuth.db, 'orders', String(orderIdStr)), {
+                    id: Number(data.orderId)||1, orderCode: orderIdStr,
+                    customerName: payload.customerName.slice(0,100), phone: payload.phone.slice(0,30),
+                    address: payload.address.slice(0,300), customerEmail: payload.customerEmail||'',
+                    email: payload.customerEmail||'', customerNote: (payload.customerNote||'').slice(0,400),
+                    productName: String(data.productName||'').slice(0,500),
+                    items: (data.items||[]).map(it=>({productId:Number(it.productId),productName:String(it.productName||''),variantLabel:String(it.variantLabel||''),unitPrice:Number(it.unitPrice||0),quantity:Number(it.quantity||1)})),
+                    quantity: Number(data.quantity||1), deliveryZone: payload.deliveryZone,
+                    deliveryZoneLabel: data.deliveryZoneLabel||'', deliveryCharge: Number(data.deliveryCharge||0),
+                    subtotal: Number(data.subtotal||0), totalAmount: Number(data.totalAmount||0),
+                    price: verifiedPriceStr, paymentMethod: 'Cash on Delivery', status: 'Pending',
+                    createdAt: new Date().toISOString(), date: new Date().toLocaleDateString('en-GB')
+                  }, { merge: true });
+                }
+              } catch (fsOrderErr) { console.warn('Firestore order backup:', fsOrderErr.message); }
               document.getElementById('successModal').style.display = 'flex';
             } else if (errBox) {
               errBox.textContent = data.error || 'অর্ডার সাবমিট করা যায়নি।';

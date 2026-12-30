@@ -84,7 +84,7 @@
     <!-- Theme Manager -->
     <script src="/js/theme.js"></script>
     <script src="/js/global-layout.js"></script>
-</head>
+<style id="course-price-fix">.course-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap}.course-price{white-space:nowrap!important;overflow-wrap:normal!important;word-break:keep-all!important;font-size:14px!important;flex:0 0 auto}.enroll-btn{white-space:nowrap!important;flex:0 0 auto}h1,h2,h3{overflow-wrap:normal!important;word-break:keep-all!important}</style></head>
 <body class="antialiased selection:bg-indigo-500 selection:text-white font-sans">
 
     
@@ -487,9 +487,9 @@
                             <div class="pt-3 border-t border-slate-200/80 dark:border-white/10 flex items-center justify-between gap-3">
                                 <div>
                                     <span class="text-[10px] text-slate-500 dark:text-slate-400 block uppercase font-medium">Course Fee</span>
-                                    <span class="text-base font-black text-indigo-600 dark:text-cyan-400 font-mono">${item.price}</span>
+                                    <span class="course-price text-base font-black text-indigo-600 dark:text-cyan-400 font-mono">${item.price}</span>
                                 </div>
-                                <button onclick="openEnrollModal('${item.title}', '${item.price}')" class="bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow transition-all flex items-center gap-1.5 cursor-pointer">
+                                <button onclick="openEnrollModal('${item.title}', '${item.price}')" class="enroll-btn bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow transition-all flex items-center gap-1.5 cursor-pointer">
                                     <i class="fa-solid fa-graduation-cap"></i> Enroll Now
                                 </button>
                             </div>

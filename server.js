@@ -4562,6 +4562,13 @@ app.get('/api/orders/track', (req, res) => {
   if (!order) {
     return res.status(404).json({ error: `Order "${rawCode}" was not found.` });
   }
+  const phoneDigits = String(req.query.phone || '').replace(/\D/g, '');
+  const orderPhone = String(order.phone || order.customerPhone || '').replace(/\D/g, '');
+  if (orderPhone) {
+    if (!phoneDigits || phoneDigits.slice(-10) !== orderPhone.slice(-10)) {
+      return res.status(403).json({ error: 'Phone number does not match this order.' });
+    }
+  }
   res.json({ success: true, order: serializePublicOrderStatus(order) });
 });
 

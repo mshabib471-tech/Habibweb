@@ -1254,6 +1254,69 @@
             </div>
         </section>
 
+
+        <!-- Repair tracking + price checker + videos -->
+        <section class="mb-16 w-full max-w-full overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="glass-card rounded-[28px] border border-slate-200 p-6 shadow-lg">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-1">রিপেয়ার / অর্ডার ট্র্যাকিং</h2>
+              <p class="text-xs sm:text-sm text-slate-600 mb-4">অর্ডার আইডি আর মোবাইল নম্বর দিন — অবস্থা দেখুন।</p>
+              <form id="homeTrackForm" class="flex flex-col sm:flex-row gap-2">
+                <input id="homeTrackCode" required placeholder="অর্ডার আইডি (HIF-100001)" class="flex-1 min-w-0 rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-emerald-500">
+                <input id="homeTrackPhone" required type="tel" placeholder="মোবাইল নম্বর" class="flex-1 min-w-0 rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-emerald-500">
+                <button class="rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-5 py-2.5 text-sm whitespace-nowrap">ট্র্যাক করুন</button>
+              </form>
+              <div id="homeTrackResult" class="mt-4 text-sm"></div>
+            </div>
+            <div class="glass-card rounded-[28px] border border-slate-200 p-6 shadow-lg">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-1">দাম চেকার</h2>
+              <p class="text-xs sm:text-sm text-slate-600 mb-4">ব্র্যান্ড, মডেল আর সমস্যা বাছুন।</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <select id="pcBrand" class="rounded-xl border border-slate-300 px-3 py-2.5 text-sm min-w-0"><option>Samsung</option><option>Xiaomi / Redmi</option><option>iPhone</option><option>Vivo</option><option>Oppo / Realme</option><option>অন্যান্য</option></select>
+                <input id="pcModel" placeholder="মডেল (যেমন A52)" class="rounded-xl border border-slate-300 px-3 py-2.5 text-sm min-w-0">
+                <select id="pcProblem" class="rounded-xl border border-slate-300 px-3 py-2.5 text-sm min-w-0"><option>ডিসপ্লে ভাঙা</option><option>ব্যাটারি</option><option>চার্জ হয় না</option><option>লক / FRP</option><option>পানিতে পড়েছে</option><option>মাদারবোর্ড / ডেড</option></select>
+              </div>
+              <div id="pcResult" class="mt-4 text-sm"></div>
+              <button id="pcBtn" class="mt-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-5 py-2.5 text-sm whitespace-nowrap">দাম দেখুন</button>
+            </div>
+          </div>
+          <div class="mt-10">
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-1">আমাদের ওয়াজ ভিডিও</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mb-4">Habib ifix পেজের নতুন ভিডিও দেখুন।</p>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <a href="https://facebook.com/reel/1055701183519034/" target="_blank" rel="noopener" class="glass-card rounded-3xl border border-slate-200 p-5 shadow hover:-translate-y-1 transition-all"><div class="text-3xl mb-2">▶️</div><p class="font-bold text-sm text-slate-900">বেলালকে কাবার ছাদে তুলে আজান</p><p class="text-xs text-emerald-700 font-bold mt-2 whitespace-nowrap">ভিডিও দেখুন →</p></a>
+              <a href="https://facebook.com/reel/29534801232797601/" target="_blank" rel="noopener" class="glass-card rounded-3xl border border-slate-200 p-5 shadow hover:-translate-y-1 transition-all"><div class="text-3xl mb-2">▶️</div><p class="font-bold text-sm text-slate-900">কবরে কোলে তুলে নেন</p><p class="text-xs text-emerald-700 font-bold mt-2 whitespace-nowrap">ভিডিও দেখুন →</p></a>
+              <a href="https://facebook.com/reel/1173959102050343/" target="_blank" rel="noopener" class="glass-card rounded-3xl border border-slate-200 p-5 shadow hover:-translate-y-1 transition-all"><div class="text-3xl mb-2">▶️</div><p class="font-bold text-sm text-slate-900">মসজিদের পাশ দিয়ে চলে গেছ</p><p class="text-xs text-emerald-700 font-bold mt-2 whitespace-nowrap">ভিডিও দেখুন →</p></a>
+              <a href="https://facebook.com/reel/1723988372716774/" target="_blank" rel="noopener" class="glass-card rounded-3xl border border-slate-200 p-5 shadow hover:-translate-y-1 transition-all"><div class="text-3xl mb-2">▶️</div><p class="font-bold text-sm text-slate-900">ওমর (রা.)-এর জুব্বা</p><p class="text-xs text-emerald-700 font-bold mt-2 whitespace-nowrap">ভিডিও দেখুন →</p></a>
+            </div>
+          </div>
+        </section>
+        <script>
+        (function(){
+          var steps=['Received','Diagnosing','Waiting','Ready','Delivered'];
+          var labels=['গ্রহণ করা হয়েছে','চেক করা হচ্ছে','পার্টসের অপেক্ষা','রেডি','ডেলিভারি হয়েছে'];
+          function stepIdx(st){st=String(st||'').toLowerCase();if(/deliver|complete|done/.test(st))return 4;if(/ready|shipped/.test(st))return 3;if(/wait|parts|processing|repair/.test(st))return 2;if(/diagnos|check|confirm/.test(st))return 1;return 0;}
+          var f=document.getElementById('homeTrackForm');
+          if(f)f.addEventListener('submit',async function(e){e.preventDefault();var box=document.getElementById('homeTrackResult');box.textContent='খোঁজা হচ্ছে…';
+            try{var code=document.getElementById('homeTrackCode').value.trim(),phone=document.getElementById('homeTrackPhone').value.trim();
+            var r=await fetch('/api/orders/track?code='+encodeURIComponent(code)+'&phone='+encodeURIComponent(phone),{cache:'no-store'});var d=await r.json().catch(function(){return{}});
+            if(!r.ok||!d.order){box.innerHTML='<p class="text-rose-700 font-bold">অর্ডার পাওয়া যায়নি — আইডি ও মোবাইল নম্বর মিলিয়ে আবার দেখুন।</p>';return;}
+            var idx=stepIdx(d.order.status);
+            box.innerHTML='<p class="font-bold text-slate-900 mb-3">'+d.order.orderCode+' — '+(d.order.productName||'')+'</p><div class="flex flex-wrap gap-1.5">'+labels.map(function(l,i){return '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap '+(i<=idx?'bg-emerald-600 text-white':'bg-slate-100 text-slate-500')+'">'+l+'</span>'}).join('')+'</div>';
+            }catch(err){box.innerHTML='<p class="text-rose-700 font-bold">এখন চেক করা যাচ্ছে না, পরে আবার চেষ্টা করুন।</p>';}});
+          var btn=document.getElementById('pcBtn');
+          if(btn)btn.addEventListener('click',async function(){var brand=document.getElementById('pcBrand').value,model=document.getElementById('pcModel').value.trim(),prob=document.getElementById('pcProblem').value,box=document.getElementById('pcResult');
+            var msg='আসসালামু আলাইকুম, আমার '+brand+' '+model+' ফোনের '+prob+' সমস্যা। দাম কত লাগবে?';
+            var wa='<a class="inline-block mt-2 rounded-xl bg-emerald-600 text-white font-bold px-4 py-2 text-sm whitespace-nowrap" target="_blank" rel="noopener" href="https://wa.me/8801868461577?text='+encodeURIComponent(msg)+'">WhatsApp-এ দাম জানুন</a>';
+            box.textContent='দাম খোঁজা হচ্ছে…';
+            try{var r=await fetch('/api/products');var d=await r.json();var key=prob.indexOf('ডিসপ্লে')>-1?'display':prob.indexOf('ব্যাটারি')>-1?'battery':'';
+              var items=(d.products||[]).filter(function(x){return x.price>0&&(!key||String(x.category||'').toLowerCase().indexOf(key)>-1)&&(!model||String(x.name||'').toLowerCase().indexOf(model.toLowerCase())>-1)});
+              if(items.length){var ps=items.map(function(x){return Number(x.price)});box.innerHTML='<p class="font-bold text-slate-900">আনুমানিক পার্টসের দাম: ৳'+Math.min.apply(null,ps).toLocaleString()+' – ৳'+Math.max.apply(null,ps).toLocaleString()+'</p><p class="text-xs text-slate-600 mt-1">সার্ভিস চার্জসহ সঠিক দাম মডেল দেখে বলা যাবে।</p>'+wa;}
+              else box.innerHTML='<p class="font-bold text-slate-900">এই মডেলের দাম এখনো বসানো হয়নি।</p>'+wa;
+            }catch(err){box.innerHTML='<p class="font-bold text-slate-900">দাম জানতে WhatsApp করুন।</p>'+wa;}});
+        })();
+        </script>
+
         <!-- ================= CUSTOMER TESTIMONIALS SLIDER ================= -->
         <section class="mb-24 w-full max-w-full overflow-hidden">
             <div class="text-center max-w-2xl mx-auto mb-10">

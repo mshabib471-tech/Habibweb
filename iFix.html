@@ -822,7 +822,7 @@
             </div>
             <div class="px-4 sm:px-5 pt-3 pb-2 border-b border-slate-100 bg-slate-50/70">
                 <form onsubmit="event.preventDefault(); trackSingleOrderByCode();" class="flex items-center gap-2">
-                    <input type="text" id="trackOrderCodeInput" placeholder="অর্ডার আইডি লিখুন (যেমন: HIF-100001)" class="flex-1 min-h-[38px] bg-white border border-slate-300 focus:border-[#1d4ed8] rounded-xl px-3 py-1.5 text-xs font-mono-num text-slate-900 outline-none">
+                    <input type="tel" id="trackOrderPhoneInput" placeholder="মোবাইল নম্বর" class="w-32 min-h-[38px] bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-xs text-slate-900 outline-none"><input type="text" id="trackOrderCodeInput" placeholder="অর্ডার আইডি লিখুন (যেমন: HIF-100001)" class="flex-1 min-h-[38px] bg-white border border-slate-300 focus:border-[#1d4ed8] rounded-xl px-3 py-1.5 text-xs font-mono-num text-slate-900 outline-none">
                     <button type="submit" class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#1d4ed8] hover:bg-[#1e3a8a] text-white text-xs font-bold cursor-pointer shrink-0">Track</button>
                 </form>
                 <div id="trackOrderResultBox" class="hidden mt-2"></div>
@@ -2591,7 +2591,7 @@
 
           try {
             let tracked = null;
-            const res = await fetch('/api/orders/track?code=' + encodeURIComponent(code), { cache: 'no-store' });
+            const res = await fetch('/api/orders/track?code=' + encodeURIComponent(code) + '&phone=' + encodeURIComponent((document.getElementById('trackOrderPhoneInput')||{}).value||''), { cache: 'no-store' });
             if (res.ok) {
               const data = await res.json().catch(() => ({}));
               if (data && data.order) tracked = data.order;

@@ -16,5 +16,27 @@
       "source": "/api/((?!br$).*)",
       "destination": "/api"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/shop",
+      "destination": "/iFix",
+      "permanent": false
+    },
+    {
+      "source": "/bg-remover",
+      "destination": "/background-remover",
+      "permanent": false
+    },
+    {
+      "source": "/frp-2027",
+      "destination": "/frp",
+      "permanent": false
+    },
+    {
+      "source": "/passport-application",
+      "destination": "/services",
+      "permanent": false
+    }
   ]
 }

@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var BRAND_TEXT = '𝐇𝐚𝐛𝐢𝐛 𝐢𝐅𝐢𝐱.𝐓𝐞𝐜𝐡';
+  var BRAND_TEXT = 'Habib iFix.Tech';
 
   var ICONS = {
     LOGIN: 'https://static.vecteezy.com/system/resources/previews/071/395/775/non_2x/solid-login-icon-for-secure-authentication-in-web-and-mobile-ui-free-vector.jpg',
@@ -43,8 +43,8 @@
   ];
 
   var MENU_UTILITY = [
-    { page: 'contact.html', label: 'Support', icon: 'fa-headset' },
-    { page: 'about.html', label: 'Settings', icon: 'fa-gear' }
+    { page: 'contact.html', label: 'Contact', icon: 'fa-headset' },
+    { page: 'about.html', label: 'About', icon: 'fa-gear' }
   ];
 
   function escapeStr(str) {
@@ -488,3 +488,15 @@
     injectGlobalScrollTopButton();
   }
 })();
+
+// Sticky mobile Call/WhatsApp bar + trust footer (added 2026-12-30)
+document.addEventListener('DOMContentLoaded', function () {
+  if (!document.getElementById('habib-sticky-bar')) {
+    var st = document.createElement('style');
+    st.textContent = '#habib-sticky-bar{display:none}@media(max-width:768px){#habib-sticky-bar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:9999;gap:8px}body{padding-bottom:76px}}#habib-sticky-bar a{flex:1;text-align:center;padding:14px 6px;border-radius:16px;font-weight:800;font-size:15px;color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(15,23,42,.25);font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif}';
+    document.head.appendChild(st);
+    var bar = document.createElement('div'); bar.id = 'habib-sticky-bar';
+    bar.innerHTML = '<a href="tel:+8801868461587" style="background:#4f46e5">📞 কল করুন</a><a href="https://wa.me/8801868461577?text=' + encodeURIComponent('আসসালামু আলাইকুম, আমার ফোনের সমস্যার দাম জানতে চাই।') + '" target="_blank" rel="noopener" style="background:#059669">WhatsApp</a>';
+    document.body.appendChild(bar);
+  }
+});

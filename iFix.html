@@ -1174,7 +1174,7 @@
         let products = [];
 
         // Storefront Filter & View State
-        let activeCategoryFilter = 'all';
+        let activeCategoryFilter = (new URLSearchParams(window.location.search).get('category') || 'all').toLowerCase();
         let activeSearchQuery = '';
         let activeSortMode = 'featured';
         let offersOnlyMode = false;
@@ -1852,6 +1852,7 @@
 
         function selectCategoryFilter(slug) {
           activeCategoryFilter = slug || 'all';
+          try { const u = new URL(window.location.href); if (activeCategoryFilter === 'all') u.searchParams.delete('category'); else u.searchParams.set('category', activeCategoryFilter); window.history.replaceState({}, '', u); } catch (e) {}
           const sel = document.getElementById('toolbarCatSelect');
           if (sel) sel.value = activeCategoryFilter;
           renderCategoryNavigation();
@@ -3175,7 +3176,7 @@
           syncScrollTopBtn();
           testConnection().catch(() => {});
           renderStorefrontUI();
-          loadStorefrontData();
+          loadStorefrontData().then(() => { if (activeCategoryFilter !== 'all') { renderStorefrontUI(); scrollToSection('catalogSection'); } });
 
           if (window.HabibAuth && window.HabibAuth.waitForAuthReady) {
             window.HabibAuth.waitForAuthReady().then(() => {

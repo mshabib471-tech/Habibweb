@@ -1345,7 +1345,7 @@
                 <img src="${escapeShopHtml(p.image || FALLBACK_SVG)}" alt="${escapeShopHtml(p.name)}" onerror="this.src='${FALLBACK_SVG}';" class="w-14 h-14 rounded-xl object-contain bg-white border border-slate-200 p-1 shrink-0 cursor-pointer" onclick="closeWishlistModal(); openProductDetail(${Number(p.id)});">
                 <div class="flex-1 min-w-0">
                   <h4 onclick="closeWishlistModal(); openProductDetail(${Number(p.id)});" class="text-xs font-bold text-slate-900 truncate cursor-pointer hover:text-[#1d4ed8]">${escapeShopHtml(p.name)}</h4>
-                  <p class="text-xs font-mono-num font-extrabold text-[#dc2626] mt-0.5">৳${price.toLocaleString()}</p>
+                  <p class="text-xs font-mono-num font-extrabold text-[#dc2626] mt-0.5">${price===0?'ফ্রি':('৳'+price.toLocaleString())}</p>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
                   <button type="button" onclick="quickAddToCart(${Number(p.id)})" class="px-2.5 py-2 rounded-lg bg-[#1d4ed8] hover:bg-[#1e3a8a] text-white text-[11px] font-bold cursor-pointer">Add</button>
@@ -1685,7 +1685,7 @@
                 <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2">
                   <h3 class="font-bold text-xs sm:text-sm text-slate-900 group-hover:text-[#1d4ed8] line-clamp-2 leading-snug min-h-[2.35rem] transition-colors">${escapeShopHtml(displayTitle)}</h3>
                   <div class="flex items-baseline flex-wrap gap-2">
-                    <span class="text-sm sm:text-base font-extrabold text-[#dc2626] font-mono-num">৳${priceNum.toLocaleString()}</span>
+                    <span class="text-sm sm:text-base font-extrabold text-[#dc2626] font-mono-num">${priceNum===0?'ফ্রি':('৳'+priceNum.toLocaleString())}</span>
                     ${oldPriceNum > priceNum ? `<span class="text-[11px] sm:text-xs text-slate-400 line-through font-mono-num">৳${oldPriceNum.toLocaleString()}</span>` : ''}
                   </div>
                 </div>
@@ -2119,7 +2119,7 @@
           const oldPrice = Math.max(price, Number(detailSelectedVariant ? detailSelectedVariant.oldPrice : detailProduct.oldPrice) || price);
           const discPct = oldPrice > price ? Math.round(((oldPrice - price) / oldPrice) * 100) : 0;
 
-          document.getElementById('detailPrice').textContent = '৳' + price.toLocaleString();
+          document.getElementById('detailPrice').textContent = price===0 ? 'ফ্রি (Free)' : ('৳' + price.toLocaleString());
           const oldEl = document.getElementById('detailOldPrice');
           if (oldPrice > price) {
             oldEl.textContent = '৳' + oldPrice.toLocaleString();

@@ -4879,6 +4879,44 @@
       "stockCount": 68,
       "sortOrder": 98,
       "badge": ""
+    },
+    {
+      "id": 103,
+      "name": "ফেসবুক ফ্রি ভেরিফাই সার্ভিস",
+      "nameEn": "Facebook Free Verify Service",
+      "nameBn": "ফেসবুক ফ্রি ভেরিফাই সার্ভিস",
+      "category": "online",
+      "catLabel": "Online",
+      "price": 0,
+      "oldPrice": 0,
+      "rating": 5,
+      "reviews": 0,
+      "image": "/habibifix-verify-poster.svg",
+      "gallery": [
+        "/habibifix-verify-poster.svg"
+      ],
+      "variants": [
+        {
+          "id": "free",
+          "label": "Free / ফ্রি",
+          "price": 0,
+          "oldPrice": 0
+        }
+      ],
+      "colors": [],
+      "specs": "Online Social Service — কার্ড লাগবে না",
+      "description": "আপনার ফেসবুক ফ্রিতে ভেরিফাই করার অপশন আসছে, কিন্তু কার্ড নেই বলে করতে পারছেন না? Habibifix করে দিবে — আমাদের এখনই ইনবক্স করুন। ১০০% সেফ ও নিরাপদ, কার্ড লাগবে না, সফল না হলে টাকা লাগবে না। সুযোগ সীমিত, দেরি না করে এখনই ইনবক্স করুন! যোগাযোগ: WhatsApp https://wa.me/8801868461577 | Facebook https://www.facebook.com/habibifix.tech",
+      "benefitsTitle": "কেন এই সার্ভিসটি নেবেন?",
+      "features": [
+        "১০০% সেফ ও নিরাপদ",
+        "কার্ড লাগবে না",
+        "সফল না হলে টাকা লাগবে না"
+      ],
+      "callPhone": "01868-461577",
+      "inStock": true,
+      "stockCount": 999,
+      "sortOrder": 103,
+      "badge": "FREE"
     }
   ],
   "deletedProductIds": [],
@@ -4891,7 +4929,7 @@
   "nextAiMsgId": 1,
   "nextOrderId": 1,
   "nextOrderSeq": 100001,
-  "nextProductId": 99,
+  "nextProductId": 104,
   "nextUserId": 1,
   "nextOfferId": 6,
   "auditLogs": [],
@@ -5013,10 +5051,23 @@
       "accentColor": "#1d4ed8",
       "sortOrder": 9,
       "active": true
+    },
+    {
+      "id": 11,
+      "slug": "online",
+      "shelfNumber": "CAT 11",
+      "name": "Online",
+      "nameBn": "অনলাইন সার্ভিস",
+      "subtitle": "Online Social Service — Facebook Free Verify",
+      "icon": "fa-circle-check",
+      "bannerImage": "/habibifix-verify-poster.svg",
+      "accentColor": "#2563eb",
+      "sortOrder": 11,
+      "active": true
     }
   ],
   "deletedCategoryIds": [],
-  "nextCategoryId": 10,
+  "nextCategoryId": 12,
   "banners": [
     {
       "id": 1,

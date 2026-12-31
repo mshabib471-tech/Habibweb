@@ -108,9 +108,11 @@
         min-width: 0;
       }
       .frp-app-icon {
-        width: 30px;
-        height: 30px;
-        border-radius: 7px;
+        position: relative;
+        overflow: hidden;
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -118,6 +120,15 @@
         color: #ffffff;
         font-size: 14px;
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      }
+      .frp-app-icon img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 10px;
+        background: #ffffff;
       }
       .frp-row-label {
         color: #0f172a !important;
@@ -358,34 +369,34 @@
         ];
 
         var DOWNLOAD_ITEMS = [
-          { label: 'Alliance Shield on Galaxy Store', href: 'https://galaxystore.samsung.com/detail/com.rrivenllc.shieldx?session_id=W_0a719781bf2f739158262639f4c63d35', kind: 'store' },
-          { label: 'Files Shortcut on Galaxy Store', href: 'https://galaxystore.samsung.com/detail/org.aospstudio.files', kind: 'store' },
-          { label: 'Activity_Launcher.apk', href: 'https://vnrom.net/download/?file=Activity_Launcher.apk', kind: 'apk' },
-          { label: 'Alliance_Shield.apk', href: 'https://vnrom.net/download/?file=Alliance_Shield.apk', kind: 'apk' },
-          { label: 'Package_Manager.apk', href: 'https://vnrom.net/download/?file=Package_Manager.apk', kind: 'apk' },
-          { label: 'Package_Disabler_Pro.apk', href: 'https://vnrom.net/download/?file=Package_Disabler_Pro.apk', kind: 'apk' },
-          { label: 'Package_Disabler_PDC.apk', href: 'https://vnrom.net/download/?file=Package_Disabler_PDC.apk', kind: 'apk' },
-          { label: 'Disable_systemUI.xml', href: 'https://vnrom.net/download/?file=Disable_systemUI.xml', kind: 'xml' },
-          { label: 'Disable_GoogleService.xml', href: 'https://vnrom.net/download/?file=Disable_GoogleService.xml', kind: 'xml' },
-          { label: 'Disable_MDM_Knox.xml', href: 'https://vnrom.net/download/?file=Disable_MDM_Knox.xml', kind: 'xml' },
-          { label: 'Disable_PlayServices.xml', href: 'https://vnrom.net/download/?file=Disable_PlayServices.xml', kind: 'xml' },
-          { label: 'Android_5_GAM.apk', href: 'https://vnrom.net/download/?file=Android_5_GAM.apk', kind: 'apk' },
-          { label: 'Android_6_GAM.apk', href: 'https://vnrom.net/download/?file=Android_6_GAM.apk', kind: 'apk' },
-          { label: 'Android_8-9-10_GAM.apk', href: 'https://vnrom.net/download/?file=Android_8-9-10_GAM.apk', kind: 'apk' },
-          { label: 'Notification_Bar.apk', href: 'https://vnrom.net/download/?file=Notification_Bar.apk', kind: 'apk' },
-          { label: 'Google_Setting.apk', href: 'https://vnrom.net/download/?file=Google_Setting.apk', kind: 'apk' },
-          { label: 'FRP_Bypass.apk', href: 'https://vnrom.net/download/?file=FRP_Bypass.apk', kind: 'apk' },
-          { label: 'FRP_Android_7.apk', href: 'https://vnrom.net/download/?file=FRP_Android_7.apk', kind: 'apk' },
-          { label: 'FRP_vnROM.apk', href: 'https://vnrom.net/download/?file=FRP_vnROM.apk', kind: 'apk' },
-          { label: 'Test_DPC.apk', href: 'https://vnrom.net/download/?file=Test_DPC.apk', kind: 'apk' },
-          { label: 'QuickShortcutMaker.apk', href: 'https://vnrom.net/download/?file=QuickShortcutMaker.apk', kind: 'apk' },
-          { label: 'Apex_Launcher.apk', href: 'https://vnrom.net/download/?file=Apex_Launcher.apk', kind: 'apk' },
-          { label: 'Nova_Launcher.apk', href: 'https://vnrom.net/download/?file=Nova_Launcher.apk', kind: 'apk' },
-          { label: 'Menu_Button.apk', href: 'https://vnrom.net/download/?file=Menu_Button.apk', kind: 'apk' },
-          { label: 'ES_File_Explorer.apk', href: 'https://vnrom.net/download/?file=ES_File_Explorer.apk', kind: 'apk' },
-          { label: 'Setting.apk', href: 'https://vnrom.net/download/?file=Setting.apk', kind: 'apk' },
-          { label: 'HushSMS.apk', href: 'https://vnrom.net/download/?file=HushSMS.apk', kind: 'apk' },
-          { label: 'Phone_Clone.apk', href: 'https://vnrom.net/download/?file=Phone_Clone.apk', kind: 'apk' },
+          { label: 'Alliance Shield on Galaxy Store', href: 'https://galaxystore.samsung.com/detail/com.rrivenllc.shieldx?session_id=W_0a719781bf2f739158262639f4c63d35', kind: 'store', icon: 'https://play-lh.googleusercontent.com/9_FWKNK0wWPliRg0GjEj12X6t7CkqH6DU7xR8W0l7TvHmjxjl09w5xMlUuSNaJS_i_4QZgWd4MmhGtdSjjFu' },
+          { label: 'Files Shortcut on Galaxy Store', href: 'https://galaxystore.samsung.com/detail/org.aospstudio.files', kind: 'store', icon: 'https://static.vecteezy.com/system/resources/previews/027/140/838/non_2x/shortcut-icon-design-free-png.png' },
+          { label: 'Activity_Launcher.apk', href: 'https://vnrom.net/download/?file=Activity_Launcher.apk', kind: 'apk', icon: 'https://play-lh.googleusercontent.com/I-L4enPPURijgWumdQhCYCQi5tdV4RmaXrHO4blXRxl-5Xrna_AKW-MMu24zSZbbyHAmxLG-okOmPsJSSrSg' },
+          { label: 'Alliance_Shield.apk', href: 'https://vnrom.net/download/?file=Alliance_Shield.apk', kind: 'apk', icon: 'https://play-lh.googleusercontent.com/9_FWKNK0wWPliRg0GjEj12X6t7CkqH6DU7xR8W0l7TvHmjxjl09w5xMlUuSNaJS_i_4QZgWd4MmhGtdSjjFu' },
+          { label: 'Package_Manager.apk', href: 'https://vnrom.net/download/?file=Package_Manager.apk', kind: 'apk', icon: 'https://play-lh.googleusercontent.com/CvAyqLcxfiEdwJx7Uu9mXdQaPaybHEKjOf-pHGRB83BG75Dsxv1JnhfrT0bSj0nZSpBotNl3E-SIzH59H9A-cQ' },
+          { label: 'Package_Disabler_Pro.apk', href: 'https://vnrom.net/download/?file=Package_Disabler_Pro.apk', kind: 'apk', icon: 'https://images.dwncdn.net/images/t_app-icon-l/p/8c36d04a-ffa7-11e7-b73e-02420a000a0b/1981952834/2064_4-77812707-icon.png' },
+          { label: 'Package_Disabler_PDC.apk', href: 'https://vnrom.net/download/?file=Package_Disabler_PDC.apk', kind: 'apk', icon: 'https://play-lh.googleusercontent.com/TXdjz88TaVWvex6L1LyXPHF92GWWyyIGcSbBgI_estkCnVpWVlRq3p9gHInylG8VDQWArKDUBYFJf_J7pziMrLY=s0-br30' },
+          { label: 'Disable_systemUI.xml', href: 'https://vnrom.net/download/?file=Disable_systemUI.xml', kind: 'xml', icon: 'https://downloadr2.apkmirror.com/wp-content/uploads/2024/02/System-UI_round.png' },
+          { label: 'Disable_GoogleService.xml', href: 'https://vnrom.net/download/?file=Disable_GoogleService.xml', kind: 'xml', icon: 'https://img.icons8.com/stickers/1200/google-logo.jpg' },
+          { label: 'Disable_MDM_Knox.xml', href: 'https://vnrom.net/download/?file=Disable_MDM_Knox.xml', kind: 'xml', icon: 'https://omdm.pl/wp-content/uploads/2025/04/omdm-logo-login.webp' },
+          { label: 'Disable_PlayServices.xml', href: 'https://vnrom.net/download/?file=Disable_PlayServices.xml', kind: 'xml', icon: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Google_play_services_logo.svg/960px-Google_play_services_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail' },
+          { label: 'Android_5_GAM.apk', href: 'https://vnrom.net/download/?file=Android_5_GAM.apk', kind: 'apk', icon: 'https://img.icons8.com/color/1200/android-os.jpg' },
+          { label: 'Android_6_GAM.apk', href: 'https://vnrom.net/download/?file=Android_6_GAM.apk', kind: 'apk', icon: 'https://img.icons8.com/color/1200/android-os.jpg' },
+          { label: 'Android_8-9-10_GAM.apk', href: 'https://vnrom.net/download/?file=Android_8-9-10_GAM.apk', kind: 'apk', icon: 'https://img.icons8.com/color/1200/android-os.jpg' },
+          { label: 'Notification_Bar.apk', href: 'https://vnrom.net/download/?file=Notification_Bar.apk', kind: 'apk', icon: 'https://img.icons8.com/fluent/1200/appointment-reminders--v2.jpg' },
+          { label: 'Google_Setting.apk', href: 'https://vnrom.net/download/?file=Google_Setting.apk', kind: 'apk', icon: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTs91I8zqNBAhIRACapfZMtQqCRORnYNkUbMrblwm56Sa9iRPDP0LIGKxw&s=10' },
+          { label: 'FRP_Bypass.apk', href: 'https://vnrom.net/download/?file=FRP_Bypass.apk', kind: 'apk', icon: 'https://m.media-amazon.com/images/I/31YjxctHiDL.jpg' },
+          { label: 'FRP_Android_7.apk', href: 'https://vnrom.net/download/?file=FRP_Android_7.apk', kind: 'apk', icon: 'https://m.media-amazon.com/images/I/31YjxctHiDL.jpg' },
+          { label: 'FRP_vnROM.apk', href: 'https://vnrom.net/download/?file=FRP_vnROM.apk', kind: 'apk', icon: 'https://techylist.com/wp-content/uploads/2024/04/vnROM-Bypass-FRP.png' },
+          { label: 'Test_DPC.apk', href: 'https://vnrom.net/download/?file=Test_DPC.apk', kind: 'apk', icon: 'https://play-lh.googleusercontent.com/3gN-Sfmh8XyTXQfPEW5X-Lqrbde3qC6HoTHpXq5FUVqGwDGFLlKs3MmqTFjPkOaS9N7v47gi3hxnYO7TYXifz6g' },
+          { label: 'QuickShortcutMaker.apk', href: 'https://vnrom.net/download/?file=QuickShortcutMaker.apk', kind: 'apk', icon: 'https://play-lh.googleusercontent.com/bMf8GxbU4AOasZpg6Xm4O2I1XusVtsEqcLXyw4zl-FmOOIXPOEBN0UASKXbSy1y8CsOoxKSiBeh_G6WjofY4Xw' },
+          { label: 'Apex_Launcher.apk', href: 'https://vnrom.net/download/?file=Apex_Launcher.apk', kind: 'apk', icon: 'https://img.utdstc.com/icon/641/de7/641de7963e91b73b19b8f4111c25b7de2c947851df53ff0e0971b7add0b7e4a0:600' },
+          { label: 'Nova_Launcher.apk', href: 'https://vnrom.net/download/?file=Nova_Launcher.apk', kind: 'apk', icon: 'https://novalauncher.com/user/themes/nova-launcher/images/nova.png' },
+          { label: 'Menu_Button.apk', href: 'https://vnrom.net/download/?file=Menu_Button.apk', kind: 'apk', icon: 'https://play-lh.googleusercontent.com/8o7rWhEsaugtARTqSjzi1D3NSqRDksQHjz6hsQ5jt577zLDVF_-02UeGFQItMxFTdIwCoeGsQTsx1upLxYqV' },
+          { label: 'ES_File_Explorer.apk', href: 'https://vnrom.net/download/?file=ES_File_Explorer.apk', kind: 'apk', icon: 'https://img.utdstc.com/icon/826/725/82672572ac96972a9e4e56717258c0651d296e707ae49309ce6bf81630ce3159:600' },
+          { label: 'Setting.apk', href: 'https://vnrom.net/download/?file=Setting.apk', kind: 'apk', icon: 'https://img.utdstc.com/icon/d2e/cf8/d2ecf89603c5b2a3eb67af0d1b2e730b9d960ccd3b2bafb60578a6cd1b6d33a8:600' },
+          { label: 'HushSMS.apk', href: 'https://vnrom.net/download/?file=HushSMS.apk', kind: 'apk', icon: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiTKVUM_glOyohUmzv1j4GpHHUVAvmz9QZw86HZYiFrWjlKGH_YYbQu6e_&s=10' },
+          { label: 'Phone_Clone.apk', href: 'https://vnrom.net/download/?file=Phone_Clone.apk', kind: 'apk', icon: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCHeE_37hN2EA0Jcj73WGB8kOjLLbqJwxFY9Q_V_JxVQ&s=10' },
           { label: 'File_Commander_Manager.apk', href: 'https://vnrom.net/download/?file=File_Commander_Manager.apk', kind: 'apk' },
           { label: 'Smart_Switch_Mobile.apk', href: 'https://vnrom.net/download/?file=Smart_Switch_Mobile.apk', kind: 'apk' }
         ];
@@ -424,6 +435,7 @@
               '<span class="frp-row-left">' +
                 '<span class="frp-app-icon" style="background:' + iconBg + ';">' +
                   '<i class="' + iconCls + '"></i>' +
+                  (item.icon ? '<img src="' + esc(item.icon) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
                 '</span>' +
                 '<span class="frp-row-label"><strong>' + esc(item.label) + '</strong></span>' +
               '</span>' +

@@ -9,26 +9,6 @@
   },
   "rewrites": [
     {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "habibifix.cv"
-        }
-      ],
-      "destination": "/cv"
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.habibifix.cv"
-        }
-      ],
-      "destination": "/cv"
-    },
-    {
       "source": "/api/br",
       "destination": "/api/br"
     },

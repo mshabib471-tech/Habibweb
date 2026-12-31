@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ফ্রি CV মেকার | Habibifix</title><meta name="description" content="বাংলা ও ইংরেজিতে ফ্রি প্রফেশনাল CV তৈরি করুন, ৩টি ডিজাইন, PDF ডাউনলোড">
+<link rel="icon" href="https://www.habibifix.tech/favicon.svg?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri',Inter,sans-serif;background:linear-gradient(135deg,#ecfeff,#f0fdfa 45%,#eff6ff);color:#0f2a43}
+header{position:sticky;top:0;z-index:9;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border-bottom:1px solid #ccfbf1;padding:12px 18px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:22px;color:#0b3b5e;text-decoration:none}.logo span{color:#0d9488}
+.btn{background:linear-gradient(135deg,#0d9488,#0891b2);color:#fff;border:0;padding:11px 18px;border-radius:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn.alt{background:#fff;color:#0f766e;border:1px solid #99f6e4}
+.wrap{max-width:1240px;margin:auto;padding:22px 16px 50px}
+.hero{text-align:center;padding:26px 10px}.hero h1{font-size:clamp(28px,5vw,46px);margin:6px;color:#0b3b5e}.hero p{color:#475569}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:rgba(255,255,255,.78);backdrop-filter:blur(12px);border:1px solid rgba(153,246,228,.8);border-radius:20px;padding:20px;box-shadow:0 18px 40px rgba(8,145,178,.12)}
+.card h2{margin:4px 0 14px;color:#0b3b5e;font-size:20px}
+label{font-size:13px;font-weight:600;color:#334155;display:block;margin-top:10px}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:11px;font-family:inherit;background:#fff;margin-top:4px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+.tpls{display:flex;gap:10px;flex-wrap:wrap}.tpl{flex:1;min-width:100px;padding:12px;border-radius:14px;border:2px solid #e2e8f0;background:#fff;cursor:pointer;text-align:center;font-weight:700}
+.tpl.on{border-color:#0d9488;background:#f0fdfa;color:#0f766e}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+#previewWrap{position:sticky;top:76px}@media(max-width:900px){#previewWrap{position:static}}
+#cv{background:#fff;border-radius:8px;box-shadow:0 20px 50px rgba(15,42,67,.18);padding:34px;min-height:760px;font-family:Inter,'Hind Siliguri',sans-serif;color:#1e293b;overflow:hidden}
+#cv h1{margin:0;font-size:30px;color:#0b3b5e}#cv h3{color:#0d9488;border-bottom:2px solid #ccfbf1;padding-bottom:5px;margin:20px 0 10px;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+#cv .head{display:flex;gap:18px;align-items:center}#cv img.ph{width:104px;height:124px;object-fit:cover;border-radius:10px;border:3px solid #99f6e4;display:none}
+#cv .title{color:#0d9488;font-weight:700}#cv .contact{font-size:13px;color:#475569;line-height:1.7}
+.chip{display:inline-block;background:#f0fdfa;border:1px solid #99f6e4;color:#115e59;padding:4px 11px;border-radius:999px;margin:3px;font-size:13px}
+.item{margin:10px 0}.item b{color:#0b3b5e}.muted{color:#64748b;font-size:13px;white-space:pre-line}
+#cv.t2{padding:0;display:grid;grid-template-columns:240px 1fr}#cv.t2 .side{background:linear-gradient(180deg,#0b3b5e,#0f766e);color:#fff;padding:30px 22px}#cv.t2 .main{padding:30px}
+#cv.t2 h1{color:#fff;font-size:26px}#cv.t2 .contact,#cv.t2 .title{color:#ccfbf1}#cv.t2 .side h3{color:#5eead4;border-color:rgba(255,255,255,.25)}
+#cv.t3{text-align:center}#cv.t3 .head{flex-direction:column}#cv.t3 h3{border:0;color:#0b3b5e}#cv.t3 .item{text-align:left}
+footer{text-align:center;color:#64748b;padding:24px}
+@media print{body{background:#fff}header,.hero,#formCard,footer,.noPrint{display:none!important}.wrap{padding:0}.grid{display:block}#cv{box-shadow:none;border-radius:0;min-height:auto}}
+</style></head><body>
+<header><a class="logo" href="https://www.habibifix.tech/">Habib<span>ifix</span></a><div><button class="btn alt" onclick="saveDraft()">💾 ড্রাফট সেভ</button> <button class="btn" onclick="window.print()">⬇ PDF / প্রিন্ট</button></div></header>
+<div class="wrap">
+<div class="hero"><div>✨ সম্পূর্ণ ফ্রি • Free CV Maker</div><h1>প্রফেশনাল CV তৈরি করুন মিনিটেই</h1><p>তথ্য লিখুন, ডিজাইন বেছে নিন, লাইভ প্রিভিউ দেখে PDF ডাউনলোড করুন। তথ্য আপনার ফোনেই সেভ থাকে।</p></div>
+<div class="grid">
+<section class="card" id="formCard">
+<h2>🎨 ডিজাইন বেছে নিন</h2>
+<div class="tpls"><button class="tpl on" data-t="t1">ক্লাসিক<br><small>Classic</small></button><button class="tpl" data-t="t2">আধুনিক<br><small>Modern</small></button><button class="tpl" data-t="t3">মিনিমাল<br><small>Minimal</small></button></div>
+<h2 style="margin-top:24px">👤 ব্যক্তিগত তথ্য</h2>
+<label>ছবি আপলোড (Photo)</label><input type="file" id="photo" accept="image/*">
+<div class="row"><div><label>পুরো নাম *</label><input id="name" placeholder="যেমন: মো. হাবিবুর রহমান"></div><div><label>পেশা / পদবি</label><input id="title" placeholder="Mobile Technician"></div></div>
+<div class="row"><div><label>মোবাইল</label><input id="phone" placeholder="01XXXXXXXXX"></div><div><label>ইমেইল</label><input id="email" placeholder="you@email.com"></div></div>
+<div class="row"><div><label>ঠিকানা</label><input id="address" placeholder="চট্টগ্রাম, বাংলাদেশ"></div><div><label>জন্ম তারিখ</label><input id="dob" placeholder="01/01/2000"></div></div>
+<label>নিজের সম্পর্কে (Objective / Summary)</label><textarea id="summary" rows="3" placeholder="আপনার অভিজ্ঞতা ও লক্ষ্য সংক্ষেপে লিখুন..."></textarea>
+<h2 style="margin-top:24px">🎓 শিক্ষা (Education)</h2>
+<label>প্রতিষ্ঠান ও ডিগ্রি — প্রতি লাইনে একটি</label><textarea id="education" rows="3" placeholder="SSC — ABC High School (2018)&#10;HSC — XYZ College (2020)"></textarea>
+<h2 style="margin-top:24px">💼 অভিজ্ঞতা (Experience)</h2>
+<label>কাজের বিবরণ — প্রতি লাইনে একটি</label><textarea id="experience" rows="4" placeholder="Mobile Technician — Habibifix (2020–বর্তমান)&#10;ডিসপ্লে, ব্যাটারি ও মাদারবোর্ড রিপেয়ার"></textarea>
+<h2 style="margin-top:24px">🛠 দক্ষতা (Skills)</h2>
+<label>কমা দিয়ে আলাদা করুন</label><input id="skills" placeholder="মোবাইল রিপেয়ার, কম্পিউটার, ইংরেজি, MS Word">
+<div class="row"><div><label>ভাষা (Languages)</label><input id="languages" placeholder="বাংলা, English"></div><div><label>শখ (Hobbies)</label><input id="hobbies" placeholder="ফুটবল, পড়া"></div></div>
+<div class="actions"><button class="btn" onclick="window.print()">⬇ PDF ডাউনলোড / প্রিন্ট</button><button class="btn alt" onclick="saveDraft()">💾 ড্রাফট সেভ করুন</button><button class="btn alt" onclick="clearAll()">🗑 মুছে ফেলুন</button></div>
+<p id="msg" style="color:#0f766e;font-weight:600"></p>
+</section>
+<section id="previewWrap"><div id="cv" class="t1"></div></section>
+</div></div>
+<footer>Habibifix • www.habibifix.tech • ফ্রি CV মেকার</footer>
+<script>
+const F=['name','title','phone','email','address','dob','summary','education','experience','skills','languages','hobbies'];
+let tpl='t1',photoData='';
+const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lines=s=>(s||'').split('\n').filter(x=>x.trim()).map(x=>`<div class="item">• ${esc(x)}</div>`).join('');
+const chips=s=>(s||'').split(',').filter(x=>x.trim()).map(x=>`<span class="chip">${esc(x.trim())}</span>`).join('');
+function render(){
+ const v={};F.forEach(f=>v[f]=document.getElementById(f).value);
+ const head=`<div class="head">${photoData?`<img class="ph" src="${photoData}" style="display:block">`:''}<div><h1>${esc(v.name)||'আপনার নাম'}</h1><div class="title">${esc(v.title)||'আপনার পেশা'}</div><div class="contact">${[v.phone,v.email,v.address,v.dob&&('জন্ম: '+v.dob)].filter(Boolean).map(esc).join(' &nbsp;•&nbsp; ')}</div></div></div>`;
+ const sec=(t,b)=>b?`<h3>${t}</h3>${b}`:'';
+ const main=sec('About Me',v.summary?`<p class="muted">${esc(v.summary)}</p>`:'')+sec('Education',lines(v.education))+sec('Experience',lines(v.experience))+sec('Skills',chips(v.skills))+sec('Languages',chips(v.languages))+sec('Hobbies',chips(v.hobbies));
+ const cv=document.getElementById('cv');cv.className=tpl;
+ cv.innerHTML=tpl==='t2'?`<div class="side">${head}${sec('Skills',chips(v.skills))}${sec('Languages',chips(v.languages))}</div><div class="main">${sec('About Me',v.summary?`<p class="muted">${esc(v.summary)}</p>`:'')}${sec('Education',lines(v.education))}${sec('Experience',lines(v.experience))}${sec('Hobbies',chips(v.hobbies))}</div>`:head+main;
+ localStorage.setItem('habibifix-cv',JSON.stringify({v,tpl,photoData}));
+}
+F.forEach(f=>document.getElementById(f).addEventListener('input',render));
+document.querySelectorAll('.tpl').forEach(b=>b.onclick=()=>{tpl=b.dataset.t;document.querySelectorAll('.tpl').forEach(x=>x.classList.toggle('on',x===b));render()});
+document.getElementById('photo').onchange=e=>{const r=new FileReader();r.onload=()=>{photoData=r.result;render()};if(e.target.files[0])r.readAsDataURL(e.target.files[0])};
+function saveDraft(){render();document.getElementById('msg').textContent='✅ ড্রাফট সেভ হয়েছে — পরে এসে আবার সম্পাদনা করতে পারবেন।'}
+function clearAll(){if(!confirm('সব তথ্য মুছে ফেলবেন?'))return;F.forEach(f=>document.getElementById(f).value='');photoData='';localStorage.removeItem('habibifix-cv');render()}
+try{const d=JSON.parse(localStorage.getItem('habibifix-cv')||'null');if(d){F.forEach(f=>document.getElementById(f).value=d.v[f]||'');tpl=d.tpl||'t1';photoData=d.photoData||'';document.querySelectorAll('.tpl').forEach(x=>x.classList.toggle('on',x.dataset.t===tpl))}}catch(e){}
+render();
+</script></body></html>

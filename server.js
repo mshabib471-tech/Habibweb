@@ -175,7 +175,7 @@ app.get('/api/health', (req, res) => {
 });
 
 const EXAMPLE_DB_FILE = path.join(__dirname, 'database.example.json');
-const CATALOG_VERSION_STAMP = 4;
+const CATALOG_VERSION_STAMP = 5;
 const LEGACY_SEED_CUTOFF_ISO = '2026-12-04T08:30:00.000Z';
 const LEGACY_SEED_CATEGORIES = new Set(['displays', 'batteries', 'tools', 'chips', 'frp']);
 

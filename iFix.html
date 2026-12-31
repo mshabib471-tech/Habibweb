@@ -1672,7 +1672,7 @@
             <article class="bg-white rounded-xl sm:rounded-2xl border border-slate-200 hover:border-[#1d4ed8] shadow-2xs hover:shadow-md hover:-translate-y-0.5 flex flex-col justify-between overflow-hidden relative group transition-all duration-200">
               <div onclick="openProductDetail(${Number(p.id)})" class="cursor-pointer flex-1 flex flex-col">
                 <div class="aspect-square w-full bg-slate-50/70 p-3 sm:p-4 flex items-center justify-center relative border-b border-slate-100 overflow-hidden">
-                  <img src="${escapeShopHtml(p.image || FALLBACK_SVG)}" alt="${escapeShopHtml(displayTitle)}" loading="lazy" onerror="if(this.dataset.fb)return;this.dataset.fb=1;this.src='${FALLBACK_SVG}';" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300">
+                  <img data-fullscreen-img data-gallery="${escapeShopHtml([p.image].concat(Array.isArray(p.gallery)?p.gallery:[]).filter(Boolean).join('|'))}" src="${escapeShopHtml(p.image || FALLBACK_SVG)}" alt="${escapeShopHtml(displayTitle)}" loading="lazy" onerror="if(this.dataset.fb)return;this.dataset.fb=1;this.src='${FALLBACK_SVG}';" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300">
                   ${discPct > 0
                     ? `<span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-[#dc2626] text-white font-mono-num text-[10px] font-bold">-${discPct}%</span>`
                     : (!inStock ? `<span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-slate-900 text-white text-[10px] font-bold">Out of Stock</span>` : '')
@@ -3183,5 +3183,6 @@
         });
     </script>
     <script src="/js/help-assistant.js"></script>
+    <script src="/js/product-lightbox.js?v=1"></script>
 </body>
 </html>

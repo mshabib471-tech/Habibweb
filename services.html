@@ -102,7 +102,37 @@
 </style><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
 <link rel="shortcut icon" type="image/svg+xml" href="/favicon.svg?v=2">
 <link rel="apple-touch-icon" href="/favicon.svg?v=2">
-</head>
+<style id="svc-style">
+body{background:linear-gradient(180deg,#eff6ff,#f8fafc)!important}
+.svc-main{max-width:1180px;margin:0 auto;padding:22px 16px 90px;width:100%;box-sizing:border-box;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;color:#0f172a}
+.svc-hero{background:rgba(255,255,255,.92);border:1px solid #bfdbfe;border-radius:28px;box-shadow:0 20px 45px rgba(37,99,235,.14);padding:26px 20px;text-align:center;margin-bottom:22px}
+.svc-badge{display:inline-block;background:#dbeafe;color:#1d4ed8;font-weight:700;font-size:13px;padding:5px 14px;border-radius:999px}
+.svc-hero h1{font-size:clamp(26px,6vw,42px);line-height:1.3;margin:12px 0 8px}
+.svc-hero p{color:#475569;font-size:16px;line-height:1.8;max-width:640px;margin:0 auto 16px}
+#svcSearch{width:100%;max-width:520px;box-sizing:border-box;padding:14px 18px;border:2px solid #bfdbfe;border-radius:16px;font-size:16px;font-family:inherit;background:#fff;outline:none}
+#svcSearch:focus{border-color:#2563eb}
+.svc-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.svc-chip{border:1.5px solid #bfdbfe;background:#fff;color:#1d4ed8;font-family:inherit;font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;cursor:pointer}
+.svc-chip.active{background:#2563eb;color:#fff;border-color:#2563eb}
+.svc-grid{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:640px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.svc-grid{grid-template-columns:repeat(3,1fr)}}
+.svc-card{background:rgba(255,255,255,.95);border:1px solid #bfdbfe;border-radius:28px;box-shadow:0 16px 38px rgba(37,99,235,.12);padding:18px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.svc-card:hover{transform:translateY(-5px);box-shadow:0 24px 48px rgba(37,99,235,.2)}
+.svc-preview{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;display:block;border:1px solid #dbeafe;cursor:zoom-in;background:#eff6ff}
+.svc-card h3{font-size:21px;line-height:1.35;margin:16px 0 2px}
+.svc-en{color:#1d4ed8;font-weight:700;font-size:14px;margin:0 0 8px}
+.svc-desc{color:#475569;font-size:15px;line-height:1.75;margin:0 0 10px}
+.svc-list{margin:0 0 18px;padding-left:20px;line-height:1.9;font-size:14.5px;color:#334155}
+.svc-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.svc-btn{flex:1 1 160px;text-align:center;padding:13px 16px;border-radius:16px;color:#fff!important;text-decoration:none;font-weight:700;font-size:15px;border:0;cursor:pointer;font-family:inherit;box-sizing:border-box}
+.svc-wa{background:#16a34a}
+.svc-empty{text-align:center;color:#64748b;font-size:16px;padding:30px 10px}
+.svc-help{background:rgba(255,255,255,.92);border:1px solid #bfdbfe;border-radius:28px;box-shadow:0 20px 45px rgba(37,99,235,.14);padding:26px 20px;text-align:center;margin-top:24px}
+.svc-help h2{font-size:clamp(20px,5vw,28px);margin:0 0 8px;line-height:1.4}
+.svc-help p{color:#475569;margin:0 0 18px}
+.svc-help .svc-btns{max-width:560px;margin:0 auto}
+</style></head>
 <body class="antialiased selection:bg-indigo-500 selection:text-white font-sans overflow-x-hidden">
 
     
@@ -116,277 +146,100 @@
         <div id="global-header-root"></div>
         <script>if (window.HabibLayout) window.HabibLayout.mount();</script>
 
-        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-24 flex-1 w-full">
-            
-            <!-- Hero Heading -->
-            <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-                <span class="bg-indigo-50 border border-indigo-200 text-indigo-700 text-[11px] font-mono font-bold px-3.5 py-1 rounded-full uppercase tracking-widest inline-flex items-center gap-1.5 mb-3 shadow-xs">
-                    <i class="fa-solid fa-sparkles text-indigo-600"></i>
-                    HABIB IFIX PRECISION SERVICES HUB
-                </span>
-                <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 mb-3.5 tracking-tight">
-                    সার্ভিস ও অনলাইন টুলস
-                </h1>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl mx-auto">
-                    মোবাইল রিপেয়ার, FRP, পাসপোর্ট ছবি, জন্ম নিবন্ধন যাচাইসহ সব সার্ভিস এক জায়গায়। যেটা দরকার, সেটাতে চাপ দিন।
-                </p>
-            </div>
-
-            <!-- UNIFIED SERVICES GRID (STYLED EXACTLY LIKE THE REFERENCE IMAGE) -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-16">
-                <!-- CARD: Online Social Service -->
-                <div class="service-box-card p-6 sm:p-7 flex flex-col justify-between" style="border-top:4px solid #2563eb">
-                    <div>
-                        <img src="/habibifix-verify-poster.svg" alt="ফেসবুক ফ্রি ভেরিফাই সার্ভিস" loading="lazy" class="w-full aspect-square object-cover rounded-2xl mb-5 border border-slate-200">
-                        <h3 class="text-xl font-black text-slate-900 tracking-tight mb-2.5">Online Social Service</h3>
-                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">আপনার ফেসবুক ফ্রিতে ভেরিফাই করার অপশন আসছে, কিন্তু কার্ড নেই বলে করতে পারছেন না? Habibifix করে দিবে। ১০০% সেফ ও নিরাপদ, কার্ড লাগবে না, সফল না হলে টাকা লাগবে না।</p>
-                        <p class="text-xs font-bold text-red-600 mb-6">সুযোগ সীমিত, দেরি না করে এখনই ইনবক্স করুন!</p>
-                    </div>
-                    <div class="flex flex-col gap-2">
-                        <a href="online-social-service.html" class="w-full bg-[#2563eb] hover:bg-blue-700 text-white font-extrabold py-3.5 px-5 rounded-2xl text-xs sm:text-sm flex items-center justify-center">বিস্তারিত দেখুন &rarr;</a>
-                        <a href="https://wa.me/8801868461577?text=আসসালামু%20আলাইকুম%2C%20ফেসবুক%20ফ্রি%20ভেরিফাই%20সার্ভিস%20নিতে%20চাই" target="_blank" rel="noopener" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3 px-5 rounded-2xl text-xs sm:text-sm flex items-center justify-center">WhatsApp করুন</a>
-                    </div>
-                </div>
-
-                
-                <!-- CARD 1: FRP 2027 Bypass Portal (Exact Match to User Reference Image) -->
-                <div class="service-box-card p-6 sm:p-7 flex flex-col justify-between">
-                    <div>
-                        <!-- Icon Badge (Rounded square with lavender/indigo background & purple lock) -->
-                        <div class="w-14 h-14 rounded-2xl bg-[#EEF2FF] text-[#4F46E5] flex items-center justify-center text-2xl mb-5 shadow-xs">
-                            <i class="fa-solid fa-unlock-keyhole"></i>
-                        </div>
-                        <h3 class="text-xl font-black text-slate-900 tracking-tight mb-2.5">
-                            FRP 2027 Bypass Portal
-                        </h3>
-                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-                            Access safe, verified Android Google Account bypass tools, APKs, and testpoint instructions for Samsung, Xiaomi, Oppo, and Vivo.
-                        </p>
-                    </div>
-                    <!-- Action Button (Matching reference image) -->
-                    <a href="frp.html" class="w-full bg-[#4F46E5] hover:bg-[#4338CA] active:scale-[0.99] text-white font-extrabold py-3.5 px-5 rounded-2xl text-xs sm:text-sm transition-all shadow-md hover:shadow-indigo-500/25 flex items-center justify-center gap-2">
-                        <span>Open FRP 2027 Hub &rarr;</span>
-                    </a>
-                </div>
-
-                <!-- CARD 2: AI Background Remover Studio -->
-                <div class="service-box-card p-6 sm:p-7 flex flex-col justify-between">
-                    <div>
-                        <div class="w-14 h-14 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl mb-5 shadow-xs">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i>
-                        </div>
-                        <h3 class="text-xl font-black text-slate-900 tracking-tight mb-2.5">
-                            AI Background Remover
-                        </h3>
-                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-                            100% automatic and free browser-based AI tool. Remove image backgrounds in seconds with zero server uploads, up to 4K HD resolution.
-                        </p>
-                    </div>
-                    <a href="background-remover.html" class="w-full bg-[#4F46E5] hover:bg-[#4338CA] active:scale-[0.99] text-white font-extrabold py-3.5 px-5 rounded-2xl text-xs sm:text-sm transition-all shadow-md hover:shadow-indigo-500/25 flex items-center justify-center gap-2">
-                        <span>Open BG Remover Studio &rarr;</span>
-                    </a>
-                </div>
-
-                <!-- CARD 3: Birth Certificate Check (BDRIS) -->
-                <div class="service-box-card p-6 sm:p-7 flex flex-col justify-between">
-                    <div>
-                        <div class="w-14 h-14 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-2xl mb-5 shadow-xs">
-                            <i class="fa-solid fa-file-invoice"></i>
-                        </div>
-                        <h3 class="text-xl font-black text-slate-900 tracking-tight mb-2.5">
-                            Birth Certificate Verification
-                        </h3>
-                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-                            Validate 17-digit Bangladesh Birth Registration Numbers (BRN) &amp; Date of Birth, copy ready details, and verify directly on the official Government BDRIS portal.
-                        </p>
-                    </div>
-                    <a href="birth-certificate.html" class="w-full bg-[#4F46E5] hover:bg-[#4338CA] active:scale-[0.99] text-white font-extrabold py-3.5 px-5 rounded-2xl text-xs sm:text-sm transition-all shadow-md hover:shadow-indigo-500/25 flex items-center justify-center gap-2">
-                        <span>Open Birth Certificate Tool &rarr;</span>
-                    </a>
-                </div>
-
-                <!-- CARD 4: Khatian Explorer & Download (e-Porcha) -->
-                <div class="service-box-card p-6 sm:p-7 flex flex-col justify-between">
-                    <div>
-                        <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-2xl mb-5 shadow-xs">
-                            <i class="fa-solid fa-landmark"></i>
-                        </div>
-                        <h3 class="text-xl font-black text-slate-900 tracking-tight mb-2.5">
-                            খতিয়ান ও পরচা ডাউনলোড (e-Porcha)
-                        </h3>
-                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-                            Search CS, RS, SA, BS, BDS, BRS, Diara &amp; Pety Khatian records with direct official DLRMS links and Form 5463 downloads (A4 PDF, HTML, CSV, TXT).
-                        </p>
-                    </div>
-                    <a href="khatian.html" class="w-full bg-[#047857] hover:bg-[#065f46] active:scale-[0.99] text-white font-extrabold py-3.5 px-5 rounded-2xl text-xs sm:text-sm transition-all shadow-md hover:shadow-emerald-700/25 flex items-center justify-center gap-2">
-                        <span>খতিয়ান ডাউনলোড খুলুন &rarr;</span>
-                    </a>
-                </div>
-
-                <!-- CARD 4: Passport Size Photo Studio -->
-                <div class="service-box-card p-6 sm:p-7 flex flex-col justify-between">
-                    <div>
-                        <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl mb-5 shadow-xs">
-                            <i class="fa-solid fa-id-badge"></i>
-                        </div>
-                        <h3 class="text-xl font-black text-slate-900 tracking-tight mb-2.5">
-                            Passport Photo Studio
-                        </h3>
-                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-                            Convert any portrait into standard 35x45mm passport photos with 1-click background removal, formal suit overlays, and 4K printable sheets.
-                        </p>
-                    </div>
-                    <a href="passport-photo.html" class="w-full bg-[#4F46E5] hover:bg-[#4338CA] active:scale-[0.99] text-white font-extrabold py-3.5 px-5 rounded-2xl text-xs sm:text-sm transition-all shadow-md hover:shadow-indigo-500/25 flex items-center justify-center gap-2">
-                        <span>Open Passport Photo Studio &rarr;</span>
-                    </a>
-                </div>
-
-                <!-- CARD 5: Free Offers & VIP Member Perks -->
-                <div class="service-box-card p-6 sm:p-7 flex flex-col justify-between">
-                    <div>
-                        <div class="w-14 h-14 rounded-2xl bg-yellow-50 text-amber-600 flex items-center justify-center text-2xl mb-5 shadow-xs">
-                            <i class="fa-solid fa-gift"></i>
-                        </div>
-                        <h3 class="text-xl font-black text-slate-900 tracking-tight mb-2.5">
-                            Free Offers &amp; Member Perks
-                        </h3>
-                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-                            Unlock complimentary device cleaning, free screen protectors, diagnostic health checks, and exclusive repair discounts for verified members.
-                        </p>
-                    </div>
-                    <a href="free-offer.html" class="w-full bg-[#4F46E5] hover:bg-[#4338CA] active:scale-[0.99] text-white font-extrabold py-3.5 px-5 rounded-2xl text-xs sm:text-sm transition-all shadow-md hover:shadow-indigo-500/25 flex items-center justify-center gap-2">
-                        <span>Get Free Offers &rarr;</span>
-                    </a>
-                </div>
-
-                <!-- CARD 6: Genuine Parts & Tools Shop -->
-                <div class="service-box-card p-6 sm:p-7 flex flex-col justify-between">
-                    <div>
-                        <div class="w-14 h-14 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center text-2xl mb-5 shadow-xs">
-                            <i class="fa-solid fa-bag-shopping"></i>
-                        </div>
-                        <h3 class="text-xl font-black text-slate-900 tracking-tight mb-2.5">
-                            Parts &amp; Lab Tools Shop
-                        </h3>
-                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-                            Order 100% genuine AMOLED displays, high-capacity batteries with 6-month warranty, thermal cameras, and micro-soldering lab supplies.
-                        </p>
-                    </div>
-                    <a href="iFix.html" class="w-full bg-[#4F46E5] hover:bg-[#4338CA] active:scale-[0.99] text-white font-extrabold py-3.5 px-5 rounded-2xl text-xs sm:text-sm transition-all shadow-md hover:shadow-indigo-500/25 flex items-center justify-center gap-2">
-                        <span>Open Parts Shop &rarr;</span>
-                    </a>
-                </div>
-
-                <!-- CARD 7: Technical Training & Academy Courses -->
-                <div class="service-box-card p-6 sm:p-7 flex flex-col justify-between">
-                    <div>
-                        <div class="w-14 h-14 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-2xl mb-5 shadow-xs">
-                            <i class="fa-solid fa-graduation-cap"></i>
-                        </div>
-                        <h3 class="text-xl font-black text-slate-900 tracking-tight mb-2.5">
-                            Master Training Courses
-                        </h3>
-                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-                            Hands-on technical masterclasses covering mobile micro-soldering, CPU/RAM reballing, Android software unlocking, and modern web development.
-                        </p>
-                    </div>
-                    <a href="courses.html" class="w-full bg-[#4F46E5] hover:bg-[#4338CA] active:scale-[0.99] text-white font-extrabold py-3.5 px-5 rounded-2xl text-xs sm:text-sm transition-all shadow-md hover:shadow-indigo-500/25 flex items-center justify-center gap-2">
-                        <span>Open Courses Academy &rarr;</span>
-                    </a>
-                </div>
-
-                <!-- CARD 8: AI Mobile Diagnostics Assistant -->
-                <div class="service-box-card p-6 sm:p-7 flex flex-col justify-between">
-                    <div>
-                        <div class="w-14 h-14 rounded-2xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-2xl mb-5 shadow-xs">
-                            <i class="fa-solid fa-stethoscope"></i>
-                        </div>
-                        <h3 class="text-xl font-black text-slate-900 tracking-tight mb-2.5">
-                            AI Mobile Diagnostic Lab
-                        </h3>
-                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-                            Describe your smartphone's symptoms (battery drain, screen lines, dead boot, charging issues) in Bengali or English for immediate troubleshooting steps.
-                        </p>
-                    </div>
-                    <a href="dashboard.html?tab=diagnostic" class="w-full bg-[#4F46E5] hover:bg-[#4338CA] active:scale-[0.99] text-white font-extrabold py-3.5 px-5 rounded-2xl text-xs sm:text-sm transition-all shadow-md hover:shadow-indigo-500/25 flex items-center justify-center gap-2">
-                        <span>Open AI Diagnostic Hub &rarr;</span>
-                    </a>
-                </div>
-
-                <!-- CARD 9: Habib Precision Repair Lab Booking -->
-                <div class="service-box-card p-6 sm:p-7 flex flex-col justify-between">
-                    <div>
-                        <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl mb-5 shadow-xs">
-                            <i class="fa-solid fa-screwdriver-wrench"></i>
-                        </div>
-                        <h3 class="text-xl font-black text-slate-900 tracking-tight mb-2.5">
-                            Precision Lab Repair Booking
-                        </h3>
-                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-                            Book express screen replacement, vacuum OCA glass lamination, or motherboard chip-level micro-soldering with Habib iFix 30-day warranty.
-                        </p>
-                    </div>
-                    <button onclick="openBookingModal()" class="w-full bg-[#4F46E5] hover:bg-[#4338CA] active:scale-[0.99] text-white font-extrabold py-3.5 px-5 rounded-2xl text-xs sm:text-sm transition-all shadow-md hover:shadow-indigo-500/25 flex items-center justify-center gap-2 cursor-pointer">
-                        <span>Book Lab Repair Now &rarr;</span>
-                    </button>
-                </div>
-
-                <!-- CARD 10: Professional CV & Resume Builder -->
-                <div class="service-box-card p-6 sm:p-7 flex flex-col justify-between">
-                    <div>
-                        <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl mb-5 shadow-xs">
-                            <i class="fa-solid fa-file-lines"></i>
-                        </div>
-                        <h3 class="text-xl font-black text-slate-900 tracking-tight mb-2.5">
-                            Professional CV &amp; Resume Maker
-                        </h3>
-                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-                            Create international-standard, ATS-optimized professional job CVs and biodata online with live preview and instant 1-click A4 PDF export.
-                        </p>
-                    </div>
-                    <a href="https://habibifix.cv" target="_blank" rel="noopener" class="w-full bg-[#4F46E5] hover:bg-[#4338CA] active:scale-[0.99] text-white font-extrabold py-3.5 px-5 rounded-2xl text-xs sm:text-sm transition-all shadow-md hover:shadow-indigo-500/25 flex items-center justify-center gap-2">
-                        <span>Open CV Maker (habibifix.cv) &rarr;</span>
-                    </a>
-                </div>
-
-                <!-- CARD 11: Facebook Profile Picture Fetcher -->
-                <div class="service-box-card p-6 sm:p-7 flex flex-col justify-between">
-                    <div>
-                        <div class="w-14 h-14 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center text-2xl mb-5 shadow-xs">
-                            <i class="fa-brands fa-facebook"></i>
-                        </div>
-                        <h3 class="text-xl font-black text-slate-900 tracking-tight mb-2.5">
-                            FB Profile Pic Downloader
-                        </h3>
-                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-                            Quickly fetch and download high-resolution profile pictures from any Facebook profile URL, including locked or private profile links.
-                        </p>
-                    </div>
-                    <button onclick="openFbModal()" class="w-full bg-[#4F46E5] hover:bg-[#4338CA] active:scale-[0.99] text-white font-extrabold py-3.5 px-5 rounded-2xl text-xs sm:text-sm transition-all shadow-md hover:shadow-indigo-500/25 flex items-center justify-center gap-2 cursor-pointer">
-                        <span>Open FB Downloader &rarr;</span>
-                    </button>
-                </div>
-
-                <!-- CARD 12: Banglalink SIM Bar / Lock Gateway -->
-                <div class="service-box-card p-6 sm:p-7 flex flex-col justify-between">
-                    <div>
-                        <div class="w-14 h-14 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center text-2xl mb-5 shadow-xs">
-                            <i class="fa-solid fa-sim-card"></i>
-                        </div>
-                        <h3 class="text-xl font-black text-slate-900 tracking-tight mb-2.5">
-                            Banglalink SIM Bar Service
-                        </h3>
-                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-                            Direct gateway to initiate emergency SIM bar / off requests for lost or stolen Banglalink mobile connections with NID and DOB verification.
-                        </p>
-                    </div>
-                    <button onclick="openBlModal()" class="w-full bg-[#4F46E5] hover:bg-[#4338CA] active:scale-[0.99] text-white font-extrabold py-3.5 px-5 rounded-2xl text-xs sm:text-sm transition-all shadow-md hover:shadow-indigo-500/25 flex items-center justify-center gap-2 cursor-pointer">
-                        <span>Open SIM Bar Tool &rarr;</span>
-                    </button>
-                </div>
-
-            </div>
-        </main>
+        <main class="svc-main">
+<section class="svc-hero">
+<span class="svc-badge">Habib iFix · সব সার্ভিস এক জায়গায়</span>
+<h1>সার্ভিস ও অনলাইন টুলস</h1>
+<p>মোবাইল রিপেয়ার, FRP, পাসপোর্ট ছবি, জন্ম নিবন্ধন যাচাইসহ সব সার্ভিস এক জায়গায়। ছবিতে চাপ দিলে বড় করে দেখা যাবে, আর যেটা দরকার সেটার বাটনে চাপ দিন।</p>
+<input id="svcSearch" type="search" placeholder="🔍 সার্ভিস খুঁজুন… যেমন: FRP, CV, খতিয়ান" aria-label="সার্ভিস খুঁজুন">
+<div class="svc-chips">
+<button type="button" class="svc-chip active" data-filter="all">সব সার্ভিস</button>
+<button type="button" class="svc-chip" data-filter="online">অনলাইন টুলস</button>
+<button type="button" class="svc-chip" data-filter="mobile">মোবাইল সার্ভিস</button>
+<button type="button" class="svc-chip" data-filter="shop">শপ ও কোর্স</button>
+</div></section>
+<section class="svc-grid" id="svcGrid"><article class="svc-card" data-cat="online" data-name="অনলাইন সোশ্যাল সার্ভিস Online Social Service">
+<img data-fullscreen-img class="svc-preview" src="/habibifix-verify-poster.svg" alt="অনলাইন সোশ্যাল সার্ভিস প্রিভিউ" loading="lazy">
+<h3>অনলাইন সোশ্যাল সার্ভিস</h3><p class="svc-en">Online Social Service</p>
+<p class="svc-desc">ফেসবুক ফ্রিতে ভেরিফাই করার অপশন আসছে, কিন্তু কার্ড নেই বলে করতে পারছেন না? Habibifix করে দিবে।</p><ul class="svc-list"><li>১০০% সেফ ও নিরাপদ</li><li>কার্ড লাগবে না</li><li>সফল না হলে টাকা লাগবে না</li></ul>
+<div class="svc-btns"><a href="online-social-service.html" class="svc-btn" style="background:#2563eb">বিস্তারিত দেখুন →</a><a class="svc-btn svc-wa" target="_blank" rel="noopener" href="https://wa.me/8801868461577?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%AB%E0%A7%87%E0%A6%B8%E0%A6%AC%E0%A7%81%E0%A6%95%20%E0%A6%AB%E0%A7%8D%E0%A6%B0%E0%A6%BF%20%E0%A6%AD%E0%A7%87%E0%A6%B0%E0%A6%BF%E0%A6%AB%E0%A6%BE%E0%A6%87%20%E0%A6%B8%E0%A6%B0%E0%A7%8D%E0%A6%AD%E0%A6%BF%E0%A6%B8%20%E0%A6%A8%E0%A6%BF%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87">WhatsApp করুন</a></div></article>
+<article class="svc-card" data-cat="mobile" data-name="FRP আনলক পোর্টাল FRP 2027 Bypass Portal">
+<img data-fullscreen-img class="svc-preview" src="/service-previews/frp.svg" alt="FRP আনলক পোর্টাল প্রিভিউ" loading="lazy">
+<h3>FRP আনলক পোর্টাল</h3><p class="svc-en">FRP 2027 Bypass Portal</p>
+<p class="svc-desc">Android ফোনের Google Account (FRP) লক খোলার টুলস, APK ও গাইড এক জায়গায়।</p><ul class="svc-list"><li>Samsung, Xiaomi, Oppo, Vivo</li><li>APK ও টেস্টপয়েন্ট গাইড</li><li>শুধু নিজের ফোনের জন্য ব্যবহার করুন</li></ul>
+<div class="svc-btns"><a href="frp.html" class="svc-btn" style="background:#4f46e5">FRP পোর্টাল খুলুন →</a></div></article>
+<article class="svc-card" data-cat="online" data-name="AI ব্যাকগ্রাউন্ড রিমুভার AI Background Remover">
+<img data-fullscreen-img class="svc-preview" src="/service-previews/bg-remover.svg" alt="AI ব্যাকগ্রাউন্ড রিমুভার প্রিভিউ" loading="lazy">
+<h3>AI ব্যাকগ্রাউন্ড রিমুভার</h3><p class="svc-en">AI Background Remover</p>
+<p class="svc-desc">ছবির ব্যাকগ্রাউন্ড অটোমেটিক মুছে ফেলুন — ব্রাউজারেই, সার্ভারে আপলোড ছাড়াই।</p><ul class="svc-list"><li>সম্পূর্ণ ফ্রি ও অটোমেটিক</li><li>কয়েক সেকেন্ডেই রেজাল্ট</li><li>HD কোয়ালিটি ডাউনলোড</li></ul>
+<div class="svc-btns"><a href="background-remover.html" class="svc-btn" style="background:#e11d48">BG রিমুভার খুলুন →</a></div></article>
+<article class="svc-card" data-cat="online" data-name="জন্ম নিবন্ধন যাচাই Birth Certificate Verification">
+<img data-fullscreen-img class="svc-preview" src="/service-previews/birth-certificate.svg" alt="জন্ম নিবন্ধন যাচাই প্রিভিউ" loading="lazy">
+<h3>জন্ম নিবন্ধন যাচাই</h3><p class="svc-en">Birth Certificate Verification</p>
+<p class="svc-desc">১৭ ডিজিটের জন্ম নিবন্ধন নম্বর (BRN) ও জন্ম তারিখ দিয়ে তথ্য যাচাই করুন।</p><ul class="svc-list"><li>BRN + জন্ম তারিখ দিয়ে চেক</li><li>তথ্য কপি করে রাখা যায়</li><li>এটি সরকারি ওয়েবসাইট নয়</li></ul>
+<div class="svc-btns"><a href="birth-certificate.html" class="svc-btn" style="background:#0d9488">যাচাই টুল খুলুন →</a></div></article>
+<article class="svc-card" data-cat="online" data-name="খতিয়ান ও পরচা ডাউনলোড e-Porcha / Khatian">
+<img data-fullscreen-img class="svc-preview" src="/service-previews/khatian.svg" alt="খতিয়ান ও পরচা ডাউনলোড প্রিভিউ" loading="lazy">
+<h3>খতিয়ান ও পরচা ডাউনলোড</h3><p class="svc-en">e-Porcha / Khatian</p>
+<p class="svc-desc">CS, RS, SA, BS, BDS, BRS, দিয়ারা ও পেটি খতিয়ান খুঁজুন ও ডাউনলোড করুন।</p><ul class="svc-list"><li>সরকারি DLRMS লিংকসহ</li><li>Form 5463 ডাউনলোড</li><li>A4 PDF / HTML / CSV / TXT</li></ul>
+<div class="svc-btns"><a href="khatian.html" class="svc-btn" style="background:#047857">খতিয়ান ডাউনলোড খুলুন →</a></div></article>
+<article class="svc-card" data-cat="online" data-name="পাসপোর্ট ছবি স্টুডিও Passport Photo Studio">
+<img data-fullscreen-img class="svc-preview" src="/service-previews/passport-photo.svg" alt="পাসপোর্ট ছবি স্টুডিও প্রিভিউ" loading="lazy">
+<h3>পাসপোর্ট ছবি স্টুডিও</h3><p class="svc-en">Passport Photo Studio</p>
+<p class="svc-desc">যেকোনো ছবি থেকে স্ট্যান্ডার্ড পাসপোর্ট সাইজ ছবি বানান।</p><ul class="svc-list"><li>35×45mm স্ট্যান্ডার্ড সাইজ</li><li>ব্যাকগ্রাউন্ড রিমুভ সুবিধা</li><li>প্রিন্টের জন্য শিট তৈরি</li></ul>
+<div class="svc-btns"><a href="passport-photo.html" class="svc-btn" style="background:#d97706">পাসপোর্ট স্টুডিও খুলুন →</a></div></article>
+<article class="svc-card" data-cat="shop" data-name="ফ্রি অফার ও মেম্বার সুবিধা Free Offers &amp; Member Perks">
+<img data-fullscreen-img class="svc-preview" src="/service-previews/free-offer.svg" alt="ফ্রি অফার ও মেম্বার সুবিধা প্রিভিউ" loading="lazy">
+<h3>ফ্রি অফার ও মেম্বার সুবিধা</h3><p class="svc-en">Free Offers &amp; Member Perks</p>
+<p class="svc-desc">মেম্বারদের জন্য ফ্রি ডিভাইস ক্লিনিং, স্ক্রিন প্রোটেক্টর ও হেলথ চেকসহ বিশেষ অফার।</p><ul class="svc-list"><li>ফ্রি ডিভাইস ক্লিনিং</li><li>ফ্রি স্ক্রিন প্রোটেক্টর অফার</li><li>ডায়াগনস্টিক হেলথ চেক</li></ul>
+<div class="svc-btns"><a href="free-offer.html" class="svc-btn" style="background:#ca8a04">ফ্রি অফার দেখুন →</a></div></article>
+<article class="svc-card" data-cat="shop" data-name="পার্টস ও ল্যাব টুলস শপ Parts &amp; Lab Tools Shop">
+<img data-fullscreen-img class="svc-preview" src="/service-previews/shop.svg" alt="পার্টস ও ল্যাব টুলস শপ প্রিভিউ" loading="lazy">
+<h3>পার্টস ও ল্যাব টুলস শপ</h3><p class="svc-en">Parts &amp; Lab Tools Shop</p>
+<p class="svc-desc">ডিসপ্লে, ব্যাটারি, ফ্রেমসহ মোবাইল পার্টস ও সার্ভিসিং টুলস অর্ডার করুন।</p><ul class="svc-list"><li>ডিসপ্লে ও ব্যাটারি</li><li>কাস্টম ফ্রেম ও অনলাইন সার্ভিস</li><li>ক্যাটাগরি অনুযায়ী সাজানো শপ</li></ul>
+<div class="svc-btns"><a href="iFix.html" class="svc-btn" style="background:#7c3aed">শপ খুলুন →</a></div></article>
+<article class="svc-card" data-cat="shop" data-name="মোবাইল সার্ভিসিং কোর্স Master Training Courses">
+<img data-fullscreen-img class="svc-preview" src="/service-previews/courses.svg" alt="মোবাইল সার্ভিসিং কোর্স প্রিভিউ" loading="lazy">
+<h3>মোবাইল সার্ভিসিং কোর্স</h3><p class="svc-en">Master Training Courses</p>
+<p class="svc-desc">মোবাইল মাইক্রো-সোল্ডারিং, CPU/RAM রিবলিং ও সফটওয়্যার আনলকিং হাতে-কলমে শিখুন।</p><ul class="svc-list"><li>মাইক্রো-সোল্ডারিং প্রশিক্ষণ</li><li>CPU/RAM রিবলিং</li><li>সফটওয়্যার আনলকিং ও ওয়েব ডেভেলপমেন্ট</li></ul>
+<div class="svc-btns"><a href="courses.html" class="svc-btn" style="background:#9333ea">কোর্স দেখুন →</a></div></article>
+<article class="svc-card" data-cat="mobile" data-name="AI মোবাইল ডায়াগনস্টিক AI Mobile Diagnostic Lab">
+<img data-fullscreen-img class="svc-preview" src="/service-previews/diagnostic.svg" alt="AI মোবাইল ডায়াগনস্টিক প্রিভিউ" loading="lazy">
+<h3>AI মোবাইল ডায়াগনস্টিক</h3><p class="svc-en">AI Mobile Diagnostic Lab</p>
+<p class="svc-desc">ফোনের সমস্যা বাংলায় বা ইংরেজিতে লিখুন, সাথে সাথে সমাধানের ধাপ জানুন।</p><ul class="svc-list"><li>ব্যাটারি, স্ক্রিন, চার্জিং সমস্যা</li><li>ডেড বুট ও লাইন সমস্যা</li><li>বাংলা ও ইংরেজি দুটোতেই</li></ul>
+<div class="svc-btns"><a href="dashboard.html?tab=diagnostic" class="svc-btn" style="background:#0891b2">ডায়াগনস্টিক খুলুন →</a></div></article>
+<article class="svc-card" data-cat="mobile" data-name="রিপেয়ার বুকিং Precision Lab Repair Booking">
+<img data-fullscreen-img class="svc-preview" src="/service-previews/repair-booking.svg" alt="রিপেয়ার বুকিং প্রিভিউ" loading="lazy">
+<h3>রিপেয়ার বুকিং</h3><p class="svc-en">Precision Lab Repair Booking</p>
+<p class="svc-desc">স্ক্রিন বদল, OCA গ্লাস ল্যামিনেশন ও মাদারবোর্ড চিপ-লেভেল রিপেয়ার বুক করুন।</p><ul class="svc-list"><li>স্ক্রিন রিপ্লেসমেন্ট</li><li>OCA গ্লাস ল্যামিনেশন</li><li>মাদারবোর্ড মাইক্রো-সোল্ডারিং</li></ul>
+<div class="svc-btns"><button type="button" onclick="openBookingModal()" class="svc-btn" style="background:#059669">রিপেয়ার বুক করুন →</button></div></article>
+<article class="svc-card" data-cat="online" data-name="CV ও রিজুমে মেকার CV &amp; Resume Maker">
+<img data-fullscreen-img class="svc-preview" src="/service-previews/cv-maker.svg" alt="CV ও রিজুমে মেকার প্রিভিউ" loading="lazy">
+<h3>CV ও রিজুমে মেকার</h3><p class="svc-en">CV &amp; Resume Maker</p>
+<p class="svc-desc">habibifix.cv-তে তৈরি CV ফাইল দেখুন, এডিট করুন ও ডাউনলোড করুন।</p><ul class="svc-list"><li>অনেক ধরনের CV ফাইল</li><li>আসল প্রিভিউসহ</li><li>PDF ও Word ডাউনলোড</li></ul>
+<div class="svc-btns"><a href="https://habibifix.cv" target="_blank" rel="noopener" class="svc-btn" style="background:#2563eb">CV মেকার খুলুন →</a></div></article>
+<article class="svc-card" data-cat="online" data-name="FB প্রোফাইল ছবি ডাউনলোড FB Profile Pic Downloader">
+<img data-fullscreen-img class="svc-preview" src="/service-previews/fb-pic.svg" alt="FB প্রোফাইল ছবি ডাউনলোড প্রিভিউ" loading="lazy">
+<h3>FB প্রোফাইল ছবি ডাউনলোড</h3><p class="svc-en">FB Profile Pic Downloader</p>
+<p class="svc-desc">Facebook প্রোফাইল লিংক দিয়ে HD প্রোফাইল ছবি ডাউনলোড করুন।</p><ul class="svc-list"><li>প্রোফাইল লিংক দিলেই হবে</li><li>HD ছবি ডাউনলোড</li><li>দ্রুত ও সহজ</li></ul>
+<div class="svc-btns"><button type="button" onclick="openFbModal()" class="svc-btn" style="background:#0284c7">FB ডাউনলোডার খুলুন →</button></div></article>
+<article class="svc-card" data-cat="mobile" data-name="বাংলালিংক SIM বার সার্ভিস Banglalink SIM Bar Service">
+<img data-fullscreen-img class="svc-preview" src="/service-previews/sim-bar.svg" alt="বাংলালিংক SIM বার সার্ভিস প্রিভিউ" loading="lazy">
+<h3>বাংলালিংক SIM বার সার্ভিস</h3><p class="svc-en">Banglalink SIM Bar Service</p>
+<p class="svc-desc">হারানো বা চুরি হওয়া বাংলালিংক নম্বর জরুরি ভিত্তিতে বার/বন্ধ করার সার্ভিস।</p><ul class="svc-list"><li>হারানো SIM-এর জন্য</li><li>NID ও জন্ম তারিখ লাগবে</li><li>জরুরি বার রিকোয়েস্ট</li></ul>
+<div class="svc-btns"><button type="button" onclick="openBlModal()" class="svc-btn" style="background:#dc2626">SIM বার টুল খুলুন →</button></div></article>
+</section>
+<p id="svcEmpty" class="svc-empty" hidden>এই নামে কোনো সার্ভিস পাওয়া যায়নি। অন্য নামে খুঁজুন, অথবা WhatsApp করুন: <a href="https://wa.me/8801868461577">01868-461577</a></p>
+<section class="svc-help"><h2>কোন সার্ভিসটা লাগবে বুঝতে পারছেন না?</h2>
+<p>আমাদের মেসেজ করুন — কোনটা আপনার জন্য ঠিক হবে বলে দিব।</p>
+<div class="svc-btns"><a class="svc-btn" style="background:#1877f2" target="_blank" rel="noopener" href="https://www.facebook.com/habibifix.tech">Facebook পেজে ইনবক্স করুন</a>
+<a class="svc-btn svc-wa" target="_blank" rel="noopener" href="https://wa.me/8801868461577">WhatsApp করুন</a></div></section>
+</main>
+<script>
+(function(){var q=document.getElementById('svcSearch'),cards=[].slice.call(document.querySelectorAll('.svc-card')),chips=[].slice.call(document.querySelectorAll('.svc-chip')),empty=document.getElementById('svcEmpty'),f='all';
+function run(){var t=(q.value||'').trim().toLowerCase(),n=0;cards.forEach(function(c){var ok=(f==='all'||c.dataset.cat===f)&&(!t||c.dataset.name.toLowerCase().indexOf(t)>-1);c.style.display=ok?'':'none';if(ok)n++;});empty.hidden=n>0;}
+q.addEventListener('input',run);chips.forEach(function(ch){ch.addEventListener('click',function(){chips.forEach(function(x){x.classList.remove('active');});ch.classList.add('active');f=ch.dataset.filter;run();});});})();
+</script>
     </div>
 
     <!-- MODAL: Facebook Profile Pic Downloader (Fast Lightweight Modal) -->
@@ -661,5 +514,6 @@
         }
     </script>
     <script type="module" src="/js/site-auth.js"></script>
+<script src="/js/product-lightbox.js?v=1"></script>
 </body>
 </html>
